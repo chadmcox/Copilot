@@ -28,7 +28,8 @@ Everything comes live from the IT Admins MCP. No files to attach. Tested against
 | App registrations, service principals, their owners, credentials and app instance lock, delegated grants, Graph and Exchange application permissions, app management policies, admin consent workflow | IT Admins MCP, live |
 | Device registration policy, cross-tenant access default and partners, guests, access reviews | IT Admins MCP, live |
 | Audit log for the last 30 days (federation changes, direct role assignments, new credentials, owners and permissions, sync feature changes, TAPs) | IT Admins MCP, live |
-| Federation settings, Entra Connect sync features, partner (GDAP) relationships, risky agents | **Not readable**: the MCP returns 403 for these. Manual checklist |
+| Partner (GDAP) relationships, risky agents | IT Admins MCP, live (tested Nov 30, 2026, empty on the test tenant) |
+| Federation settings, Entra Connect sync features | **Not readable**, or not tested: sync returns 403 (no on-premises synchronization permission); federation wasn't tested. Manual checklist |
 | Process checks: privileged access workstations, offline break-glass credentials, help desk, Tier 0, SIEM, alerts, recovery plan | No API. Manual checklist, or Cowork reads the admin center in the browser if you turn that on |
 
 ## Pick a way

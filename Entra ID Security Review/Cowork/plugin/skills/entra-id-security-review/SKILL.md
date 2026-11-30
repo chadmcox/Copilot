@@ -92,6 +92,8 @@ rather than one object at a time where you can. Calls with `$count=true` need th
 | PIM settings for a role | `GET /beta/policies/roleManagementPolicyAssignments?$filter=scopeId eq '/' and scopeType eq 'DirectoryRole' and roleDefinitionId eq '{role id}'&$expand=policy($expand=rules)`, for each highly privileged role. Read the approval, enablement, authentication context and notification rules |
 | Risky users (P2) | `GET /beta/identityProtection/riskyUsers?$filter=riskState eq 'atRisk' and riskLevel eq 'high'&$select=id` |
 | Risky service principals (P2, Workload ID) | `GET /beta/identityProtection/riskyServicePrincipals?$filter=riskState eq 'atRisk'&$select=id,displayName,riskLevel` |
+| Risky agents (P2) | `GET /beta/identityProtection/riskyAgents?$select=id,agentDisplayName,riskState,riskLevel,riskDetail,isDeleted` (needs `IdentityRiskyAgent.Read.All`) |
+| Partner (GDAP) relationships | `GET /beta/tenantRelationships/delegatedAdminRelationships?$select=id,displayName,status,endDateTime,autoExtendDuration,accessDetails` |
 | Legacy sign-ins (P1) | `GET /beta/auditLogs/signIns?$filter=createdDateTime ge {30 days ago} and status/errorCode eq 0 and (clientAppUsed eq 'Exchange ActiveSync' or clientAppUsed eq 'IMAP4' or clientAppUsed eq 'POP3' or clientAppUsed eq 'Authenticated SMTP' or clientAppUsed eq 'Other clients')&$select=clientAppUsed&$top=999`. Read at most 5 pages and say "at least" when there's more |
 | App registrations | `GET /beta/applications?$select=id,appId,displayName,signInAudience,passwordCredentials,keyCredentials,servicePrincipalLockConfiguration,web,spa,publicClient&$expand=owners($select=id)&$top=999` |
 | Service principals | `GET /beta/servicePrincipals?$filter=servicePrincipalType eq 'Application'&$select=id,appId,displayName,appOwnerOrganizationId,publisherName,passwordCredentials,keyCredentials&$expand=owners($select=id)&$top=999` |
@@ -107,11 +109,13 @@ rather than one object at a time where you can. Calls with `$count=true` need th
 | Conditional Access changes (audit log) | `GET /beta/auditLogs/directoryAudits?$filter=activityDateTime ge {30 days ago} and (activityDisplayName eq 'Update conditional access policy' or activityDisplayName eq 'Delete conditional access policy')&$select=activityDateTime,targetResources&$top=999` |
 | TAPs and password resets (audit log) | `GET /beta/auditLogs/directoryAudits?$filter=activityDateTime ge {30 days ago} and (activityDisplayName eq 'Reset user password' or activityDisplayName eq 'Admin registered security info')&$select=activityDateTime,activityDisplayName,resultReason,targetResources&$top=999`, then keep only targets that are admins or sync accounts (a TAP shows as `Admin registered security info` with `resultReason` "Admin registered temporary access pass method for user") |
 
-**Not readable through the IT Admins MCP** (tested on the Enterprise MCP: it returned 403 "not authorized by the
-available scopes". Not re-tested on the IT Admins MCP, where a 403 can also mean the app lacks the Graph permission): domain federation configuration (`/domains/{id}/federationConfiguration`),
-Entra Connect sync features (`/directory/onPremisesSynchronization`), partner relationships
-(`/tenantRelationships/delegatedAdminRelationships`) and risky agents
-(`/identityProtection/riskyAgents`). They go on the manual checklist.
+**Not readable through the IT Admins MCP** (tested Nov 30, 2026): Entra Connect sync features
+(`/directory/onPremisesSynchronization` returns 403 `Authorization_RequestDenied`: the app has no on-premises
+synchronization permission). Domain federation configuration (`/domains/{id}/federationConfiguration`) wasn't
+tested because the test tenant has no federated domain; if it returns 403, put it on the manual checklist.
+
+**Now readable** (tested Nov 30, 2026; both returned empty lists on a tenant with no partners or risky agents):
+partner relationships (`delegatedAdminRelationships`) and risky agents (`riskyAgents`).
 
 If a call returns 403, say which part was skipped and carry on. The person running the review
 should be an activated member of **Copilot Entra ID Operations Reader** (Global Reader, through
