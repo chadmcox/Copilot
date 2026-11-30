@@ -42,7 +42,7 @@ It prints the **Application (client) ID**. Put it in your MCP client. The soluti
 - **Microsoft 365 APIs** (mail, files, Teams) aren't supported. Microsoft points to Work IQ MCP for those.
 - **Global cloud only.** The IT Admins MCP isn't available in GCC High, DoD or China.
 - **Cowork.** Microsoft's setup page lists Copilot Studio and Microsoft Foundry as the server-hosted clients, not Copilot Cowork. The Cowork setup here is the Enterprise-era one with the new URL and scopes. Test it in your tenant.
-- **The script hasn't been run.** It was written to this repo's rules and read-checked, but not executed. Run it in a test tenant first.
+- **Tested once.** On Nov 30, 2026 it ran against an existing app (`-ApplicationId`) in one tenant: it added 25 permissions and the consent grant read back correct. The create-new-app path and the Cowork, Claude and CopilotCLI clients haven't been run. Test those in a non-production tenant first.
 
 ## Sources
 

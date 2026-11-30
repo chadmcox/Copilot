@@ -190,14 +190,15 @@ if (-not $AppName) { $AppName = "MCP Admin - $Client" }
 Connect-MgGraph -Environment Global -Scopes "Application.ReadWrite.All", "DelegatedPermissionGrant.ReadWrite.All" -NoWelcome | Out-Null
 $graph = "$((Get-MgEnvironment | Where-Object Name -eq 'Global').GraphEndpoint)/beta"
 
-$graphSp = Invoke-MgGraphRequest -Method GET -Uri "$graph/servicePrincipals(appId='$graphAppId')?`$select=id,oauth2PermissionScopes" -OutputType PSObject
+# On the beta endpoint the permission list is publishedPermissionScopes (oauth2PermissionScopes is the v1.0 name).
+$graphSp = Invoke-MgGraphRequest -Method GET -Uri "$graph/servicePrincipals(appId='$graphAppId')?`$select=id,publishedPermissionScopes" -OutputType PSObject
 
 $chosen = if ($Solution -contains "All") { $solutionScopes.Keys } else { $Solution }
 $wanted = @($required + @($chosen | ForEach-Object { $solutionScopes[$_] }) | Sort-Object -Unique)
 
-$unknown = @($wanted | Where-Object { $_ -notin $graphSp.oauth2PermissionScopes.value })
+$unknown = @($wanted | Where-Object { $_ -notin $graphSp.publishedPermissionScopes.value })
 if ($unknown) { Write-Warning "Not a Microsoft Graph delegated permission, skipped: $($unknown -join ', ')" }
-$definitions = @($graphSp.oauth2PermissionScopes | Where-Object { $_.value -in $wanted })
+$definitions = @($graphSp.publishedPermissionScopes | Where-Object { $_.value -in $wanted })
 
 $app = Get-ClientApp | Select-Object -First 1
 if ($app) { Write-Host "Using the existing app $($app.displayName) ($($app.appId))." }
