@@ -23,6 +23,19 @@ I checked each step against the admin centers. These are the differences from th
 
 Every Copilot post that changes this guide. The newest ones are at the top. Rows above the line were checked on Oct 26, 2026; the rest come from earlier versions of this guide.
 
+**New on Nov 30, 2026:**
+
+| Change | Post | What it means for you |
+| --- | --- | --- |
+| Device policies for the Copilot desktop app's built-in browser are out now: sites, downloads, cookies, sign-in, network. Microsoft docs say links open in the default browser for work accounts unless you turn on `BrowsingEnabled` | MC1568702 | See Do these first, step 21. Set `BrowsingEnabled` yourself, on or off, so the January change can't surprise you |
+| Copilot Studio agents on **GPT Chat Latest (October)** move to the November version on Dec 23. **GPT-6 Luna** is new and gives up to 60 days' notice before a model change | MC1566261 | See the Agent Delegation Guide. Find the agents and tell their owners |
+| Sales skills in PowerPoint become a **Sales** plugin for PowerPoint and Cowork, late November | MC1558023 | Set **Available to** on the Sales plugin to your sellers. See Cowork plugins |
+| **Pin Microsoft Copilot to the Windows taskbar** can now send a one-time "Copilot was pinned" notice to the groups you pin it for. Off unless you pick it. Late November to late December | MC1567263 | Optional. If you pin by group, use **Copilot Access**. Needs Intune |
+| GitHub Copilot metrics turn on by default in the Viva Insights consumption dashboard, mid-December to mid-January. The opt-in setting goes away | MC1523085 (updated Nov 24) | Check who can see consumption insights. No group change |
+| Making a video from a prompt in Clipchamp moved to Clipchamp Home. A better version comes by end of February 2027 | MC1566260 | Update training. The Clipchamp spending policy service doesn't change |
+| New thumbs-down feedback form with categories, mid-November to early December | MC1530595 (updated Nov 23) | Uses your existing **Allow users to submit feedback to Microsoft** policy. No group change |
+| Microsoft docs now list **Opal** and **Models with usage-based billing in Copilot Chat and Office** as spending policy services. Autopilot docs add an admin export for privacy requests and say Autopilot stops without a message when credits run out | Microsoft docs | See Do these first, steps 15 and 19 |
+
 **New on Nov 23, 2026:**
 
 | Change | Post | What it means for you |
