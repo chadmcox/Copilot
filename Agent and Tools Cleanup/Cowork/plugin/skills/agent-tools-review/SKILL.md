@@ -1,6 +1,6 @@
 ---
 name: agent-tools-review
-description: Read-only review of unused Copilot agents and tools, stale Entra agent identities and stale agent identity blueprints, through the Microsoft MCP Server for Enterprise. Use when asked which agents, plugins or tools nobody uses, which agent identities or blueprints are stale, or to explain Packages.csv, AgentIdentities.csv or Blueprints.csv from Get-AgentToolsReport.ps1.
+description: Read-only review of unused Copilot agents and tools, stale Entra agent identities and stale agent identity blueprints, through the Microsoft MCP Server for IT Admins. Use when asked which agents, plugins or tools nobody uses, which agent identities or blueprints are stale, or to explain Packages.csv, AgentIdentities.csv or Blueprints.csv from Get-AgentToolsReport.ps1.
 license: MIT
 metadata:
   author: Chad Cox
@@ -21,7 +21,7 @@ Everything below works the same, with these differences:
 
 - **You can run the repo's PowerShell script.** If `scripts/Get-AgentToolsReport.ps1` is in this
   skill's folder (the GitHub Copilot installer puts it there), offer it first: it reads the Agent
-  365 catalog and Defender, which the Enterprise MCP server can't. Ask which cloud to use (Global,
+  365 catalog and Defender, which the IT Admins MCP server can't. Ask which cloud to use (Global,
   USGov or USGovDoD) and pass `-Environment` so the script doesn't stop at a question. Run it in the
   terminal: `pwsh -File scripts/Get-AgentToolsReport.ps1 -Environment <cloud> -OutFolder <folder>`
   (or `powershell -File` on Windows without PowerShell 7). It signs in through a browser window;
@@ -31,25 +31,25 @@ Everything below works the same, with these differences:
   with `-WhatIf` if they want to see what would change, then give them the command to run themselves.
 - The rule against scripts calling Graph is about scripts **you** write. The repo's own script
   signs in by itself, so it's the exception. Only run it when the user agrees.
-- The Enterprise MCP tools (`microsoft_graph_get` and the rest) show up only if the user added the
-  **Microsoft MCP Server for Enterprise** server in VS Code. If they're missing, use the script, or
+- The IT Admins MCP tools (`microsoft_graph_get` and the rest) show up only if the user added the
+  **Microsoft MCP Server for IT Admins** server in VS Code. If they're missing, use the script, or
   the files the user has in the workspace.
 - For **admin-center-tools-review**, VS Code's browser tools stand in for the Cowork browser.
 - Remind the user not to commit the results: they name agents and tenant objects.
 
-## What the Enterprise MCP server can and can't read
+## What the IT Admins MCP server can and can't read
 
-Use the Microsoft MCP Server for Enterprise `microsoft_graph_get` tool on the **beta** endpoint. Follow `@odata.nextLink` until it's gone.
+Use the Microsoft MCP Server for IT Admins `microsoft_graph_get` tool on the **beta** endpoint. Follow `@odata.nextLink` until it's gone.
 
 | Data | GET | Through the MCP |
 | --- | --- | --- |
 | Agent identities and sponsors | `/beta/servicePrincipals/graph.agentIdentity?$select=id,appId,displayName,accountEnabled,agentIdentityBlueprintId,createdDateTime&$expand=sponsors($select=id)` | Yes (MCP.Application.Read.All) |
 | Blueprint principals | `/beta/servicePrincipals/microsoft.graph.agentIdentityBlueprintPrincipal?$select=id,appId,displayName,accountEnabled` | Yes (MCP.Application.Read.All) |
 | Blueprints registered here | `/beta/applications/microsoft.graph.agentIdentityBlueprint?$select=id,appId,displayName,createdDateTime` | Yes (MCP.Application.Read.All) |
-| Last sign-in of one identity or blueprint | `/beta/reports/servicePrincipalSignInActivities?$filter=appId eq '{appId}'` | Yes (MCP.AuditLog.Read.All) |
+| Last sign-in of one identity or blueprint | `/beta/reports/servicePrincipalSignInActivities?$filter=appId eq '{appId}'` | Yes (AuditLog.Read.All) |
 | All sign-in activity | `/beta/reports/servicePrincipalSignInActivities` | Yes, but large. Prefer the per-appId filter when there are fewer than about 200 identities |
-| Agents and tools in the Agent 365 catalog | `/beta/copilot/admin/catalog/packages` | **No.** Returns 403: no MCP scope covers it |
-| Copilot audit records | `/beta/security/auditLog/queries` | **No.** No MCP scope covers it |
+| Agents and tools in the Agent 365 catalog | `/beta/copilot/admin/catalog/packages` | **No.** Returns 403 (the server blocks the Microsoft.CopilotPackage workload; tested Nov 30, 2026) |
+| Copilot audit records | `/beta/security/auditLog/queries` | Existing queries: yes, with `AuditLogsQuery.Read.All` (tested Nov 30, 2026). Running a new query is a POST, which needs a client that can confirm writes. This review doesn't add that permission |
 
 For an agent identity, `appId` equals `id`. Use it in the sign-in filter.
 

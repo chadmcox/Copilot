@@ -7,7 +7,7 @@ description: |
   consent phishing, on-premises compromise). Checks privileged access, authentication methods,
   Conditional Access and risk, app consent and credentials, hybrid and federation, guests and
   cross-tenant settings, tenant and device settings, and recent risky changes in the audit log.
-  Reads the tenant through the Microsoft MCP Server for Enterprise, scores each area, maps every
+  Reads the tenant through the Microsoft MCP Server for IT Admins, scores each area, maps every
   finding to the attack it helps stop, and builds an HTML report. Use when the user asks to "run
   the Entra ID security review", "check Entra against CISA SCuBA or CIS", "how exposed is my
   Entra tenant to Solorigate, consent phishing or AiTM", "Entra attack and defense review", or
@@ -30,11 +30,12 @@ unless the user asks and approves it.
 
 Everything below works the same, with these differences:
 
-- The Enterprise MCP tools (`microsoft_graph_get` and the rest) show up only if the user added the
-  **Microsoft MCP Server for Enterprise** server in VS Code, in Agent mode. If they're missing, say
+- The IT Admins MCP tools (`microsoft_graph_get` and the rest) show up only if the user added the
+  **Microsoft MCP Server for IT Admins** server in VS Code, in Agent mode. If they're missing, say
   so and point the user to the GitHub Copilot readme in the Copilot repo. Don't fall back to
   writing a Graph script.
-- The Copilot CLI doesn't have the Enterprise MCP sign-in set up, so in the CLI you can only
+- In the Copilot CLI, the IT Admins MCP works only if the user added it to `~/.copilot/mcp-config.json`
+  with their app's client ID (see the GitHub Copilot readme). If its tools are missing, you can only
   explain a findings CSV the user exported from an earlier review (Step 6, way B).
 - There's no OneDrive output folder. Save the report in the folder the user names, or the open
   workspace folder, and remind the user not to commit it: it describes the tenant's weak spots.
@@ -42,7 +43,7 @@ Everything below works the same, with these differences:
 
 ## Step 1: Test the connection
 
-**Call the Enterprise MCP connector's `microsoft_graph_get` tool directly, one call per request.
+**Call the IT Admins MCP connector's `microsoft_graph_get` tool directly, one call per request.
 Never write or run a script to call Microsoft Graph.** Scripts run in a sandbox that isn't signed
 in to the tenant, so every read from a script fails. Scripts are fine afterwards, for scoring the
 data you already read or writing the report file.
@@ -106,8 +107,8 @@ rather than one object at a time where you can. Calls with `$count=true` need th
 | Conditional Access changes (audit log) | `GET /beta/auditLogs/directoryAudits?$filter=activityDateTime ge {30 days ago} and (activityDisplayName eq 'Update conditional access policy' or activityDisplayName eq 'Delete conditional access policy')&$select=activityDateTime,targetResources&$top=999` |
 | TAPs and password resets (audit log) | `GET /beta/auditLogs/directoryAudits?$filter=activityDateTime ge {30 days ago} and (activityDisplayName eq 'Reset user password' or activityDisplayName eq 'Admin registered security info')&$select=activityDateTime,activityDisplayName,resultReason,targetResources&$top=999`, then keep only targets that are admins or sync accounts (a TAP shows as `Admin registered security info` with `resultReason` "Admin registered temporary access pass method for user") |
 
-**Not readable through the Enterprise MCP** (tested: the MCP returns 403 "not authorized by the
-available scopes"): domain federation configuration (`/domains/{id}/federationConfiguration`),
+**Not readable through the IT Admins MCP** (tested on the Enterprise MCP: it returned 403 "not authorized by the
+available scopes". Not re-tested on the IT Admins MCP, where a 403 can also mean the app lacks the Graph permission): domain federation configuration (`/domains/{id}/federationConfiguration`),
 Entra Connect sync features (`/directory/onPremisesSynchronization`), partner relationships
 (`/tenantRelationships/delegatedAdminRelationships`) and risky agents
 (`/identityProtection/riskyAgents`). They go on the manual checklist.
@@ -180,7 +181,7 @@ document instead**, even a short one. If you can't read the template, say so and
    findings, the attacks with the most High findings, and the three fixes.
 
 If the user attached a findings CSV exported from an earlier review instead (way B), and the
-Enterprise MCP connector isn't available, skip Steps 1 to 5: explain the findings, give the top 3
+IT Admins MCP connector isn't available, skip Steps 1 to 5: explain the findings, give the top 3
 fixes, and rebuild the report from them (score each area from its findings as in rules.md, and say
 the scores only count the checks that raised findings).
 

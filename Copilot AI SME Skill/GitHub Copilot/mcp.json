@@ -8,9 +8,10 @@
       "type": "http",
       "url": "https://www.microsoft.com/releasecommunications/mcp"
     },
-    "microsoft-mcp-server-for-enterprise": {
+    "mcp-admin": {
       "type": "http",
-      "url": "https://mcp.svc.cloud.microsoft/enterprise"
+      "url": "https://mcp.svc.cloud.microsoft/admin",
+      "oauth": { "clientId": "<REGISTERED_APP_CLIENT_ID>" }
     }
   }
 }

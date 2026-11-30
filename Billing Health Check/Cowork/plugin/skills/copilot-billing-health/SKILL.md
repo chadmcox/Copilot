@@ -23,7 +23,7 @@ Everything below works the same, with these differences:
 
 - **You can run the repo's PowerShell script.** If `scripts/Get-CopilotBillingHealth.ps1` is in this
   skill's folder (the GitHub Copilot installer puts it there), offer it first: it reads
-  spending policies and each person's credit balance, which the Enterprise MCP server can't. Ask which cloud to use (Global, USGov or
+  spending policies and each person's credit balance, which the IT Admins MCP server can't. Ask which cloud to use (Global, USGov or
   USGovDoD) and pass `-Environment` so the script doesn't stop at a question. Run it in the
   terminal with `pwsh -File` (or `powershell -File` on Windows without PowerShell 7). It signs in
   through a browser window; tell the user to finish the sign-in (and activate **Copilot Health
@@ -32,18 +32,18 @@ Everything below works the same, with these differences:
     read the CSV files it wrote, give the summary from Step 5, and point to the Report.html it made
     instead of building another one.
   - **Only Policies.csv** (for the live check): add `-PoliciesOnly`, then carry on with the
-    steps below using the Enterprise MCP.
+    steps below using the IT Admins MCP.
 - The rule against scripts calling Graph is about scripts **you** write. The repo's own script
   signs in by itself, so it's the exception. Only run it when the user agrees.
-- The Enterprise MCP tools (`microsoft_graph_get` and the rest) show up only if the user added the
-  **Microsoft MCP Server for Enterprise** server in VS Code. If they're missing, use the script, or
+- The IT Admins MCP tools (`microsoft_graph_get` and the rest) show up only if the user added the
+  **Microsoft MCP Server for IT Admins** server in VS Code. If they're missing, use the script, or
   the files the user has in the workspace.
 - There's no OneDrive output folder. Save the report in the folder the user names, or next to the
   CSV files, and remind the user not to commit it: it names people.
 
 ## Step 1: Get the policies
 
-The Microsoft MCP Server for Enterprise can't read spending policies (it has no cost management
+The Microsoft MCP Server for IT Admins can't read spending policies (it has no cost management
 scope). Get them from a file the user attaches:
 
 - **Policies.csv** from `Get-CopilotBillingHealth.ps1` (or `-PoliciesOnly`). Columns: Policy,
@@ -54,12 +54,12 @@ scope). Get them from a file the user attaches:
 
 If no file is attached, ask for one. Don't guess the policies.
 
-If the user attached **Findings.csv** and **Scorecard.csv** instead, and the Enterprise MCP
+If the user attached **Findings.csv** and **Scorecard.csv** instead, and the IT Admins MCP
 connector isn't available, skip to Step 4 and work from those files.
 
 ## Step 2: Read each group and its people
 
-**Call the Enterprise MCP connector's `microsoft_graph_get` tool directly, one call per request.
+**Call the IT Admins MCP connector's `microsoft_graph_get` tool directly, one call per request.
 Never write or run a script to call Microsoft Graph.** Scripts run in a sandbox that isn't signed
 in to the tenant, so every read from a script fails. Scripts are fine afterwards, for scoring the
 data you already read or writing the report file.

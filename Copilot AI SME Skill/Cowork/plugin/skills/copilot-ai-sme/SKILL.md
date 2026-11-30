@@ -56,7 +56,7 @@ This skill holds no assumptions about the person using it: no accounts, memories
 | Microsoft docs | Microsoft Learn MCP (`microsoft_docs_search`, `microsoft_docs_fetch`), else web search/fetch limited to learn.microsoft.com | Mark **Unverified** and list the pages to check |
 | Roadmap | Microsoft Release Communications MCP (`get_m365_roadmap_by_id`, `get_recent_m365_roadmaps`) | Give the roadmap search URL and mark the status **Unverified** |
 | Blogs | Web search/fetch | Say which blog to check; don't summarize unseen posts |
-| Message Center, licenses, spending (optional) | Read-only Graph through the Microsoft MCP Server for Enterprise, or a script the user runs | Give the GET query and required permission; state "no live tenant access in this session" |
+| Licenses, spending, Message Center (optional) | Read-only Graph through the Microsoft MCP Server for IT Admins (licenses; Message Center isn't confirmed there), or a script the user runs | Give the GET query and required permission; state "no live tenant access in this session" |
 | Scripts | Microsoft Graph PowerShell (`Connect-MgGraph`, `Invoke-MgGraphRequest`) | Never AzureAD or MSOnline modules (retired) |
 
 ## If you're running in GitHub Copilot (VS Code or Copilot CLI)
@@ -64,7 +64,7 @@ This skill holds no assumptions about the person using it: no accounts, memories
 Everything works the same, with these differences:
 
 - Add the **Microsoft Learn MCP** (`https://learn.microsoft.com/api/mcp`) and the **Microsoft Release Communications MCP** (`https://www.microsoft.com/releasecommunications/mcp`) in VS Code for doc and roadmap checks. Without them, use whatever web tool the session has, or mark claims Unverified.
-- Live tenant reads need the **Microsoft MCP Server for Enterprise** in Agent mode. If it's missing, give the GET query or script instead.
+- Live tenant reads need the **Microsoft MCP Server for IT Admins** in Agent mode. If it's missing, give the GET query or script instead.
 - Scripts and reports go in the open workspace folder. Remind the user not to commit output with tenant data.
 
 ## Mode routing

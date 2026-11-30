@@ -211,7 +211,7 @@ Count the **users** with an active or eligible highly privileged role.
 
 Phishing-resistant admins % = step 5 / step 1.
 
-## Manual checks (not readable through the Enterprise MCP)
+## Manual checks (not readable through the IT Admins MCP)
 
 List them all, grouped by area. If the browser is available, read the admin center pages and say what you see; never change a setting.
 

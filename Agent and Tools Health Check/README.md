@@ -11,7 +11,7 @@ A read-only check of how well your Copilot agents and tools, Entra agent identit
 | Way | How |
 | --- | --- |
 | **Copilot Cowork** (recommended) | Set up the plugin once, attach `Packages.csv` and `DefenderAgents.csv`, paste the prompt. See **[Cowork/readme.md](Cowork/readme.md)** |
-| **GitHub Copilot** (VS Code or the Copilot CLI) | Install the skill with one script, then ask. Copilot runs the script for you, or reads live through the Enterprise MCP. See **[GitHub Copilot/readme.md](GitHub%20Copilot/readme.md)** |
+| **GitHub Copilot** (VS Code or the Copilot CLI) | Install the skill with one script, then ask. Copilot runs the script for you, or reads live through the IT Admins MCP. See **[GitHub Copilot/readme.md](GitHub%20Copilot/readme.md)** |
 | **PowerShell** | `.\Get-AgentToolsHealth.ps1`. Writes Findings.csv, Scorecard.csv, Packages.csv, DefenderAgents.csv, Connectors.csv and Report.html |
 
 ```powershell
@@ -28,7 +28,7 @@ A read-only check of how well your Copilot agents and tools, Entra agent identit
 .\Get-AgentToolsHealth.ps1 -Environment USGov  # GCC High, without the cloud question
 ```
 
-**Cloud:** the script asks for **Global** (also GCC), **USGov** (GCC High) or **USGovDoD**. Press Enter for Global, or pass `-Environment`. China isn't offered, and not every Copilot API exists in every national cloud. The Enterprise MCP server is [global cloud only](https://learn.microsoft.com/graph/mcp-server/overview), so in GCC High and DoD use the script.
+**Cloud:** the script asks for **Global** (also GCC), **USGov** (GCC High) or **USGovDoD**. Press Enter for Global, or pass `-Environment`. China isn't offered, and not every Copilot API exists in every national cloud. The IT Admins MCP server is [global cloud only](https://learn.microsoft.com/graph/mcp-server/overview), so in GCC High and DoD use the script.
 
 All three give the same HTML report from the same template: a score dial, a card per area, the well-governed funnel for agent identities, filterable findings, CSV export, print, and a manual checklist.
 
@@ -106,7 +106,7 @@ Put the people who run the health checks in one group: **Copilot Health Check Us
 1. **Create it as a role-assignable security group, and put it under PIM.** `New-CopilotGroups.ps1` and `New-CopilotAdminPim.ps1` in the [Access Governance Guide](../Access%20Governance%20Guide/readme.md#copilot-health-check-users) do both. The roles sit on the group, so Groups Administrators and User Administrators can't change its members (only Global Administrators, Privileged Role Administrators and the group's owners can; give it no owners). People activate it for 8 hours with MFA, a reason and approval instead of holding reader roles all the time. Microsoft recommends approval for groups used to activate Entra roles, and labels AI Reader a privileged role.
 2. **Give the group reader roles only** (table below). Prefer these to Global Reader, which reads the whole tenant.
 3. **Scope the Cowork plugin to the group** when you upload it: Agents > Tools > Registry > Upload > Scope users > Specific users or groups > Copilot Health Check Users.
-4. Members also need a Microsoft 365 Copilot license and Cowork access to run the check in Copilot Cowork. The Enterprise MCP server acts as the signed-in person, so they see only what their activated roles allow.
+4. Members also need a Microsoft 365 Copilot license and Cowork access to run the check in Copilot Cowork. The IT Admins MCP server acts as the signed-in person, so they see only what their activated roles allow.
 
 | Entra role | What this check reads with it |
 | --- | --- |

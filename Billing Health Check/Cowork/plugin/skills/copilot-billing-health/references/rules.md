@@ -67,7 +67,7 @@ and when the only lower policy is an all-users base policy (a group tier on top 
 | A group policy's per-user limit is overridden by a higher cap for the same person and service | Medium | Remove them from one policy; the most permissive limit always wins | MP.AIGOV.1015 |
 | In two group policies with the same per-user limit for the same service | Low | Keep them in one policy | MP.AIGOV.1015 |
 
-## Not available through the Enterprise MCP
+## Not available through the IT Admins MCP
 
 Per-person credit balances (used, left, blocked) need the cost management API. If the user wants
 them, tell them to run `Get-CopilotBillingHealth.ps1` without `-SkipBalances` and attach Findings.csv.

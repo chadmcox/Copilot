@@ -81,7 +81,7 @@ url: Best practices for Microsoft Entra Agent ID - https://learn.microsoft.com/e
 
     Output (in -OutputFolder): Findings.csv, Scorecard.csv, Packages.csv, DefenderAgents.csv,
     Connectors.csv and Report.html. Packages.csv, DefenderAgents.csv and Connectors.csv are the
-    files you attach in Copilot Cowork: the Enterprise MCP server can't read the Agent 365 catalog
+    files you attach in Copilot Cowork: the IT Admins MCP server can't read the Agent 365 catalog
     or run Defender hunting queries, so Cowork reads them from these files and reads everything
     else live. Use -PackagesOnly to write just those three files.
     The files name agents, groups and sponsors. Keep them private and out of source control.
@@ -1113,7 +1113,7 @@ $scorecard | Export-Csv (Join-Path $OutputFolder "Scorecard.csv") -NoTypeInforma
 $coworkPrompt = @"
 Run the agent and tools health check. Count anything unused for $StaleDays days as stale.
 
-Use the attached Packages.csv for agents and tools (including the mcpServers, mcpAuth, mcpRiskyTools, mcpSteeringTools, mcpUnannotatedTools, skillsWeakDescription and skillsExposed columns), the attached DefenderAgents.csv for agents Microsoft Defender found, and the attached Connectors.csv for synced Copilot connectors if there is one. Use the Microsoft MCP Server for Enterprise to read: service principals tagged as agents that aren't agent identities (agents without Agent ID); every agent identity with its sponsors, owners, Microsoft Graph permissions (app roles, and delegated grants with their consent type) and last sign-in; risky agents in Identity Protection; every agent identity blueprint with its sponsors, owners, inheritable permissions, credentials and description; agent user accounts; the groups listed in Packages.csv (owners and description); the Conditional Access policies; the active assignments of the AI Administrator, Agent ID Administrator and Agent Registry Administrator roles; the Copilot web search policy setting; and, for each authorized app in Connectors.csv, its service principal (display name and owning organization).
+Use the attached Packages.csv for agents and tools (including the mcpServers, mcpAuth, mcpRiskyTools, mcpSteeringTools, mcpUnannotatedTools, skillsWeakDescription and skillsExposed columns), the attached DefenderAgents.csv for agents Microsoft Defender found, and the attached Connectors.csv for synced Copilot connectors if there is one. Use the Microsoft MCP Server for IT Admins to read: service principals tagged as agents that aren't agent identities (agents without Agent ID); every agent identity with its sponsors, owners, Microsoft Graph permissions (app roles, and delegated grants with their consent type) and last sign-in; risky agents in Identity Protection; every agent identity blueprint with its sponsors, owners, inheritable permissions, credentials and description; agent user accounts; the groups listed in Packages.csv (owners and description); the Conditional Access policies; the active assignments of the AI Administrator, Agent ID Administrator and Agent Registry Administrator roles; the Copilot web search policy setting; and, for each authorized app in Connectors.csv, its service principal (display name and owning organization).
 
 This is read-only. Don't change anything in the tenant, and don't send any email or Teams message.
 

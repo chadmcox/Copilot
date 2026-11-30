@@ -13,7 +13,7 @@ Find what nobody uses in Microsoft 365 Copilot and Agent 365, then block or disa
 | [Get-AgentToolsReport.ps1](Get-AgentToolsReport.ps1) | Writes CSVs with a status and recommendation for every agent, tool, agent identity and blueprint | No |
 | [Invoke-AgentToolsCleanup.ps1](Invoke-AgentToolsCleanup.ps1) | Blocks agents and tools, and disables identities and blueprint principals marked in the CSVs. Saves an undo file | Yes. Use `-WhatIf` first |
 | [GitHub Copilot/](GitHub%20Copilot/readme.md) | The same review in GitHub Copilot (VS Code or the Copilot CLI). Copilot can run the report script for you, and the cleanup with `-WhatIf` only | No |
-| [Cowork/](Cowork/readme.md) | The same review in Copilot Cowork: the Enterprise MCP for Entra data, and the browser for admin center pages no API covers | No |
+| [Cowork/](Cowork/readme.md) | The same review in Copilot Cowork: the IT Admins MCP for Entra data, and the browser for admin center pages no API covers | No |
 
 Both scripts use only `Connect-MgGraph` and `Invoke-MgGraphRequest` (module Microsoft.Graph.Authentication) against Graph beta, and work in Windows PowerShell 5.1 and PowerShell 7.
 
@@ -62,7 +62,7 @@ Use PIM for the admin roles and activate them only for the run.
 .\Get-AgentToolsReport.ps1 -Days 90 -AuditDays 90
 ```
 
-Each script asks which Microsoft cloud to sign in to: **Global** (also GCC), **USGov** (GCC High) or **USGovDoD**. China isn't offered: the Copilot and agent APIs these scripts use aren't expected to work there. Press Enter for Global, or pass `-Environment` to skip the question. Not every Copilot or agent API exists in every national cloud, so check Microsoft's docs for yours. The Enterprise MCP server that the Cowork setup uses is [global cloud only](https://learn.microsoft.com/graph/mcp-server/overview), so in GCC High and DoD use the scripts.
+Each script asks which Microsoft cloud to sign in to: **Global** (also GCC), **USGov** (GCC High) or **USGovDoD**. China isn't offered: the Copilot and agent APIs these scripts use aren't expected to work there. Press Enter for Global, or pass `-Environment` to skip the question. Not every Copilot or agent API exists in every national cloud, so check Microsoft's docs for yours. The IT Admins MCP server that the Cowork setup uses is [global cloud only](https://learn.microsoft.com/graph/mcp-server/overview), so in GCC High and DoD use the scripts.
 
 Output goes to `.\AgentToolsReport-<date-time>\`: `Packages.csv`, `AgentIdentities.csv`, `Blueprints.csv` and, with `-AuditDays`, `AuditUsage.csv`. Keep it out of source control (the `.gitignore` here already excludes it).
 
@@ -134,7 +134,7 @@ For the full check-by-check mapping, see the [Agent and Tools Health Check](../A
 
 See **[Cowork/readme.md](Cowork/readme.md)**. The plugin has two skills:
 
-- **agent-tools-review** reads agent identities, blueprints and sign-ins live through the Microsoft MCP Server for Enterprise. The MCP server can't read the Agent 365 catalog or the audit log (no MCP scope covers them; the catalog returns 403), so for agents and tools you attach `Packages.csv`.
+- **agent-tools-review** reads agent identities, blueprints and sign-ins live through the Microsoft MCP Server for IT Admins. The MCP server can't read the Agent 365 catalog (it returns 403: the server blocks that workload, tested Nov 30, 2026) and doesn't run new audit log queries (a POST), so for agents and tools you attach `Packages.csv`.
 - **admin-center-tools-review** uses Cowork's browser to read the admin center pages that have no API (standalone MCP servers and skills, plugin status, the agent usage report) and recommends what to clean up. It only reads.
 
 ## Run it in GitHub Copilot

@@ -31,7 +31,7 @@ Checked Nov 19, 2026: the Cowork release log post and the existence of both Copi
 | Feed | How to read | Cite as |
 |---|---|---|
 | Microsoft Copilot Roadmap | Release Communications MCP: `get_recent_m365_roadmaps`, `get_m365_roadmap_by_id` | `[Roadmap] <ID> — <status>, <release month>` |
-| Message Center | Graph `GET /admin/serviceAnnouncement/messages` (ServiceMessage.Read.All), through the Enterprise MCP or a script the user runs | `[Message Center] MC<number>, <date>` |
+| Message Center | Graph `GET /admin/serviceAnnouncement/messages` (ServiceMessage.Read.All), through a script the user runs (not confirmed on the IT Admins MCP, which doesn't support Microsoft 365 APIs) | `[Message Center] MC<number>, <date>` |
 | Azure Updates | Release Communications MCP: `get_recent_azure_updates`, `get_azure_update_by_id` | `[Roadmap] Azure update <ID>` |
 | Power Platform release plans | Learn | `[MS Learn]` |
 

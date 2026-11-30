@@ -164,7 +164,7 @@ Every item starts at 100: High −25, Medium −10, Low −3 (Info 0), never bel
 
 Well governed % = step 5 ÷ step 1.
 
-## Manual checks (no API, or not readable through the Enterprise MCP)
+## Manual checks (no API, or not readable through the IT Admins MCP)
 
 - Entra > Entra ID > Users > User settings: **Users can register agent identity blueprints** (Microsoft docs call it *Users can create agent blueprints*) is No. It's Yes by default.
 - Entra > ID Governance > Lifecycle Workflows > Lifecycle Policies > Agent ID (Preview): the **default inactivity policy** (preview) is on. It notifies at 60 days, disables at 90, deletes at 455.
@@ -172,6 +172,6 @@ Well governed % = step 5 ÷ step 1.
 - Microsoft 365 admin center > Agents > Settings > **Sharing**: Specific users, not All users (applies only to Agent Builder agents).
 - Agents > Tools > Registry: standalone MCP servers and skills have clear names, owners and group-scoped availability.
 - Copilot > Connectors > Your connections: each synced connector is rolled out to the right people, and none is set so every user sees all content.
-- Sponsors attested each agent in the last 12 months (Microsoft suggests every 6 to 12 months) (the attestation API isn't readable through the Enterprise MCP).
+- Sponsors attested each agent in the last 12 months (Microsoft suggests every 6 to 12 months) (the attestation API isn't readable through the IT Admins MCP).
 
 If the browser is available in Cowork, read these pages and report what you see. Never change a setting.

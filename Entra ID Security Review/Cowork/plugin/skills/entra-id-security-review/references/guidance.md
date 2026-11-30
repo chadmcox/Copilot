@@ -47,7 +47,7 @@ Every finding names its sources in brackets after the fix, using the short names
 
 ## CISA SCuBA Entra ID policies
 
-How the review checks each policy. **Live** means a Graph call through the Enterprise MCP; **Manual** means it's on the manual checklist.
+How the review checks each policy. **Live** means a Graph call through the IT Admins MCP; **Manual** means it's on the manual checklist.
 
 | Policy | BOD 25-01 | In short | Checked |
 | --- | --- | --- | --- |

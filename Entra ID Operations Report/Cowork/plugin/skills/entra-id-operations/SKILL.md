@@ -6,7 +6,7 @@ description: |
   (MFA, passwordless, password protection, app credentials, Conditional Access, legacy auth,
   consent grants, user settings), governance (emergency access, privileged roles and PIM, access
   reviews, guests, entitlement management) and operations (recommendations, health alerts,
-  notifications). Reads the tenant through the Microsoft MCP Server for Enterprise, scores each
+  notifications). Reads the tenant through the Microsoft MCP Server for IT Admins, scores each
   area and builds an HTML report. Use when the user asks to "run the Entra ID operations report",
   "check Entra against the operations guide", "run the Entra ops guide checks", "how healthy is
   my Entra tenant", or attaches the findings CSV exported from an earlier report.
@@ -27,11 +27,12 @@ in the tenant. Never send an email or Teams message unless the user asks and app
 
 Everything below works the same, with these differences:
 
-- The Enterprise MCP tools (`microsoft_graph_get` and the rest) show up only if the user added the
-  **Microsoft MCP Server for Enterprise** server in VS Code, in Agent mode. If they're missing, say
+- The IT Admins MCP tools (`microsoft_graph_get` and the rest) show up only if the user added the
+  **Microsoft MCP Server for IT Admins** server in VS Code, in Agent mode. If they're missing, say
   so and point the user to the GitHub Copilot readme in the Copilot repo. Don't fall back to
   writing a Graph script.
-- The Copilot CLI doesn't have the Enterprise MCP sign-in set up, so in the CLI you can only
+- In the Copilot CLI, the IT Admins MCP works only if the user added it to `~/.copilot/mcp-config.json`
+  with their app's client ID (see the GitHub Copilot readme). If its tools are missing, you can only
   explain a findings CSV the user exported from an earlier report (Step 6, way B).
 - There's no OneDrive output folder. Save the report in the folder the user names, or the open
   workspace folder, and remind the user not to commit it: it describes the tenant's weak spots.
@@ -39,7 +40,7 @@ Everything below works the same, with these differences:
 
 ## Step 1: Test the connection
 
-**Call the Enterprise MCP connector's `microsoft_graph_get` tool directly, one call per request.
+**Call the IT Admins MCP connector's `microsoft_graph_get` tool directly, one call per request.
 Never write or run a script to call Microsoft Graph.** Scripts run in a sandbox that isn't signed
 in to the tenant, so every read from a script fails. Scripts are fine afterwards, for scoring the
 data you already read or writing the report file.
@@ -94,8 +95,8 @@ collections like `onPremisesProvisioningErrors` need the header `ConsistencyLeve
 | Entra recommendations | `GET /beta/directory/recommendations?$filter=status eq 'active'&$select=displayName,priority,featureAreas,impactType,currentScore,maxScore,actionSteps` |
 | Entra Health alerts | `GET /beta/reports/healthMonitoring/alerts?$filter=state eq 'active'&$select=alertType,scenario,state,createdDateTime` |
 
-**Not readable through the Enterprise MCP** (tested: the MCP returns 403 "not authorized by the
-available scopes"): Entra Connect sync features such as password hash sync
+**Not readable through the IT Admins MCP** (tested on the Enterprise MCP: it returned 403 "not authorized by the
+available scopes". Not re-tested on the IT Admins MCP, where a 403 can also mean the app lacks the Graph permission): Entra Connect sync features such as password hash sync
 (`/directory/onPremisesSynchronization`), Secure Score (`/security/secureScores`; use
 recommendations instead), pass-through authentication agents and private network connectors
 (`/onPremisesPublishingProfiles/...`), and the tenant-wide registration counts
@@ -159,7 +160,7 @@ document instead**, even a short one. If you can't read the template, say so and
    per area, the well-protected admins %, how many High and Medium findings, and the three fixes.
 
 If the user attached a findings CSV exported from an earlier report instead (way B), and the
-Enterprise MCP connector isn't available, skip Steps 1 to 5: explain the findings, give the top 3
+IT Admins MCP connector isn't available, skip Steps 1 to 5: explain the findings, give the top 3
 fixes, and rebuild the report from them (score each area from its findings as in rules.md, and say
 the scores only count the checks that raised findings).
 

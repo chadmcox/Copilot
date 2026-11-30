@@ -36,7 +36,7 @@ url: Build plugins for Copilot Cowork - https://learn.microsoft.com/copilot/cowo
     network call it makes.
 
     Two kinds of zip:
-      - Plugin (default): the skill plus the Enterprise MCP connector. Upload it in Cowork under
+      - Plugin (default): the skill plus the IT Admins MCP connector. Upload it in Cowork under
         Customize > Plugins > Upload plugin, or in the admin center under Agents > Tools > Registry.
       - Skill only (-SkillOnly): one skill, in one folder. Upload it in Cowork under
         Customize > Skills > Add > Upload skill. No connector, so Cowork works from the files you

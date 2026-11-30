@@ -57,7 +57,7 @@ url: Microsoft 365 Copilot Cost Management API overview - https://learn.microsof
     Report.html.
     The files show each person's spending. Keep them private and out of source control.
 
-    Policies.csv is also the file you attach in Copilot Cowork. The Enterprise MCP server
+    Policies.csv is also the file you attach in Copilot Cowork. The IT Admins MCP server
     can't read spending policies, so Cowork reads them from this file and reads groups,
     members, licenses and sign-ins live. Report.html includes the Cowork prompt.
     Use -PoliciesOnly to write just Policies.csv (quick, no group or member checks).
@@ -562,7 +562,7 @@ $people | Select-Object User, Enabled, License, Active, LastActivity, CoworkPoli
 $coworkPrompt = @"
 Run the Copilot billing health check.
 
-Use the attached Policies.csv for the spending policies. Use the Microsoft MCP Server for Enterprise to read, for every group in that file: the group type, owners, description, nested groups, and every member (including members of nested groups). For each member, read whether the account is enabled, the user type, the last successful sign-in, and their licenses. Use subscribedSkus to find which licenses include the Copilot service plan 3f30311c-6b1e-48a4-ab79-725b469da960.
+Use the attached Policies.csv for the spending policies. Use the Microsoft MCP Server for IT Admins to read, for every group in that file: the group type, owners, description, nested groups, and every member (including members of nested groups). For each member, read whether the account is enabled, the user type, the last successful sign-in, and their licenses. Use subscribedSkus to find which licenses include the Copilot service plan 3f30311c-6b1e-48a4-ab79-725b469da960.
 
 This is read-only. Don't change anything in the tenant, and don't send any email or Teams message.
 
