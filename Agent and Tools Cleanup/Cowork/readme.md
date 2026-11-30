@@ -24,7 +24,7 @@ Use GitHub Copilot in VS Code instead? The same skill works there, with a much s
 
 ## What Cowork can read through the IT Admins MCP
 
-Tested against a live tenant on Oct 31, 2026:
+Tested against a live tenant on Oct 31, 2026 through the Enterprise MCP (not yet re-tested on the IT Admins MCP):
 
 | Data | Graph call | Works through the MCP? |
 | --- | --- | --- |

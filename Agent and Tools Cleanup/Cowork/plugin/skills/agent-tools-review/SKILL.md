@@ -43,9 +43,9 @@ Use the Microsoft MCP Server for IT Admins `microsoft_graph_get` tool on the **b
 
 | Data | GET | Through the MCP |
 | --- | --- | --- |
-| Agent identities and sponsors | `/beta/servicePrincipals/graph.agentIdentity?$select=id,appId,displayName,accountEnabled,agentIdentityBlueprintId,createdDateTime&$expand=sponsors($select=id)` | Yes (MCP.Application.Read.All) |
-| Blueprint principals | `/beta/servicePrincipals/microsoft.graph.agentIdentityBlueprintPrincipal?$select=id,appId,displayName,accountEnabled` | Yes (MCP.Application.Read.All) |
-| Blueprints registered here | `/beta/applications/microsoft.graph.agentIdentityBlueprint?$select=id,appId,displayName,createdDateTime` | Yes (MCP.Application.Read.All) |
+| Agent identities and sponsors | `/beta/servicePrincipals/graph.agentIdentity?$select=id,appId,displayName,accountEnabled,agentIdentityBlueprintId,createdDateTime&$expand=sponsors($select=id)` | Yes (Application.Read.All) |
+| Blueprint principals | `/beta/servicePrincipals/microsoft.graph.agentIdentityBlueprintPrincipal?$select=id,appId,displayName,accountEnabled` | Yes (Application.Read.All) |
+| Blueprints registered here | `/beta/applications/microsoft.graph.agentIdentityBlueprint?$select=id,appId,displayName,createdDateTime` | Yes (Application.Read.All) |
 | Last sign-in of one identity or blueprint | `/beta/reports/servicePrincipalSignInActivities?$filter=appId eq '{appId}'` | Yes (AuditLog.Read.All) |
 | All sign-in activity | `/beta/reports/servicePrincipalSignInActivities` | Yes, but large. Prefer the per-appId filter when there are fewer than about 200 identities |
 | Agents and tools in the Agent 365 catalog | `/beta/copilot/admin/catalog/packages` | **No.** Returns 403 (the server blocks the Microsoft.CopilotPackage workload; tested Nov 30, 2026) |

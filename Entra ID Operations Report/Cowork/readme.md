@@ -17,7 +17,7 @@ Use GitHub Copilot in VS Code instead? The same skill works there, with a much s
 
 ## What Cowork can read
 
-Everything comes live from the IT Admins MCP. No files to attach. Tested against a live tenant on Nov 1, 2026:
+Everything comes live from the IT Admins MCP. No files to attach. Tested against a live tenant on Nov 1, 2026 through the Enterprise MCP (not yet re-tested on the IT Admins MCP):
 
 | Data | Where Cowork gets it |
 | --- | --- |

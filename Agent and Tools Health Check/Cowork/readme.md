@@ -17,7 +17,7 @@ Use GitHub Copilot in VS Code instead? The same skill works there, with a much s
 
 ## What you need to know first
 
-The IT Admins MCP server **can't read the Agent 365 catalog**: a request to `/copilot/admin/catalog/packages` returns 403 ("MCP app is not allowed to make a downstream call for workload Microsoft.CopilotPackage"), even with `CopilotPackages.Read.All` consented (tested Nov 30, 2026). So you give Cowork the agents and tools as a file, **Packages.csv**, and Defender's agent inventory as **DefenderAgents.csv**, and Cowork reads everything else live. Tested against a live tenant on Oct 31, 2026:
+The IT Admins MCP server **can't read the Agent 365 catalog**: a request to `/copilot/admin/catalog/packages` returns 403 ("MCP app is not allowed to make a downstream call for workload Microsoft.CopilotPackage"), even with `CopilotPackages.Read.All` consented (tested Nov 30, 2026). So you give Cowork the agents and tools as a file, **Packages.csv**, and Defender's agent inventory as **DefenderAgents.csv**, and Cowork reads everything else live. Tested against a live tenant on Oct 31, 2026 through the Enterprise MCP (not yet re-tested on the IT Admins MCP):
 
 | Data | Where Cowork gets it |
 | --- | --- |
