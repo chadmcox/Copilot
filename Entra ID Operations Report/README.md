@@ -81,7 +81,7 @@ The report describes your tenant's weak spots. Keep it private; the `.gitignore`
 
 Checked against Microsoft Learn and a live tenant on Nov 1, 2026.
 
-**Tested through the IT Admins MCP:** every Graph call in the skill returned data or an empty list (not an error), including role assignment schedules, PIM policies, access reviews, recommendations, health alerts, sign-in log filters and the authentication methods policy. The calls that return 403 are listed above.
+**Tested through the Enterprise MCP (not yet re-tested on the IT Admins MCP):** every Graph call in the skill returned data or an empty list (not an error), including role assignment schedules, PIM policies, access reviews, recommendations, health alerts, sign-in log filters and the authentication methods policy. The calls that return 403 are listed above.
 
 **Confirmed in Microsoft docs:** the guide's recommendations and numbers, the Graph permissions each check needs, Global Reader's reach and privileged label, and the least-privileged readers for each area.
 
