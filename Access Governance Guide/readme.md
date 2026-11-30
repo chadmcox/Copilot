@@ -1,6 +1,6 @@
 # Copilot Access Governance Guide
 
-Updated Nov 23, 2026 · @Chad Cox
+Updated Nov 30, 2026 · @Chad Cox
 
 This guide shows where to use each Copilot group. The scripts in this folder create the groups. You add each group to its admin center setting one time. After that, you add or remove people with access packages, not in the admin centers.
 
@@ -147,14 +147,14 @@ Copilot Platform Admin is made by `New-CopilotGroups.ps1`, gets its roles from `
 
 ## Do these first
 
-**At a glance, as of Nov 23, 2026:**
+**At a glance, as of Nov 30, 2026:**
 
-- **Overdue:** [1. Agent and plugin access](#1-check-agent-and-plugin-access-date-passed-do-it-now), [2. Advanced package uploads](#2-limit-who-can-upload-advanced-agent-and-plugin-packages), [3. Agent blueprints](#3-stop-every-user-from-creating-agent-blueprints-in-entra), [8. SharePoint](#8-sharepoint), [9. Agents that create their own identities](#9-find-agents-that-create-their-own-entra-agent-identities-date-passed-do-it-now), [12. Work IQ transcript access (Nov 14, only if apps need it)](#12-turn-on-work-iq-transcript-access-if-apps-need-it-date-passed)
-- **This week:** [19. Autopilot (new, Frontier, from Nov 17)](#19-turn-on-autopilot-for-a-small-group-frontier-from-nov-17-2026), [7. Copilot Code: Sandbox turns on by itself in late November](#7-set-the-copilot-code-controls-frontier), [6. Who can ask for Cowork, Code and Autopilot](#6-choose-who-can-ask-for-usage-based-billing-experiences-new-setting-mid-november), [11. Frontier members and the new Release preferences panel](#11-check-who-is-in-frontier-do-it-this-week), [15. Opal spending policy](#15-give-opal-users-a-spending-policy-from-nov-9-2026), [16. Intelligent call delegation](#16-keep-intelligent-call-delegation-working-as-early-as-nov-17-2026), [17. Power Platform connectors for Cowork](#17-review-power-platform-connectors-for-cowork-by-mid-november)
-- **This month:** [10. App Builder (Nov 30)](#10-tell-makers-to-move-apps-off-app-builder-by-nov-30-2026), [14. Copilot Studio spending (from Nov 20)](#14-decide-if-copilot-studio-spending-moves-to-cost-management-from-nov-20-2026), [18. Managed Runtime is GA: let shared apps run, and choose who builds apps (before mid-Dec)](#18-decide-who-can-run-shared-apps-managed-runtime)
+- **Overdue:** [1. Agent and plugin access](#1-check-agent-and-plugin-access-date-passed-do-it-now), [2. Advanced package uploads](#2-limit-who-can-upload-advanced-agent-and-plugin-packages), [3. Agent blueprints](#3-stop-every-user-from-creating-agent-blueprints-in-entra), [8. SharePoint](#8-sharepoint), [9. Agents that create their own identities](#9-find-agents-that-create-their-own-entra-agent-identities-date-passed-do-it-now), [10. App Builder retires today (Nov 30)](#10-tell-makers-to-move-apps-off-app-builder-by-nov-30-2026), [12. Work IQ transcript access (Nov 14, only if apps need it)](#12-turn-on-work-iq-transcript-access-if-apps-need-it-date-passed), [15. Opal spending policy](#15-give-opal-users-a-spending-policy-from-nov-9-2026), [16. Intelligent call delegation](#16-keep-intelligent-call-delegation-working-as-early-as-nov-17-2026), [17. Power Platform connectors for Cowork](#17-review-power-platform-connectors-for-cowork-by-mid-november)
+- **This week:** [21. In-app browsing: the device policies are out now (new)](#21-decide-on-in-app-browsing-in-the-copilot-desktop-app-by-jan-3-2027), [19. Autopilot (Frontier)](#19-turn-on-autopilot-for-a-small-group-frontier-from-nov-17-2026), [7. Copilot Code: Sandbox turns on by itself in late November](#7-set-the-copilot-code-controls-frontier), [6. Who can ask for Cowork, Code and Autopilot](#6-choose-who-can-ask-for-usage-based-billing-experiences-new-setting-mid-november), [11. Frontier members and the new Release preferences panel](#11-check-who-is-in-frontier-do-it-this-week), [20. Create Copilot Usage-Based Models Access before early December](#20-choose-who-can-keep-using-a-model-after-the-license-limit-december)
+- **Before mid-December:** [14. Copilot Studio spending (from Nov 20)](#14-decide-if-copilot-studio-spending-moves-to-cost-management-from-nov-20-2026), [18. Managed Runtime is GA: let shared apps run, and choose who builds apps](#18-decide-who-can-run-shared-apps-managed-runtime)
 - **No date, do once:** [4. Auto-apply new services](#4-turn-off-automatic-new-services-in-your-spending-policies), [5. Spending minimums](#5-check-your-spending-limits-meet-microsofts-new-minimums)
-- **December:** [20. Usage-based models in Chat and Office (Frontier early Dec, everyone mid-Dec)](#20-choose-who-can-keep-using-a-model-after-the-license-limit-december), [13. Teams AI meeting policies](#13-get-ready-for-the-new-teams-ai-meeting-policies-december), [6. Custom "Learn more" link (mid-Dec)](#6-choose-who-can-ask-for-usage-based-billing-experiences-new-setting-mid-november), scheduled prompts move to **Tasks → Scheduled**, old ones retire Dec 31 (MC1550533, see the [Agent Delegation Guide](../Agents/readme.md))
-- **January 2027:** [21. In-app browsing in the Copilot desktop app turns on (decide by Jan 3)](#21-decide-on-in-app-browsing-in-the-copilot-desktop-app-by-jan-3-2027). At the end of January, Cowork, Code and Autopilot show for every Copilot user, and the old discovery setting retires. Step 6 must be done by then (MC1546354)
+- **December:** [20. Usage-based models in Chat and Office (Frontier early Dec, everyone mid-Dec)](#20-choose-who-can-keep-using-a-model-after-the-license-limit-december), [13. Teams AI meeting policies](#13-get-ready-for-the-new-teams-ai-meeting-policies-december), [6. Custom "Learn more" link (mid-Dec)](#6-choose-who-can-ask-for-usage-based-billing-experiences-new-setting-mid-november), Copilot Studio agents on **GPT Chat Latest (October)** move to the November version on **Dec 23** (MC1566261, see the [Agent Delegation Guide](../Agents/readme.md)), scheduled prompts move to **Tasks → Scheduled**, old ones retire Dec 31 (MC1550533, see the [Agent Delegation Guide](../Agents/readme.md))
+- **January 2027:** [21. In-app browsing in the Copilot desktop app (decide by Jan 3)](#21-decide-on-in-app-browsing-in-the-copilot-desktop-app-by-jan-3-2027). At the end of January, Cowork, Code and Autopilot show for every Copilot user, and the old discovery setting retires. Step 6 must be done by then (MC1546354)
 
 ### 1. Check Agent and plugin access (date passed, do it now)
 
@@ -291,6 +291,8 @@ See [Grant agents access to Microsoft 365 resources](https://learn.microsoft.com
 
 *Not checked.* Tell people who built apps with the **App Builder agent** or **vibe.powerapps.com** to move them to Cowork or Copilot Studio. New apps there are already blocked. Both retire on Nov 30, 2026, and apps not moved by then can't be opened (MC1505609).
 
+**Nov 30, 2026: today is the last day.** If a maker missed it, they rebuild the app in Cowork or Copilot Studio. Tell your help desk. This step drops off the list next week.
+
 ### 11. Check who is in Frontier (do it this week)
 
 From November 2026, people in Frontier also get public previews in Teams, new Outlook, OneDrive and SharePoint, not only Copilot (MC1529472). You can't change Targeted release enrollment after November, and it retires in January 2027 (MC1490899).
@@ -351,7 +353,7 @@ From Nov 9, 2026, Opal needs usage-based billing and a spending policy (MC154033
 3. If it's there, name the policy **Opal Frontier**. Scope it to **Copilot + Opal Access**. Check only **Opal**. Turn the per-user limit on (at least 2,000 credits a month). Finish the wizard.
 4. If it isn't there yet, select **Cancel** and check again next week.
 
-Microsoft docs didn't list Opal as a service on Nov 9, 2026, so this comes from the Message Center post only.
+*From Microsoft docs, Nov 30, 2026 ([Understand usage-based billing](https://learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits#services-managed-by-usage-based-billing)):* **Opal** is now on Microsoft's list of usage-based services. If it still isn't in your wizard, check again next week.
 
 ### 16. Keep Intelligent call delegation working (as early as Nov 17, 2026)
 
@@ -418,7 +420,11 @@ Autopilot is an always-on agent that works for one person. It has its own Entra 
 - **Memory is always on.** Your Copilot personalization settings don't apply to Autopilot.
 - **No eDiscovery, retention or legal hold** for Autopilot chats yet. Keep people on legal hold out of the group.
 - **Conditional Access:** policies that target **All users** don't cover the Autopilot's agent identity. Add agent identities to the policies you rely on.
-- **Model:** it uses OpenAI as a Microsoft subprocessor. If you turned OpenAI off, it uses an Azure OpenAI model instead.
+- **Model:** it uses GPT-6.1 Sol from OpenAI as a Microsoft subprocessor. If you turned OpenAI off, it uses GPT-5.6 Sol in Azure OpenAI instead. There's no model picker for Autopilot.
+- **It stops without a message.** If a person isn't in a spending policy with Autopilot, or the policy runs out of credits, Autopilot just stops. It doesn't tell them why. Tell users to contact the help desk if their Autopilot stops answering. Add an alert to the **Autopilot Frontier** policy.
+- **Labeled files aren't skipped.** Autopilot can read email and files with sensitivity labels. Use permissions and encryption to keep content away from it.
+- **Edge on the person's PC:** where it's turned on, Autopilot can work in Microsoft Edge on the person's device, and asks before payments or account changes. Your Edge policies and DLP still apply.
+- **Privacy and legal requests:** an admin can export one person's Autopilot memory and sessions with Microsoft's export script. Admins can't delete that data for the person. For bulk or leaver deletion, open a Microsoft support case. *From Microsoft docs ([Export a user's Autopilot data](https://learn.microsoft.com/copilot/autopilot/admin-configure#export-a-users-autopilot-data)).*
 - **To stop one person's Autopilot:** take them out of **Copilot + Autopilot Access**. Then go to **Agents** → **All agents** → **Autopilot (Frontier)** → **Instances**, and block or delete their Autopilot. Removing them from the group alone doesn't remove an Autopilot they already have. Blocking can take about an hour.
 - **Who does it:** *Not checked.* Use **Copilot Agent Management Admin** (AI Administrator) to activate it, and **Copilot Billing Admin** (Billing Administrator) to create the policy.
 
@@ -439,12 +445,21 @@ People still need the AI provider group for the model they want, like **Copilot 
 
 ### 21. Decide on in-app browsing in the Copilot desktop app (by Jan 3, 2027)
 
-From early January 2027, links in Copilot chat open inside the Copilot desktop app on Windows and Mac, next to the chat (MC1560922). It's on by default. This isn't Cowork browser use, so **Copilot + Cowork Browser Access** doesn't control it. It's a device policy, not a group setting.
+From early January 2027, links in Copilot chat can open inside the Copilot desktop app on Windows and Mac, next to the chat (MC1560922). This isn't Cowork browser use, so **Copilot + Cowork Browser Access** doesn't control it. It's a device policy, not a group setting.
 
-- **To keep it off:** set the `BrowsingEnabled` policy to **Off** in Intune (or your device management tool) before early January.
-- **To allow it:** do nothing. Review the new in-app browsing policies (downloads, permissions, sign-in and network) when Microsoft publishes the docs.
+**New on Nov 30, 2026 (MC1568702):** the device policies for the built-in browser are out now. They cover allowed and blocked sites, downloads, cookies, pop-ups, sign-in and network.
 
-*From Message Center only.* Microsoft hasn't published the docs for these policies yet.
+**Microsoft's posts and docs don't agree on the default.** MC1560922 says it turns on by default in January. MC1568702 and Microsoft docs say it's off for work accounts unless you turn on `BrowsingEnabled`. So set the policy yourself. Then the default doesn't matter.
+
+*From Microsoft docs ([Configure Microsoft Copilot policies](https://learn.microsoft.com/windows/client-management/configure-microsoft-copilot-policies)):*
+
+1. Download the Microsoft Copilot policy templates and import `copilotapp.admx` into Intune. (On Mac, use the domain `com.microsoft.Copilot`.)
+2. Create a policy under **Microsoft Copilot** → **Browsing**. Set **Enable browsing capabilities** (`BrowsingEnabled`):
+   - **To keep it off:** set it to **Disabled**. Links open in the person's default browser.
+   - **To allow it:** set it to **Enabled**. Then, under **Microsoft Copilot**, also set **URLBlocklist** (and **URLAllowlist** if you use one), **DownloadRestrictions**, and **EdgeEntraCopilotPageContext** (whether Copilot can read the open page) to match your Edge policies.
+3. Assign the policy to your devices. Test sign-in to your main sites with a small group first.
+
+`BrowsingEnabled` doesn't stop Cowork from opening websites to finish a task. To control that, use `CopilotCoworkToolActionsEnabled` (see Copilot + Cowork Browser Access).
 
 ## Feature access groups
 
@@ -837,6 +852,8 @@ The page says this affects agents built with Agent Builder, and people who can't
 
 **New: plugins in PowerPoint (late November 2026).** Copilot in PowerPoint can use plugins too (MC1556104). It uses the same plugin settings above, so check **Available to** on each plugin before the rollout.
 
+**New: Sales plugin (late November 2026).** Sales skills in PowerPoint become a **Sales** plugin that people turn on from **Choose plugins** in Copilot or **Plugins** in Cowork (MC1558023). Go to **Agents** → **Tools** → **Plugins**, select **Sales**, and set **Available to** to your sellers group, not all users.
+
 ### Copilot Teams Policy Exceptions
 
 *Checked in the admin center on Oct 23, 2026.*
@@ -999,7 +1016,15 @@ What changed in the admin centers on Oct 23, 2026, and every Message Center post
 
 ## Sources
 
-Microsoft docs I read for this version (Nov 23, 2026):
+Microsoft docs I read for this version (Nov 30, 2026):
+
+- [Configure Microsoft Copilot policies (BrowsingEnabled and in-app browsing policies)](https://learn.microsoft.com/windows/client-management/configure-microsoft-copilot-policies)
+- [Manage Copilot Code for your organization: device policy](https://learn.microsoft.com/copilot/code/code-admin#device-policy)
+- [Configure Autopilot (Frontier): export a user's Autopilot data](https://learn.microsoft.com/copilot/autopilot/admin-configure#export-a-users-autopilot-data)
+- [Access requests to usage-based billing experiences](https://learn.microsoft.com/copilot/implement/request-access-usage-based-billing-experiences)
+- Message Center, Nov 30: MC1568702, MC1566261, MC1558023, MC1567263, MC1523085, MC1566260, MC1530595
+
+From Nov 23, 2026:
 
 - [Configure Autopilot (Frontier) for your organization](https://learn.microsoft.com/copilot/autopilot/admin-configure)
 - [Understand usage-based billing: services managed by usage-based billing](https://learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits#services-managed-by-usage-based-billing)
