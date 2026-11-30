@@ -9,7 +9,7 @@ Ask **GitHub Copilot in VS Code** (agent mode) or the **Copilot CLI** about Copi
 ## Short version
 
 1. Get the files and run `Install-GitHubCopilotSkill.ps1` from this folder (about 2 minutes).
-2. Add the **Microsoft Learn** and **Microsoft Release Communications** MCP servers (no sign-in). Optionally add the **Microsoft MCP Server for Enterprise** for read-only tenant reads.
+2. Add the **Microsoft Learn** and **Microsoft Release Communications** MCP servers (no sign-in). Optionally add the **Microsoft MCP Server for IT Admins** for read-only tenant reads.
 3. Open Copilot Chat in **Agent** mode and type `/copilot-ai-sme`, or just ask.
 
 ## The MCP servers it uses
@@ -18,7 +18,7 @@ Ask **GitHub Copilot in VS Code** (agent mode) or the **Copilot CLI** about Copi
 | --- | --- | --- | --- |
 | Microsoft Learn | `https://learn.microsoft.com/api/mcp` | None | Checking every claim against Microsoft docs |
 | Microsoft Release Communications | `https://www.microsoft.com/releasecommunications/mcp` | None | Microsoft Copilot Roadmap and Azure Updates |
-| Microsoft MCP Server for Enterprise (optional) | `https://mcp.svc.cloud.microsoft/enterprise` | Work account; admin turns it on once per tenant | Read-only Graph: Message Center, licenses |
+| Microsoft MCP Server for IT Admins (optional) | `https://mcp.svc.cloud.microsoft/admin` | Work account; admin registers an app once per tenant | Read-only Graph: licenses. Message Center isn't confirmed on this server |
 
 Without the Learn server, the skill uses whatever web tool the session has, or marks answers **Unverified** and lists the pages to check.
 
@@ -47,7 +47,7 @@ Run it again to update the skill. Add `-NoMcpConfig` to skip writing `mcp.json`.
 
 In VS Code: **Command Palette > MCP: Add Server > HTTP**, once per URL in the table above. Or copy [mcp.json](mcp.json) into your workspace's `.vscode` folder.
 
-For the Enterprise MCP, an admin turns it on once per tenant (step 1 of the [Entra ID Security Review tenant setup](../../Entra%20ID%20Security%20Review/Cowork/readme.md#1-turn-on-the-enterprise-mcp-server-in-your-tenant)).
+For the IT Admins MCP, an admin registers an app once per tenant (see the [tenant setup](../../Entra%20ID%20Security%20Review/GitHub%20Copilot/readme.md#tenant-setup-for-the-it-admins-mcp-admin-once-per-tenant)), then you put its Application (client) ID in the `oauth.clientId` of the `mcp-admin` entry in [mcp.json](mcp.json) (or pass `-McpClientId` to the installer).
 
 On **Copilot Business or Enterprise**, your GitHub org or enterprise must allow the **MCP servers in Copilot** policy.
 
@@ -72,4 +72,4 @@ Scripts it writes go in the open workspace folder. Don't commit output that hold
 - [Use Agent Skills in VS Code](https://code.visualstudio.com/docs/agent-customization/agent-skills)
 - [Microsoft Learn MCP Server](https://learn.microsoft.com/training/support/mcp)
 - [Microsoft Release Communications MCP Server](https://learn.microsoft.com/microsoft-365/admin/manage/mrc-mcp)
-- [Get started with the Microsoft MCP Server for Enterprise](https://learn.microsoft.com/graph/mcp-server/get-started)
+- [Get started with the Microsoft MCP Server for IT Admins](https://learn.microsoft.com/graph/mcp-server/get-started)

@@ -15,7 +15,7 @@
   },
   "description": {
     "short": "Read-only check of Copilot spending policies, groups and members",
-    "full": "Checks Microsoft 365 Copilot spending policies, the groups they use and the people in those groups, then explains how to fix each problem. Reads groups, members, licenses and sign-ins through the Microsoft MCP Server for Enterprise. Read-only."
+    "full": "Checks Microsoft 365 Copilot spending policies, the groups they use and the people in those groups, then explains how to fix each problem. Reads groups, members, licenses and sign-ins through the Microsoft MCP Server for IT Admins. Read-only."
   },
   "icons": {
     "color": "color.png",
@@ -27,12 +27,12 @@
   ],
   "agentConnectors": [
     {
-      "id": "enterprise-mcp",
-      "displayName": "Microsoft MCP Server for Enterprise",
+      "id": "it-admins-mcp",
+      "displayName": "Microsoft MCP Server for IT Admins",
       "description": "Read-only Microsoft Graph calls for Microsoft Entra users, groups, licenses, sign-ins and access reviews, as the signed-in admin.",
       "toolSource": {
         "remoteMcpServer": {
-          "mcpServerUrl": "https://mcp.svc.cloud.microsoft/enterprise",
+          "mcpServerUrl": "https://mcp.svc.cloud.microsoft/admin",
           "authorization": {
             "type": "OAuthPluginVault",
             "referenceId": "REPLACE-WITH-OAUTH-CLIENT-REGISTRATION-ID"

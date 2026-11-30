@@ -15,7 +15,7 @@
   },
   "description": {
     "short": "Read-only Entra ID security review: CISA, CIS and attack paths",
-    "full": "Reviews a Microsoft Entra tenant against the CISA SCuBA Entra ID baseline, the CIS Microsoft 365 Foundations Benchmark, the Attack and Defense Playbook for Microsoft Entra and Microsoft, NSA and Mandiant incident guidance: privileged access, authentication methods, Conditional Access and risk, app consent and credentials, hybrid and federation, guests and cross-tenant settings, device settings and recent risky changes. Scores each area, maps each finding to the attack it helps stop and explains the fix. Reads Entra through the Microsoft MCP Server for Enterprise. Read-only."
+    "full": "Reviews a Microsoft Entra tenant against the CISA SCuBA Entra ID baseline, the CIS Microsoft 365 Foundations Benchmark, the Attack and Defense Playbook for Microsoft Entra and Microsoft, NSA and Mandiant incident guidance: privileged access, authentication methods, Conditional Access and risk, app consent and credentials, hybrid and federation, guests and cross-tenant settings, device settings and recent risky changes. Scores each area, maps each finding to the attack it helps stop and explains the fix. Reads Entra through the Microsoft MCP Server for IT Admins. Read-only."
   },
   "icons": {
     "color": "color.png",
@@ -27,12 +27,12 @@
   ],
   "agentConnectors": [
     {
-      "id": "enterprise-mcp",
-      "displayName": "Microsoft MCP Server for Enterprise",
+      "id": "it-admins-mcp",
+      "displayName": "Microsoft MCP Server for IT Admins",
       "description": "Read-only Microsoft Graph calls for Microsoft Entra: users, groups, domains, applications and service principals, consent grants, roles and PIM, Conditional Access, authentication methods and strengths, device registration and cross-tenant policies, audit and sign-in logs, risky users and access reviews, as the signed-in admin.",
       "toolSource": {
         "remoteMcpServer": {
-          "mcpServerUrl": "https://mcp.svc.cloud.microsoft/enterprise",
+          "mcpServerUrl": "https://mcp.svc.cloud.microsoft/admin",
           "authorization": {
             "type": "OAuthPluginVault",
             "referenceId": "REPLACE-WITH-OAUTH-CLIENT-REGISTRATION-ID"

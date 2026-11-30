@@ -4,32 +4,32 @@ Run the agent and tools health check from **GitHub Copilot in VS Code** (agent m
 
 **Read-only.** The skill never changes your tenant, and VS Code asks you before it runs any command or tool.
 
-> GitHub Copilot, VS Code and the Enterprise MCP server change often, and parts are in preview. Test this in your own tenant first.
+> GitHub Copilot, VS Code and the IT Admins MCP server change often, and parts are in preview. Test this in your own tenant first.
 
 ## Short version
 
 1. [Set up](#set-up-each-person-about-5-minutes) (about 5 minutes): get the files and run `Install-GitHubCopilotSkill.ps1` from this folder.
-2. For the live check, add the Enterprise MCP server. An admin does the [tenant setup](#tenant-setup-for-the-enterprise-mcp-admin-once-per-tenant) once.
-3. Open VS Code agent mode or the Copilot CLI and [ask Copilot to run it](#run-it). Copilot runs `Get-AgentToolsHealth.ps1` for you, or reads live through the Enterprise MCP.
+2. For the live check, add the IT Admins MCP server. An admin does the [tenant setup](#tenant-setup-for-the-it-admins-mcp-admin-once-per-tenant) once.
+3. Open VS Code agent mode or the Copilot CLI and [ask Copilot to run it](#run-it). Copilot runs `Get-AgentToolsHealth.ps1` for you, or reads live through the IT Admins MCP.
 4. Open the HTML report. Start with the lowest-scoring area; every finding has a fix.
 
 ## Why use GitHub Copilot instead of Cowork
 
 | | GitHub Copilot | Copilot Cowork |
 | --- | --- | --- |
-| Agent 365 catalog and Defender's agent inventory | **Read live.** Copilot runs `Get-AgentToolsHealth.ps1` for you, signed in as you | Attach Packages.csv and DefenderAgents.csv. The Enterprise MCP can't read them |
-| Enterprise MCP setup | One PowerShell command per tenant. VS Code is already registered | App registration, Teams Developer Portal, plugin upload |
+| Agent 365 catalog and Defender's agent inventory | **Read live.** Copilot runs `Get-AgentToolsHealth.ps1` for you, signed in as you | Attach Packages.csv and DefenderAgents.csv. The IT Admins MCP can't read them |
+| IT Admins MCP setup | One script per tenant. VS Code needs its own app registration | App registration, Teams Developer Portal, plugin upload |
 | Where results go | A folder on your computer | Your OneDrive Cowork folder |
 | Licenses | A GitHub Copilot plan | A Microsoft 365 Copilot license with Cowork |
 | Manual checks (admin center settings) | VS Code's browser tools can read them | Cowork's Edge browser access |
-| Clouds | Script: Global, GCC High, DoD. Enterprise MCP: Global only | Global only |
+| Clouds | Script: Global, GCC High, DoD. IT Admins MCP: Global only | Global only |
 
 ## VS Code, the CLI, or something else?
 
 | Where | Works? | Notes |
 | --- | --- | --- |
-| **VS Code** with GitHub Copilot, agent mode | **Yes (recommended)** | The skill, the script and the Enterprise MCP all work |
-| **GitHub Copilot CLI** (`copilot` in a terminal) | Yes, with the script | Reads the same `~/.copilot/skills` folder. The Enterprise MCP sign-in is set up for VS Code only, so use the script |
+| **VS Code** with GitHub Copilot, agent mode | **Yes (recommended)** | The skill, the script and the IT Admins MCP all work |
+| **GitHub Copilot CLI** (`copilot` in a terminal) | Yes, with the script | Reads the same `~/.copilot/skills` folder. The IT Admins MCP sign-in is set up for VS Code only, so use the script |
 | Visual Studio | Not covered | Use VS Code |
 | Copilot on github.com (cloud agent) | No | It runs in GitHub's cloud and can't sign in to your tenant |
 
@@ -40,7 +40,7 @@ So yes: VS Code needs its own setup (below). The CLI needs nothing extra once th
 - **VS Code** with the **GitHub Copilot** extension, signed in to a GitHub account with Copilot, and Chat in **Agent** mode.
 - **PowerShell 7** (or Windows PowerShell 5.1) with the **Microsoft.Graph.Authentication** module: `Install-Module Microsoft.Graph.Authentication -Scope CurrentUser`.
 - Membership in **Copilot Health Check Users**, activated in PIM before you run the check. See [Who runs it](../README.md#who-runs-it-copilot-health-check-users). The script needs Security Reader for Defender; without it, run with `-SkipDefender`. It needs Reports Reader for Copilot agent adoption; without it, run with `-SkipCopilotUsage`.
-- For the live Enterprise MCP way only:
+- For the live IT Admins MCP way only:
   - The tenant setup below, done once by an admin.
   - On **Copilot Business or Enterprise**, your GitHub org or enterprise must allow the **MCP servers in Copilot** policy.
 
@@ -65,12 +65,12 @@ cd "Agent and Tools Health Check\GitHub Copilot"
 
 The skill folder holds SKILL.md, the rules and guidance, the report template and `scripts/Get-AgentToolsHealth.ps1`. Run the installer again to update it.
 
-### 3. Add the Enterprise MCP server (optional, for the live check)
+### 3. Add the IT Admins MCP server (optional, for the live check)
 
 Skip this if you only want Copilot to run the script.
 
 - **Workspace scope:** the installer already wrote `.vscode/mcp.json`. Open the folder in VS Code and start the server when asked.
-- **User scope:** use Microsoft's [Install Microsoft MCP Server for Enterprise](https://vscode.dev/redirect/mcp/install?name=Microsoft%20MCP%20Server%20for%20Enterprise&config=%7b%22name%22:%22Microsoft%20MCP%20Server%20for%20Enterprise%22%2c%22type%22:%22http%22%2c%22url%22:%22https://mcp.svc.cloud.microsoft/enterprise%22%7d) link, or run **MCP: Add Server** from the Command Palette, pick **HTTP**, and enter `https://mcp.svc.cloud.microsoft/enterprise`. [mcp.json](mcp.json) in this folder has the same entry to copy.
+- **User scope:** in VS Code run **MCP: Open User Configuration** and add the entry from [mcp.json](mcp.json) in this folder. Put your app's **Application (client) ID** in `oauth.clientId`. VS Code can't use the IT Admins MCP server without it.
 
 VS Code opens a browser to sign in. Use your admin account, the one in Copilot Health Check Users.
 
@@ -79,19 +79,19 @@ VS Code opens a browser to sign in. Use your admin account, the one in Copilot H
 In Copilot Chat (Agent mode), type `/agent-tools-health`. You should see the skill. Then:
 
 - **Script:** ask *"Run the agent and tools health check with the script. Use the Global cloud and save the results to C:\Copilot Health Checks."*
-- **Enterprise MCP:** ask *"How many agent identities are in my tenant?"* Copilot should call `microsoft_graph_get`.
+- **IT Admins MCP:** ask *"How many agent identities are in my tenant?"* Copilot should call `microsoft_graph_get`.
 
-## Tenant setup for the Enterprise MCP (admin, once per tenant)
+## Tenant setup for the IT Admins MCP (admin, once per tenant)
 
-You need **Application Administrator** or **Cloud Application Administrator**. If you already did step 1 of the [Cowork setup](../Cowork/readme.md#1-turn-on-the-enterprise-mcp-server-in-your-tenant), it's done: the same command sets up VS Code.
+You need **Cloud Application Administrator** or **Application Administrator**. Microsoft's default Visual Studio Code app isn't supported by the IT Admins MCP server, so VS Code signs in with an app registration of your own ([Get started](https://learn.microsoft.com/graph/mcp-server/get-started#migrate-from-microsoft-mcp-server-for-enterprise)). Run this once in PowerShell:
 
 ```powershell
-Install-Module Microsoft.Entra.Beta -Force -AllowClobber
-Connect-Entra -Scopes 'Application.ReadWrite.All', 'Directory.Read.All', 'DelegatedPermissionGrant.ReadWrite.All'
-Grant-EntraBetaMCPServerPermission -ApplicationName VisualStudioCode
+& "..\..\MCP Admin Server Setup\New-McpAdminApp.ps1" -Client VSCode -Solution AgentToolsHealth
 ```
 
-This registers the Microsoft MCP Server for Enterprise and grants Microsoft's **Visual Studio Code** app (appId `aebc6443-996d-45c2-90f0-388ff96faa56`) its read-only MCP scopes. No app registration, client secret or Teams Developer Portal step is needed. The MCP server acts as the signed-in person, so people still see only what their activated roles allow.
+It creates a single-tenant app with the `http://localhost` redirect URI under **Mobile and desktop applications** (a public client, so no secret), adds the read-only Graph permissions this solution needs plus the three the server requires, and grants admin consent. It prints the **Application (client) ID**. Put it in `oauth.clientId` in mcp.json, or pass it to the installer with `-McpClientId`.
+
+Already set up another solution in this repo for VS Code? Run the script again with `-ApplicationId "<Application (client) ID>"` and this solution's name to add its permissions to the same app. The MCP server acts as the signed-in person, so people still see only what their activated roles allow. The Copilot CLI uses the same app with `http://127.0.0.1` added to its manifest (`-Client CopilotCLI` does that).
 
 ## Run it
 
@@ -107,7 +107,7 @@ Copilot runs `scripts/Get-AgentToolsHealth.ps1 -Environment Global -OutputFolder
 
 Use **USGov** for GCC High or **USGovDoD** for DoD. Add *"stale after 60 days"* (`-StaleDays 60`), *"skip Defender"* (`-SkipDefender`), *"skip Copilot usage"* (`-SkipCopilotUsage`), *"skip connectors"* (`-SkipConnectors`) or *"no Agent 365 license"* (`-SkipPackages`) as needed.
 
-### Way 2: live through the Enterprise MCP
+### Way 2: live through the IT Admins MCP
 
 Put Packages.csv, DefenderAgents.csv and Connectors.csv in your folder (ask Copilot to run the script with `-PackagesOnly`, or see [Get Packages.csv and DefenderAgents.csv](../Cowork/readme.md#get-packagescsv-and-defenderagentscsv)), add them to the chat (drag them in, or type `#` and pick the files), then paste [the Cowork prompt](../Cowork/readme.md#the-prompt). Copilot reads agent identities, blueprints, groups and Conditional Access live and builds **Agent and Tools Health.html** from the template.
 
@@ -145,7 +145,7 @@ Some settings have no API (blueprint creation, the inactivity policy, external p
 | File | What it is |
 | --- | --- |
 | [Install-GitHubCopilotSkill.ps1](Install-GitHubCopilotSkill.ps1) | Installs the skill and the script for GitHub Copilot, and writes `.vscode/mcp.json` for a workspace |
-| [mcp.json](mcp.json) | The Enterprise MCP entry for `.vscode/mcp.json`, if you'd rather copy it by hand |
+| [mcp.json](mcp.json) | The IT Admins MCP entry for `.vscode/mcp.json`, if you'd rather copy it by hand |
 
 The skill itself lives in [../Cowork/plugin/skills/agent-tools-health](../Cowork/plugin/skills/agent-tools-health/SKILL.md), so Cowork and GitHub Copilot always use the same rules.
 
@@ -159,5 +159,5 @@ The results name agents, sponsors, groups and permissions. Keep the output folde
 - [Use Agent Skills in VS Code](https://code.visualstudio.com/docs/agent-customization/agent-skills)
 - [MCP configuration reference for VS Code](https://code.visualstudio.com/docs/agents/reference/mcp-configuration)
 - [Extending GitHub Copilot Chat with MCP (the MCP servers policy)](https://docs.github.com/copilot/how-tos/context/model-context-protocol/extending-copilot-chat-with-mcp)
-- [Get started with the Microsoft MCP Server for Enterprise](https://learn.microsoft.com/graph/mcp-server/get-started)
-- [Overview of the Microsoft MCP Server for Enterprise](https://learn.microsoft.com/graph/mcp-server/overview)
+- [Get started with the Microsoft MCP Server for IT Admins](https://learn.microsoft.com/graph/mcp-server/get-started)
+- [Overview of the Microsoft MCP Server for IT Admins](https://learn.microsoft.com/graph/mcp-server/overview)

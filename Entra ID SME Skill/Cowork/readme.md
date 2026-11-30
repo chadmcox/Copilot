@@ -4,11 +4,11 @@ Ask **Microsoft Copilot Cowork** Entra ID questions and get answers checked agai
 
 Use GitHub Copilot in VS Code instead? The same skill works there. See [GitHub Copilot/readme.md](../GitHub%20Copilot/readme.md).
 
-> Microsoft changes Cowork, plugins and the Enterprise MCP server often, and parts are in preview. Test this in your own tenant first.
+> Microsoft changes Cowork, plugins and the IT Admins MCP server often, and parts are in preview. Test this in your own tenant first.
 
 ## Short version
 
-1. Pick a way. **B (skill only)** is enough for most questions. **A (plugin)** adds live, read-only tenant reads through the Enterprise MCP.
+1. Pick a way. **B (skill only)** is enough for most questions. **A (plugin)** adds live, read-only tenant reads through the IT Admins MCP.
 2. Set it up: [Way B](#way-b-skill-only) (each person, about 2 minutes) or [Way A](#way-a-plugin-with-the-enterprise-mcp-admin-once-per-tenant).
 3. Ask a question, for example: *"We're still on the legacy ID Protection user risk policy. What now?"*
 
@@ -17,7 +17,7 @@ Use GitHub Copilot in VS Code instead? The same skill works there. See [GitHub C
 | Way | Setup | What Cowork can do |
 | --- | --- | --- |
 | **B. Skill only** (start here) | Each person, about 2 minutes | Answers and checks them against Microsoft Learn and Graph; writes KQL and Graph PowerShell for you to run; explains files you attach (CA policy JSON, sign-in exports) |
-| **A. Plugin with the Enterprise MCP** | An admin does it once | Everything in B, plus read-only reads of your tenant, such as your CA policies or authentication methods policy |
+| **A. Plugin with the IT Admins MCP** | An admin does it once | Everything in B, plus read-only reads of your tenant, such as your CA policies or authentication methods policy |
 
 ## Way B: skill only
 
@@ -27,11 +27,11 @@ Use GitHub Copilot in VS Code instead? The same skill works there. See [GitHub C
 
 > **"That archive has files outside the folder containing SKILL.md"** means you uploaded the plugin zip under Skills. The skills box only takes the `-SkillOnly` zip.
 
-## Way A: plugin with the Enterprise MCP (admin, once per tenant)
+## Way A: plugin with the IT Admins MCP (admin, once per tenant)
 
 The setup is the same as the [Entra ID Security Review](../../Entra%20ID%20Security%20Review/Cowork/readme.md#way-a-admin-setup-once-per-tenant). **Already set that up?** Reuse its app registration and OAuth client registration, and go straight to step 2 below.
 
-1. Do steps 1 to 4 of the [Entra ID Security Review admin setup](../../Entra%20ID%20Security%20Review/Cowork/readme.md#way-a-admin-setup-once-per-tenant): turn on the Enterprise MCP server, register the app, grant the read-only MCP scopes, and register the OAuth client in the Teams Developer Portal. Name the app and registration **Entra ID SME - Cowork** if you're not reusing them.
+1. Do steps 1 and 2 of the [Entra ID Security Review admin setup](../../Entra%20ID%20Security%20Review/Cowork/readme.md#way-a-admin-setup-once-per-tenant): register the app and give it the read-only permissions (`New-McpAdminApp.ps1`), then register the OAuth client in the Teams Developer Portal. Name the app and registration **Entra ID SME - Cowork** if you're not reusing them.
 2. Build the plugin:
 
    ```powershell
@@ -57,7 +57,7 @@ The MCP server acts as the signed-in person, so it can't see more than their act
 
 | File | What it is |
 | --- | --- |
-| [plugin/manifest.json](plugin/manifest.json) | Plugin manifest: the skill plus the Enterprise MCP connector |
+| [plugin/manifest.json](plugin/manifest.json) | Plugin manifest: the skill plus the IT Admins MCP connector |
 | [plugin/skills/entra-id-sme/SKILL.md](plugin/skills/entra-id-sme/SKILL.md) | The skill: anti-hallucination rules, verification workflow, modes, output format, change safety |
 | [plugin/skills/entra-id-sme/references/](plugin/skills/entra-id-sme/references) | Per-area pointers, author wiki guidance, script and KQL index, gotchas, test prompts |
 | [New-CoworkPluginPackage.ps1](New-CoworkPluginPackage.ps1) | Builds the plugin zip with your registration ID, or the skill-only zip |
@@ -74,4 +74,4 @@ Provided as is, with no warranty. Test in your own tenant before relying on it.
 
 - The skill's source list: [sources.md](plugin/skills/entra-id-sme/references/sources.md)
 - [Build plugins for Copilot Cowork](https://learn.microsoft.com/copilot/cowork/cowork-plugin-development) and [Manage plugins for Copilot Cowork](https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins)
-- [Get started with the Microsoft MCP Server for Enterprise](https://learn.microsoft.com/graph/mcp-server/get-started)
+- [Get started with the Microsoft MCP Server for IT Admins](https://learn.microsoft.com/graph/mcp-server/get-started)

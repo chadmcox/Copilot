@@ -15,7 +15,7 @@
   },
   "description": {
     "short": "Copilot, agent, FinOps and AI security answers with sources",
-    "full": "Answers Microsoft 365 Copilot, Copilot Cowork, Microsoft Copilot Autopilot, Copilot Studio, agent governance and Copilot FinOps questions, and checks every setting, credit rate, status and date against Microsoft Learn, the Microsoft Copilot Roadmap, Message Center and official Microsoft blogs before stating it. Maps agent designs to CISA, NIST, CIS, OWASP, MITRE ATLAS, ISO and industry guidance, and threat models agents against the OWASP Agentic Top 10. Every answer carries source tags and a confidence line. Can read the tenant read-only through the Microsoft MCP Server for Enterprise; any change is handed to you."
+    "full": "Answers Microsoft 365 Copilot, Copilot Cowork, Microsoft Copilot Autopilot, Copilot Studio, agent governance and Copilot FinOps questions, and checks every setting, credit rate, status and date against Microsoft Learn, the Microsoft Copilot Roadmap, Message Center and official Microsoft blogs before stating it. Maps agent designs to CISA, NIST, CIS, OWASP, MITRE ATLAS, ISO and industry guidance, and threat models agents against the OWASP Agentic Top 10. Every answer carries source tags and a confidence line. Can read the tenant read-only through the Microsoft MCP Server for IT Admins; any change is handed to you."
   },
   "icons": {
     "color": "color.png",
@@ -29,12 +29,12 @@
   ],
   "agentConnectors": [
     {
-      "id": "enterprise-mcp",
-      "displayName": "Microsoft MCP Server for Enterprise",
+      "id": "it-admins-mcp",
+      "displayName": "Microsoft MCP Server for IT Admins",
       "description": "Read-only Microsoft Graph calls as the signed-in admin: Message Center posts, subscribed licenses, agents and service principals, Conditional Access and audit logs.",
       "toolSource": {
         "remoteMcpServer": {
-          "mcpServerUrl": "https://mcp.svc.cloud.microsoft/enterprise",
+          "mcpServerUrl": "https://mcp.svc.cloud.microsoft/admin",
           "authorization": {
             "type": "OAuthPluginVault",
             "referenceId": "REPLACE-WITH-OAUTH-CLIENT-REGISTRATION-ID"

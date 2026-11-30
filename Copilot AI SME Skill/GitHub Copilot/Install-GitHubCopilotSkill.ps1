@@ -30,11 +30,11 @@ url: Use Agent Skills in VS Code - https://code.visualstudio.com/docs/agent-cust
 .DESCRIPTION
     Copies the skill (the same one Copilot Cowork uses) into a folder GitHub Copilot reads. The skill
     checks answers with the Microsoft Learn MCP and the Microsoft Release Communications MCP, and can
-    read the tenant through the Microsoft MCP Server for Enterprise, so there's no script to install.
+    read the tenant through the Microsoft MCP Server for IT Admins, so there's no script to install.
 
       - User (default): ~/.copilot/skills. Works in every VS Code workspace and in the Copilot CLI.
       - Workspace: <folder>/.github/skills, plus <folder>/.vscode/mcp.json with the Learn, Release
-        Communications and Enterprise MCP servers (unless -NoMcpConfig). Everyone who opens that folder
+        Communications and IT Admins MCP servers (unless -NoMcpConfig). Everyone who opens that folder
         gets the skill and the servers.
 
     Running it again updates the skill. If the files aren't next to this script (for example, you
@@ -50,6 +50,7 @@ param(
     [ValidateSet("User", "Workspace")][string]$Scope = "User",
     [string]$WorkspacePath = (Get-Location).Path,
     [switch]$NoMcpConfig,
+    [string]$McpClientId = "<REGISTERED_APP_CLIENT_ID>",
     [string]$GitHubBaseUrl = "https://raw.githubusercontent.com/chadmcox/Copilot/main/Copilot%20AI%20SME%20Skill"
 )
 
@@ -58,10 +59,11 @@ $ErrorActionPreference = "Stop"
 
 $skillNames = @("copilot-ai-sme")
 # The MCP servers the skill uses: name and URL. Learn and Release Communications need no sign-in.
+# The IT Admins MCP server (Oauth = $true) signs in with your own Entra app, so its entry carries the app's client ID.
 $mcpServers = @(
     @{ Name = "microsoft-learn"; Url = "https://learn.microsoft.com/api/mcp" },
     @{ Name = "microsoft-release-communications"; Url = "https://www.microsoft.com/releasecommunications/mcp" },
-    @{ Name = "microsoft-mcp-server-for-enterprise"; Url = "https://mcp.svc.cloud.microsoft/enterprise" }
+    @{ Name = "mcp-admin"; Url = "https://mcp.svc.cloud.microsoft/admin"; Oauth = $true }
 )
 
 # Every file to install: where it is in this solution folder, and where it goes under the skills folder.
@@ -105,16 +107,23 @@ function Install-SkillFile([string]$SkillsFolder) {
     }
 }
 
+# One server's line for mcp.json.
+function Format-McpEntry($Server) {
+    $oauth = if ($Server.Oauth) { ", ""oauth"": { ""clientId"": ""$McpClientId"" }" }
+    '    "{0}": {{ "type": "http", "url": "{1}"{2} }}' -f $Server.Name, $Server.Url, $oauth
+}
+
 # Adds the MCP servers to the workspace's .vscode/mcp.json, or says which ones to add.
 function Set-WorkspaceMcpConfig {
     $path = Join-Path $WorkspacePath ".vscode/mcp.json"
-    $entries = $mcpServers | ForEach-Object { '    "{0}": {{ "type": "http", "url": "{1}" }}' -f $_.Name, $_.Url }
+    $entries = $mcpServers | ForEach-Object { Format-McpEntry $_ }
     if (-not (Test-Path $path)) {
         New-Item -ItemType Directory -Path (Split-Path $path) -Force | Out-Null
         $config = "{`n  ""servers"": {`n" + ($entries -join ",`n") + "`n  }`n}`n"
         # UTF-8 without a byte order mark; Windows PowerShell 5.1 adds one with Set-Content.
         [System.IO.File]::WriteAllText($path, $config, [System.Text.UTF8Encoding]::new($false))
-        Write-Host "Wrote $path with the Learn, Release Communications and Enterprise MCP servers."
+        Write-Host "Wrote $path with the Learn, Release Communications and IT Admins MCP servers."
+        if ($McpClientId -like "<*") { Write-Warning "Put your app's Application (client) ID in $path (mcp-admin > oauth > clientId), or rerun with -McpClientId. Set the app up with MCP Admin Server Setup/New-McpAdminApp.ps1." }
     }
     else {
         $text = Get-Content $path -Raw
@@ -122,7 +131,7 @@ function Set-WorkspaceMcpConfig {
         if ($missing.Count -eq 0) { Write-Host "$path already has all three MCP servers." }
         else {
             Write-Warning "$path already exists, so it wasn't changed. Add these servers to its ""servers"" section:"
-            $missing | ForEach-Object { Write-Host ('    "{0}": {{ "type": "http", "url": "{1}" }}' -f $_.Name, $_.Url) }
+            $missing | ForEach-Object { Write-Host (Format-McpEntry $_) }
         }
     }
 }
@@ -142,6 +151,6 @@ Write-Host "Installed the skill in $skillsFolder."
 if ($Scope -eq "User") {
     Write-Host "Add these MCP servers in VS Code once (Command Palette > MCP: Add Server > HTTP):"
     $mcpServers | ForEach-Object { Write-Host "    $($_.Url)" }
-    Write-Host "Learn and Release Communications need no sign-in. The Enterprise MCP is optional, for read-only tenant reads."
+    Write-Host "Learn and Release Communications need no sign-in. The IT Admins MCP is optional, for read-only tenant reads: add it under MCP: Open User Configuration with your app's client ID (oauth > clientId)."
 }
 Write-Host "In VS Code, open Copilot Chat in Agent mode and type /$($skillNames[0]), or ask, for example: Who can use Cowork in my tenant, and what controls the cost?"

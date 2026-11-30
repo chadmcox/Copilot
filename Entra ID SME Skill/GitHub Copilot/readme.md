@@ -4,20 +4,20 @@ Ask **GitHub Copilot in VS Code** (agent mode) or the **Copilot CLI** Entra ID q
 
 **Read-only.** The skill never changes your tenant, and VS Code asks you before it runs any tool.
 
-> GitHub Copilot, VS Code and the Enterprise MCP server change often, and parts are in preview. Test this in your own tenant first.
+> GitHub Copilot, VS Code and the IT Admins MCP server change often, and parts are in preview. Test this in your own tenant first.
 
 ## Short version
 
 1. Get the files and run `Install-GitHubCopilotSkill.ps1` from this folder (about 2 minutes).
-2. Optional: add the Microsoft MCP Server for Enterprise in VS Code for live, read-only tenant reads.
+2. Optional: add the Microsoft MCP Server for IT Admins in VS Code for live, read-only tenant reads.
 3. Open Copilot Chat in **Agent** mode and type `/entra-id-sme`, or just ask an Entra ID question.
 
 ## Where it works
 
 | Where | Works? | Notes |
 | --- | --- | --- |
-| **VS Code** with GitHub Copilot, agent mode | **Yes (recommended)** | Doc checks, and live tenant reads if the Enterprise MCP is added |
-| **GitHub Copilot CLI** | Yes, without tenant reads | Reads the same `~/.copilot/skills` folder. The Enterprise MCP sign-in is set up for VS Code only |
+| **VS Code** with GitHub Copilot, agent mode | **Yes (recommended)** | Doc checks, and live tenant reads if the IT Admins MCP is added |
+| **GitHub Copilot CLI** | Yes, without tenant reads | Reads the same `~/.copilot/skills` folder. The IT Admins MCP sign-in is set up for VS Code only |
 | Copilot on github.com (cloud agent) | Not covered | It can't sign in to your tenant |
 
 The skill checks every claim against Microsoft Learn. If the session has no web search or fetch tool, it marks answers **Unverified** and lists the pages to check rather than answering from memory.
@@ -43,9 +43,9 @@ cd "Entra ID SME Skill\GitHub Copilot"
 
 Run it again to update the skill. Add `-NoMcpConfig` to skip writing `mcp.json`.
 
-### 3. Optional: add the Enterprise MCP for tenant reads
+### 3. Optional: add the IT Admins MCP for tenant reads
 
-An admin turns on the Enterprise MCP server once per tenant (step 1 of the [Entra ID Security Review tenant setup](../../Entra%20ID%20Security%20Review/Cowork/readme.md#1-turn-on-the-enterprise-mcp-server-in-your-tenant)). Then, in VS Code: **Command Palette > MCP: Add Server > HTTP >** `https://mcp.svc.cloud.microsoft/enterprise`. The workspace install writes this for you in [mcp.json](mcp.json).
+An admin registers an app for VS Code once per tenant (see the [tenant setup](../../Entra%20ID%20Security%20Review/GitHub%20Copilot/readme.md#tenant-setup-for-the-it-admins-mcp-admin-once-per-tenant)). Then, in VS Code, run **MCP: Open User Configuration** and add the entry from [mcp.json](mcp.json), with the app's Application (client) ID in `oauth.clientId`. The workspace install writes the entry for you; pass `-McpClientId`.
 
 On **Copilot Business or Enterprise**, your GitHub org or enterprise must allow the **MCP servers in Copilot** policy.
 
@@ -63,9 +63,9 @@ Scripts it writes go in the open workspace folder. Don't commit output that hold
 | File | What it is |
 | --- | --- |
 | [Install-GitHubCopilotSkill.ps1](Install-GitHubCopilotSkill.ps1) | Copies the skill from `Cowork/plugin/skills/` (or downloads it) into a folder GitHub Copilot reads |
-| [mcp.json](mcp.json) | The Enterprise MCP server entry for `.vscode/mcp.json` |
+| [mcp.json](mcp.json) | The IT Admins MCP server entry for `.vscode/mcp.json` |
 
 ## Sources
 
 - [Use Agent Skills in VS Code](https://code.visualstudio.com/docs/agent-customization/agent-skills)
-- [Get started with the Microsoft MCP Server for Enterprise](https://learn.microsoft.com/graph/mcp-server/get-started)
+- [Get started with the Microsoft MCP Server for IT Admins](https://learn.microsoft.com/graph/mcp-server/get-started)

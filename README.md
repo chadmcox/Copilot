@@ -15,10 +15,11 @@ Do these in order.
 
 | Folder | What it is | What you get |
 | --- | --- | --- |
+| [MCP Admin Server Setup](MCP%20Admin%20Server%20Setup/readme.md) | One script that registers the Entra app the Microsoft MCP Server for IT Admins needs and grants the read-only Graph permissions for each solution below. Replaces the old Enterprise MCP setup | An app (client ID) for VS Code, the Copilot CLI, Claude or Cowork |
 | [Billing Health Check](Billing%20Health%20Check/README.md) | Read-only check of Copilot spending policies, their groups and members. PowerShell, Cowork or GitHub Copilot | A scored HTML report with a fix for every finding |
 | [Agent and Tools Health Check](Agent%20and%20Tools%20Health%20Check/README.md) | Read-only check of agents, tools, Entra agent identities and blueprints: groups, sponsors, least privilege, names, stale items. PowerShell, Cowork or GitHub Copilot | A scored HTML report with a fix for every finding, mapped to CIS and CISA guidance |
-| [Entra ID Operations Report](Entra%20ID%20Operations%20Report/README.md) | Read-only check of your Entra tenant against Microsoft's Entra operations reference guide. Cowork or GitHub Copilot through the Enterprise MCP | A scored HTML report with a fix for every finding, tied to the guide section it comes from |
-| [Entra ID Security Review](Entra%20ID%20Security%20Review/README.md) | Read-only security review of your Entra tenant against CISA SCuBA, the CIS Microsoft 365 benchmark, the Entra Attack and Defense Playbook, and Microsoft, NSA and Mandiant incident guidance. Cowork or GitHub Copilot through the Enterprise MCP | A scored HTML report with the CISA BOD 25-01 count, the attack each finding helps stop, and a fix tied to its CISA, CIS or Playbook source |
+| [Entra ID Operations Report](Entra%20ID%20Operations%20Report/README.md) | Read-only check of your Entra tenant against Microsoft's Entra operations reference guide. Cowork or GitHub Copilot through the IT Admins MCP | A scored HTML report with a fix for every finding, tied to the guide section it comes from |
+| [Entra ID Security Review](Entra%20ID%20Security%20Review/README.md) | Read-only security review of your Entra tenant against CISA SCuBA, the CIS Microsoft 365 benchmark, the Entra Attack and Defense Playbook, and Microsoft, NSA and Mandiant incident guidance. Cowork or GitHub Copilot through the IT Admins MCP | A scored HTML report with the CISA BOD 25-01 count, the attack each finding helps stop, and a fix tied to its CISA, CIS or Playbook source |
 
 ## Clean up what isn't used
 

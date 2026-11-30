@@ -2,18 +2,18 @@
 
 Updated Nov 1, 2026
 
-A read-only check of your Microsoft Entra tenant against Microsoft's [Microsoft Entra operations reference guide](https://learn.microsoft.com/entra/architecture/ops-guide-intro), with a score per area and a fix for every finding. A skill reads the tenant live through the **Microsoft MCP Server for Enterprise**, so there's no script to run: ask **Copilot Cowork** or **GitHub Copilot** in VS Code.
+A read-only check of your Microsoft Entra tenant against Microsoft's [Microsoft Entra operations reference guide](https://learn.microsoft.com/entra/architecture/ops-guide-intro), with a score per area and a fix for every finding. A skill reads the tenant live through the **Microsoft MCP Server for IT Admins**, so there's no script to run: ask **Copilot Cowork** or **GitHub Copilot** in VS Code.
 
 ## Run it
 
 | Way | How |
 | --- | --- |
 | **Copilot Cowork** (recommended) | Set up the plugin once, activate the reader group in PIM, paste the prompt. See **[Cowork/readme.md](Cowork/readme.md)** |
-| **GitHub Copilot** (VS Code) | Install the skill with one script, add the Enterprise MCP server, then ask. See **[GitHub Copilot/readme.md](GitHub%20Copilot/readme.md)** |
+| **GitHub Copilot** (VS Code) | Install the skill with one script, add the IT Admins MCP server, then ask. See **[GitHub Copilot/readme.md](GitHub%20Copilot/readme.md)** |
 
 Both use the same skill and give the same HTML report from the same template: a score dial, a card per area, the well-protected admins funnel, filterable findings, CSV export, print, and the manual checklist.
 
-The Enterprise MCP server is [global cloud only](https://learn.microsoft.com/graph/mcp-server/overview), so this report doesn't run in GCC High or DoD.
+The IT Admins MCP server is [global cloud only](https://learn.microsoft.com/graph/mcp-server/overview), so this report doesn't run in GCC High or DoD.
 
 ## What it checks
 
@@ -32,9 +32,9 @@ Microsoft's guide has four sections. The report has one area for each, and every
 
 **People aren't named.** The report gives counts for users, guests and admins ("2 admins aren't registered for MFA"). Apps, policies, groups and roles are named.
 
-## Not readable through the Enterprise MCP (manual checklist in the report)
+## Not readable through the IT Admins MCP (manual checklist in the report)
 
-Much of the guide is process or on-premises, and some Graph data has no MCP scope. The report lists these as a checklist, and Cowork or VS Code can read the admin center pages in the browser if you turn that on.
+Much of the guide is process or on-premises, and some Graph data isn't readable through the MCP server. The report lists these as a checklist, and Cowork or VS Code can read the admin center pages in the browser if you turn that on.
 
 - **Assign owners to key tasks**: every section of the guide starts with a table of tasks and owners. The report lists them so you can fill in names.
 - **Entra Connect**: version (no more than six months behind), staging server, source anchor, custom rules, sync scope, password hash sync. The MCP returns 403 for `/directory/onPremisesSynchronization`.
@@ -49,7 +49,7 @@ Put the people who run the report in one group: **Copilot Entra ID Operations Re
 1. **Create it as a role-assignable security group, and put it under PIM.** `New-CopilotGroups.ps1` and `New-CopilotAdminPim.ps1` in the [Access Governance Guide](../Access%20Governance%20Guide/readme.md#copilot-entra-id-operations-reader) do both. The role sits on the group, so Groups Administrators and User Administrators can't change its members (only Global Administrators, Privileged Role Administrators and the group's owners can; give it no owners). People activate it for 8 hours with MFA, a reason and approval instead of holding the role all the time.
 2. **Give the group Global Reader** (table below), and nothing that can make changes.
 3. **Scope the Cowork plugin to the group** when you upload it: Agents > Tools > Registry > Upload > Scope users > Specific users or groups > Copilot Entra ID Operations Reader.
-4. Members also need a Microsoft 365 Copilot license and Cowork access, or a GitHub Copilot plan for VS Code. The Enterprise MCP server acts as the signed-in person, so they see only what their activated role allows.
+4. Members also need a Microsoft 365 Copilot license and Cowork access, or a GitHub Copilot plan for VS Code. The IT Admins MCP server acts as the signed-in person, so they see only what their activated role allows.
 
 | Entra role | What the report reads with it |
 | --- | --- |
@@ -71,7 +71,7 @@ The report describes your tenant's weak spots. Keep it private; the `.gitignore`
 ## References
 
 - [Microsoft Entra operations reference guide](https://learn.microsoft.com/entra/architecture/ops-guide-intro): [identity and access management](https://learn.microsoft.com/entra/architecture/ops-guide-iam), [authentication management](https://learn.microsoft.com/entra/architecture/ops-guide-auth), [governance](https://learn.microsoft.com/entra/architecture/ops-guide-govern), [operations](https://learn.microsoft.com/entra/architecture/ops-guide-ops)
-- [Overview](https://learn.microsoft.com/graph/mcp-server/overview) and [Get started](https://learn.microsoft.com/graph/mcp-server/get-started) with the Microsoft MCP Server for Enterprise
+- [Overview](https://learn.microsoft.com/graph/mcp-server/overview) and [Get started](https://learn.microsoft.com/graph/mcp-server/get-started) with the Microsoft MCP Server for IT Admins
 - [Microsoft Entra built-in roles: Global Reader](https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference#global-reader)
 - [Least privileged roles by task in Microsoft Entra ID](https://learn.microsoft.com/entra/identity/role-based-access-control/delegate-by-task)
 - [Manage emergency access accounts](https://learn.microsoft.com/entra/identity/role-based-access-control/security-emergency-access)
@@ -81,9 +81,9 @@ The report describes your tenant's weak spots. Keep it private; the `.gitignore`
 
 Checked against Microsoft Learn and a live tenant on Nov 1, 2026.
 
-**Tested through the Enterprise MCP:** every Graph call in the skill returned data or an empty list (not an error), including role assignment schedules, PIM policies, access reviews, recommendations, health alerts, sign-in log filters and the authentication methods policy. The calls that return 403 are listed above.
+**Tested through the IT Admins MCP:** every Graph call in the skill returned data or an empty list (not an error), including role assignment schedules, PIM policies, access reviews, recommendations, health alerts, sign-in log filters and the authentication methods policy. The calls that return 403 are listed above.
 
-**Confirmed in Microsoft docs:** the guide's recommendations and numbers, the MCP scope list, Global Reader's reach and privileged label, and the least-privileged readers for each area.
+**Confirmed in Microsoft docs:** the guide's recommendations and numbers, the Graph permissions each check needs, Global Reader's reach and privileged label, and the least-privileged readers for each area.
 
 **This repo's own choices, not Microsoft's:** severities and scores, the 90-day inactivity threshold, the "more than 30 policies" and "five or more Global Administrators" lines, the high-privilege permission list, the guess at emergency access accounts when you don't name them, and the mailbox heuristic for day-to-day admin accounts.
 

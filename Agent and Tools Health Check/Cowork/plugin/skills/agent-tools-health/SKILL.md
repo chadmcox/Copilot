@@ -26,7 +26,7 @@ Everything below works the same, with these differences:
 
 - **You can run the repo's PowerShell script.** If `scripts/Get-AgentToolsHealth.ps1` is in this
   skill's folder (the GitHub Copilot installer puts it there), offer it first: it reads
-  the Agent 365 catalog and Defender, which the Enterprise MCP server can't. Ask which cloud to use (Global, USGov or
+  the Agent 365 catalog and Defender, which the IT Admins MCP server can't. Ask which cloud to use (Global, USGov or
   USGovDoD) and pass `-Environment` so the script doesn't stop at a question. Run it in the
   terminal with `pwsh -File` (or `powershell -File` on Windows without PowerShell 7). It signs in
   through a browser window; tell the user to finish the sign-in (and activate **Copilot Health
@@ -35,11 +35,11 @@ Everything below works the same, with these differences:
     read the CSV files it wrote, give the summary from Step 5, and point to the Report.html it made
     instead of building another one.
   - **Only Packages.csv and DefenderAgents.csv** (for the live check): add `-PackagesOnly`, then carry on with the
-    steps below using the Enterprise MCP.
+    steps below using the IT Admins MCP.
 - The rule against scripts calling Graph is about scripts **you** write. The repo's own script
   signs in by itself, so it's the exception. Only run it when the user agrees.
-- The Enterprise MCP tools (`microsoft_graph_get` and the rest) show up only if the user added the
-  **Microsoft MCP Server for Enterprise** server in VS Code. If they're missing, use the script, or
+- The IT Admins MCP tools (`microsoft_graph_get` and the rest) show up only if the user added the
+  **Microsoft MCP Server for IT Admins** server in VS Code. If they're missing, use the script, or
   the files the user has in the workspace.
 - There's no OneDrive output folder. Save the report in the folder the user names, or next to the
   CSV files, and remind the user not to commit it: it names people.
@@ -47,8 +47,9 @@ Everything below works the same, with these differences:
 
 ## Step 1: Get the agents and tools
 
-The Microsoft MCP Server for Enterprise can't read the Agent 365 catalog (no MCP scope covers it;
-the call returns 403). Get it from a file the user attaches:
+The Microsoft MCP Server for IT Admins can't read the Agent 365 catalog (the server blocks the
+Microsoft.CopilotPackage workload, so the call returns 403 even with CopilotPackages.Read.All consented;
+tested Nov 30, 2026). Get it from a file the user attaches:
 
 - **Packages.csv** from `Get-AgentToolsHealth.ps1 -PackagesOnly` (or from a full run). Columns: id,
   displayName, kind (Agent, Tool, App), elementTypes, type, publisher, shortDescription, isBlocked,
@@ -65,10 +66,10 @@ Also attach **Connectors.csv** (same script) for synced Copilot connectors users
 ready or limitExceeded). Columns: id, name, description, state, connectorId, contentCategory,
 authorizedAppIds (semicolon-separated). If it isn't attached, read
 `GET /beta/external/connections?$select=id,name,description,state,configuration` through the
-Enterprise MCP; if that returns 403, say the Connectors area was skipped.
+IT Admins MCP; if that returns 403, say the Connectors area was skipped.
 
 Also attach **DefenderAgents.csv** (written by the same script) for agents Microsoft Defender found:
-the Enterprise MCP server can't run Defender advanced hunting queries. Columns: AgentId, AgentName,
+the IT Admins MCP server can't run Defender advanced hunting queries. Columns: AgentId, AgentName,
 Platform, SourceAgentId, EntraAgentId, EntraBlueprintId, Availability, PublishedStatus,
 LifecycleStatus, CreatedDateTime, LastUpdatedDateTime, OwnerCount, McpServerUrls (semicolon-separated),
 SkillCount, ToolCount, LastActivity, Invocations30d, ToolCalls30d. The last three are Agent 365
@@ -84,12 +85,12 @@ If no file is attached, say that agents and tools need Packages.csv, and carry o
 center > Agents > All agents > Registry** and **Agents > Tools** for names, descriptions and
 availability instead; read only, never select a button that changes anything.
 
-If the user attached **Findings.csv** and **Scorecard.csv** instead, and the Enterprise MCP
+If the user attached **Findings.csv** and **Scorecard.csv** instead, and the IT Admins MCP
 connector isn't available, skip to Step 6 and work from those files.
 
 ## Step 2: Read agent identities, blueprints and people
 
-**Call the Enterprise MCP connector's `microsoft_graph_get` tool directly, one call per request.
+**Call the IT Admins MCP connector's `microsoft_graph_get` tool directly, one call per request.
 Never write or run a script to call Microsoft Graph.** Scripts run in a sandbox that isn't signed
 in to the tenant, so every read from a script fails. Scripts are fine afterwards, for scoring the
 data you already read or writing the report file.
@@ -120,11 +121,11 @@ fails, stop and tell the user the connector can't read the tenant, with the erro
 | Groups from Packages.csv `groupIds` | `GET /beta/groups/{id}?$select=id,displayName,description` and `GET /beta/groups/{id}/owners?$select=id` |
 | Conditional Access | `GET /beta/identity/conditionalAccess/policies?$select=displayName,state,conditions,grantControls` |
 | AI administration roles | `GET /beta/roleManagement/directory/roleAssignmentScheduleInstances?$filter=roleDefinitionId eq '{id}'&$expand=principal` for AI Administrator (d2562ede-74db-457e-a7b6-544e236ebb61), Agent ID Administrator (db506228-d27e-4b7d-95e5-295956d6615f) and Agent Registry Administrator (6b942400-691f-4bf0-9d12-d8a254a2baf5). RoleAssignmentSchedule.Read.Directory, Security Reader. If it returns 403, say the role check was skipped |
-| Copilot web search | `GET /beta/copilot/admin/policySettings/microsoft.copilot.allowwebsearch` (CopilotPolicySettings.Read, delegated only). If it returns 403 or isn't readable through the Enterprise MCP, put it on the manual checklist |
+| Copilot web search | `GET /beta/copilot/admin/policySettings/microsoft.copilot.allowwebsearch` (CopilotPolicySettings.Read, delegated only). If it returns 403 or isn't readable through the IT Admins MCP, put it on the manual checklist |
 | Copilot agent adoption (last 90 days) | `GET /beta/copilot/reports/getMicrosoft365CopilotUsageUserDetail(period='D90')`. Find the agent activity date column by name (it varies by tenant/version) rather than assuming one; count users active on an agent in the last 90 days against the total rows |
 | Agents without Agent ID | `GET /beta/servicePrincipals?$filter=tags/any(t:t eq 'AgentCreatedBy:CopilotStudio')&$select=id,appId,displayName,accountEnabled,tags,createdDateTime`, then the same for `AgenticApp`, `AIAgentBuilder` and `AgenticInstance`, and `tags/any(t:startswith(t,'power-virtual-agents-'))`. Leave out IDs that are agent identities or blueprint principals. Then owners and last sign-in as above |
 
-Not readable through the Enterprise MCP: the agent attestation date (`.../lifecycle` returns 403),
+Not readable through the IT Admins MCP: the agent attestation date (`.../lifecycle` returns 403),
 the Agent 365 catalog, Defender advanced hunting (`getRunHuntingQuery` returns 403), and admin
 center settings. They go on the manual checklist.
 

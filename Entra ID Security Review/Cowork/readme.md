@@ -1,12 +1,12 @@
 # Run the Entra ID security review in Copilot Cowork
 
-Ask **Microsoft Copilot Cowork** to review your Microsoft Entra tenant against the CISA SCuBA Entra ID baseline, the CIS Microsoft 365 Foundations Benchmark, the Attack and Defense Playbook for Microsoft Entra, and Microsoft, NSA and Mandiant incident guidance, with no PowerShell needed after setup. Cowork reads Entra live through the **Microsoft MCP Server for Enterprise**, applies the rules in the skill, and gives you an interactive HTML report with a score per area and the attack each finding helps stop.
+Ask **Microsoft Copilot Cowork** to review your Microsoft Entra tenant against the CISA SCuBA Entra ID baseline, the CIS Microsoft 365 Foundations Benchmark, the Attack and Defense Playbook for Microsoft Entra, and Microsoft, NSA and Mandiant incident guidance, with no PowerShell needed after setup. Cowork reads Entra live through the **Microsoft MCP Server for IT Admins**, applies the rules in the skill, and gives you an interactive HTML report with a score per area and the attack each finding helps stop.
 
-**Read-only.** The Enterprise MCP server can only read; it can't change your tenant.
+**Read-only.** The app holds only read permissions, so Cowork can't change your tenant.
 
 Use GitHub Copilot in VS Code instead? The same skill works there, with a much shorter setup. See [GitHub Copilot/readme.md](../GitHub%20Copilot/readme.md).
 
-> Microsoft changes Cowork, plugins and the Enterprise MCP server often, and parts are in preview. Test this in your own tenant first.
+> Microsoft changes Cowork, plugins and the IT Admins MCP server often, and parts are in preview. Test this in your own tenant first.
 
 ## Short version
 
@@ -17,17 +17,17 @@ Use GitHub Copilot in VS Code instead? The same skill works there, with a much s
 
 ## What Cowork can read
 
-Everything comes live from the Enterprise MCP. No files to attach. Tested against a live tenant on Nov 2, 2026:
+Everything comes live from the IT Admins MCP. No files to attach. Tested against a live tenant on Nov 2, 2026:
 
 | Data | Where Cowork gets it |
 | --- | --- |
-| Domains, security defaults, the authorization policy (user, consent and guest settings), directory settings (password rules, group creation) | Enterprise MCP, live |
-| Authentication methods policy, Authenticator, FIDO2 and TAP settings, authentication strengths, admins' and members' registration, per-user MFA for admins | Enterprise MCP, live |
-| Conditional Access with session controls, named locations, risky users and risky service principals (P2), legacy authentication sign-ins (P1) | Enterprise MCP, live |
-| Role assignments with on-premises IDs, PIM eligibility, approval, MFA and notification settings, role-assignable groups and their owners | Enterprise MCP, live |
-| App registrations, service principals, their owners, credentials and app instance lock, delegated grants, Graph and Exchange application permissions, app management policies, admin consent workflow | Enterprise MCP, live |
-| Device registration policy, cross-tenant access default and partners, guests, access reviews | Enterprise MCP, live |
-| Audit log for the last 30 days (federation changes, direct role assignments, new credentials, owners and permissions, sync feature changes, TAPs) | Enterprise MCP, live |
+| Domains, security defaults, the authorization policy (user, consent and guest settings), directory settings (password rules, group creation) | IT Admins MCP, live |
+| Authentication methods policy, Authenticator, FIDO2 and TAP settings, authentication strengths, admins' and members' registration, per-user MFA for admins | IT Admins MCP, live |
+| Conditional Access with session controls, named locations, risky users and risky service principals (P2), legacy authentication sign-ins (P1) | IT Admins MCP, live |
+| Role assignments with on-premises IDs, PIM eligibility, approval, MFA and notification settings, role-assignable groups and their owners | IT Admins MCP, live |
+| App registrations, service principals, their owners, credentials and app instance lock, delegated grants, Graph and Exchange application permissions, app management policies, admin consent workflow | IT Admins MCP, live |
+| Device registration policy, cross-tenant access default and partners, guests, access reviews | IT Admins MCP, live |
+| Audit log for the last 30 days (federation changes, direct role assignments, new credentials, owners and permissions, sync feature changes, TAPs) | IT Admins MCP, live |
 | Federation settings, Entra Connect sync features, partner (GDAP) relationships, risky agents | **Not readable**: the MCP returns 403 for these. Manual checklist |
 | Process checks: privileged access workstations, offline break-glass credentials, help desk, Tier 0, SIEM, alerts, recovery plan | No API. Manual checklist, or Cowork reads the admin center in the browser if you turn that on |
 
@@ -35,7 +35,7 @@ Everything comes live from the Enterprise MCP. No files to attach. Tested agains
 
 | Way | Setup | What Cowork can do |
 | --- | --- | --- |
-| **A. Plugin with the Enterprise MCP** (recommended) | An admin does it once (below) | Runs the whole review live, then helps with follow-ups |
+| **A. Plugin with the IT Admins MCP** (recommended) | An admin does it once (below) | Runs the whole review live, then helps with follow-ups |
 | **B. Skill only** | Each person, about 2 minutes | Explains the findings you exported from an earlier review (the report's **Export CSV** button), and drafts follow-ups |
 
 ## The prompt
@@ -45,7 +45,7 @@ Activate **Copilot Entra ID Operations Reader** in PIM first, then paste this:
 ```text
 Run the Entra ID security review. Count anything unused for 90 days as inactive, and look back 30 days in the sign-in and audit logs. My emergency access accounts are <first account UPN> and <second account UPN>. Planned changes in the last 30 days: <none, or what you changed>.
 
-Use the Microsoft MCP Server for Enterprise to read the tenant: privileged roles, PIM settings and owners, authentication methods and registration, password rules, Conditional Access, risky users and service principals, apps, service principals, credentials, consent grants and application permissions, app management and consent policies, domains and sync accounts, guests and cross-tenant settings, device registration settings, and the audit log.
+Use the Microsoft MCP Server for IT Admins to read the tenant: privileged roles, PIM settings and owners, authentication methods and registration, password rules, Conditional Access, risky users and service principals, apps, service principals, credentials, consent grants and application permissions, app management and consent policies, domains and sync accounts, guests and cross-tenant settings, device registration settings, and the audit log.
 
 This is read-only. Don't change anything in the tenant, and don't send any email or Teams message. Don't list people's names or email addresses; counts are enough.
 
@@ -101,82 +101,65 @@ Good follow-ups:
 
 ## Way A: admin setup (once per tenant)
 
-**Already set up another plugin from this repo**, such as the [Entra ID Operations Report](../../Entra%20ID%20Operations%20Report/Cowork/readme.md)? Reuse that app registration and OAuth client registration. Run step 3 with the same Application (client) ID to add the scopes below (the cmdlet adds them and keeps the old ones), then go to step 5 with the same registration ID.
+**Already set up another plugin from this repo**, such as the [Entra ID Operations Report](../../Entra%20ID%20Operations%20Report/Cowork/readme.md)? Reuse that app registration and OAuth client registration. Run step 1 with `-ApplicationId "<Application (client) ID>"` instead of `-AppName` to add the permissions below to that app (the script only adds), then go to step 3 with the same registration ID.
 
-You need **Application Administrator** or **Cloud Application Administrator** for steps 1 to 3, and a Microsoft 365 admin for step 5. The people who run the review go in **Copilot Entra ID Operations Reader**: a role-assignable group under PIM that holds **Global Reader**. They also need a Microsoft 365 Copilot license and Cowork access. The MCP server acts as the signed-in person, so it can't see more than their activated roles allow. See [Who runs it](../README.md#who-runs-it-copilot-entra-id-operations-reader).
+You need **Application Administrator** or **Cloud Application Administrator** for step 1, and a Microsoft 365 admin for step 3. The people who run the review go in **Copilot Entra ID Operations Reader**: a role-assignable group under PIM that holds **Global Reader**. They also need a Microsoft 365 Copilot license and Cowork access. The MCP server acts as the signed-in person, so it can't see more than their activated roles allow. See [Who runs it](../README.md#who-runs-it-copilot-entra-id-operations-reader).
 
-### 1. Turn on the Enterprise MCP server in your tenant
+### 1. Register the app and give it read-only permissions
 
-Run this once in PowerShell. It's Microsoft's own provisioning step and uses the Microsoft Entra PowerShell module (the one exception to this repo's Graph-only rule, because Microsoft only ships provisioning as a cmdlet).
-
-```powershell
-Install-Module Microsoft.Entra.Beta -Force -AllowClobber
-Connect-Entra -Scopes 'Application.ReadWrite.All', 'Directory.Read.All', 'DelegatedPermissionGrant.ReadWrite.All'
-Grant-EntraBetaMCPServerPermission -ApplicationName VisualStudioCode
-```
-
-This is the step in Microsoft's [Get started with the Microsoft MCP Server for Enterprise](https://learn.microsoft.com/graph/mcp-server/get-started). Without `-Scopes` it also grants **every** MCP scope to Visual Studio Code. If nobody uses VS Code with the MCP server, you can remove that grant later with `Revoke-EntraBetaMCPServerPermission`.
-
-### 2. Register an app for Cowork
-
-In the **Microsoft Entra admin center > App registrations > New registration**:
-
-1. Name: **Entra ID Security Review - Cowork**. Account type: **Single tenant**.
-2. Redirect URI: platform **Web**, value `https://teams.microsoft.com/api/platform/v1.0/oAuthRedirect`.
-3. Copy the **Application (client) ID** and **Directory (tenant) ID**.
-4. **Certificates & secrets > New client secret**. Copy the secret value, and note when it expires.
-
-(Yes, the review flags app secrets. The Teams Developer Portal OAuth registration in step 4 needs one. Keep it short-lived, put a reminder on its expiry, and give the app no owners. The review will list it; that's expected.)
-
-### 3. Give the app read-only MCP permissions
+Run this once in PowerShell. It's Graph only (module Microsoft.Graph.Authentication) and needs **Cloud Application Administrator** or **Application Administrator**. It creates a single-tenant app with the Cowork redirect URI (`https://teams.microsoft.com/api/platform/v1.0/oAuthRedirect`) as a **Web** platform, adds the three permissions the IT Admins MCP server requires plus the read-only ones below, and grants admin consent. Run it again any time to add permissions. It only adds; it never removes one.
 
 ```powershell
-Grant-EntraBetaMCPServerPermission -ApplicationId "<Application (client) ID>" -Scopes `
-    "MCP.Organization.Read.All", "MCP.User.Read.All", "MCP.Group.Read.All", "MCP.Domain.Read.All", `
-    "MCP.Application.Read.All", "MCP.DelegatedPermissionGrant.Read.All", "MCP.Policy.Read.All", `
-    "MCP.Policy.Read.ConditionalAccess", "MCP.AuditLog.Read.All", "MCP.Reports.Read.All", `
-    "MCP.UserAuthenticationMethod.Read.All", "MCP.IdentityRiskyUser.Read.All", `
-    "MCP.IdentityRiskyServicePrincipal.Read.All", "MCP.RoleManagement.Read.Directory", `
-    "MCP.RoleAssignmentSchedule.Read.Directory", "MCP.RoleEligibilitySchedule.Read.Directory", `
-    "MCP.AccessReview.Read.All", "MCP.LicenseAssignment.Read.All"
+& "..\..\MCP Admin Server Setup\New-McpAdminApp.ps1" -Client Cowork -Solution EntraSecurity -AppName "Entra ID Security Review - Cowork"
 ```
+
+It prints the **Application (client) ID**. Copy it. Then in the **Microsoft Entra admin center > App registrations**, open the app:
+
+1. **Overview**: copy the **Directory (tenant) ID**.
+2. **Certificates & secrets > New client secret**. Copy the secret value, and note when it expires.
+
+(Yes, the review flags app secrets. The Teams Developer Portal OAuth registration in step 2 needs one. Keep it short-lived, put a reminder on its expiry, and give the app no owners. The review will list it; that's expected.)
+
+The permissions the script adds are Microsoft Graph delegated permissions. The IT Admins MCP server calls Graph with whatever you consent to here, so the app holds only `.Read` permissions and can't change your tenant. The older `MCP.<name>` scopes map to `<name>` (see Microsoft's [migration steps](https://learn.microsoft.com/graph/mcp-server/get-started#migrate-from-microsoft-mcp-server-for-enterprise)). Every app also gets `MCP.Server.Access`, `User.Read` and `EntitlementMgmt-SubjectAccess.ReadWrite`.
 
 | Scope | Why |
 | --- | --- |
-| MCP.Organization.Read.All | Sync status, licenses (subscribed SKUs) |
-| MCP.User.Read.All, MCP.LicenseAssignment.Read.All | Admins' accounts and licenses, guests, on-premises IDs |
-| MCP.Group.Read.All | Role-assignable groups and their owners, dynamic group rules |
-| MCP.Domain.Read.All | Federated domains, password expiry |
-| MCP.Application.Read.All | App registrations and service principals, owners, credentials, app instance lock, Graph and Exchange application permissions |
-| MCP.DelegatedPermissionGrant.Read.All | Delegated consent grants |
-| MCP.Policy.Read.All, MCP.Policy.Read.ConditionalAccess | Security defaults, authorization, consent, app management, authentication methods and strengths, device registration, cross-tenant access and PIM policies, directory settings, Conditional Access, named locations |
-| MCP.AuditLog.Read.All, MCP.Reports.Read.All | Sign-in and audit logs, registration details, guests' last sign-in |
-| MCP.UserAuthenticationMethod.Read.All | Per-user MFA state for admins |
-| MCP.IdentityRiskyUser.Read.All, MCP.IdentityRiskyServicePrincipal.Read.All | Users and service principals at risk |
-| MCP.RoleManagement.Read.Directory, MCP.RoleAssignmentSchedule.Read.Directory, MCP.RoleEligibilitySchedule.Read.Directory | Privileged roles, permanent and eligible assignments |
-| MCP.AccessReview.Read.All | Access reviews for guests and roles |
+| Organization.Read.All | Sync status, licenses (subscribed SKUs) |
+| User.Read.All, LicenseAssignment.Read.All | Admins' accounts and licenses, guests, on-premises IDs |
+| Group.Read.All | Role-assignable groups and their owners, dynamic group rules |
+| Domain.Read.All | Federated domains, password expiry |
+| Application.Read.All | App registrations and service principals, owners, credentials, app instance lock, Graph and Exchange application permissions |
+| DelegatedPermissionGrant.Read.All | Delegated consent grants |
+| Policy.Read.All, Policy.Read.ConditionalAccess | Security defaults, authorization, consent, app management, authentication methods and strengths, device registration, cross-tenant access and PIM policies, directory settings, Conditional Access, named locations |
+| AuditLog.Read.All, Reports.Read.All | Sign-in and audit logs, registration details, guests' last sign-in |
+| UserAuthenticationMethod.Read.All | Per-user MFA state for admins |
+| IdentityRiskyUser.Read.All, IdentityRiskyServicePrincipal.Read.All | Users and service principals at risk |
+| RoleManagement.Read.Directory, RoleAssignmentSchedule.Read.Directory, RoleEligibilitySchedule.Read.Directory | Privileged roles, permanent and eligible assignments |
+| AccessReview.Read.All | Access reviews for guests and roles |
 
-### 4. Register the OAuth client in the Teams Developer Portal
+### 2. Register the OAuth client in the Teams Developer Portal
+
+> Microsoft's [IT Admins MCP setup](https://learn.microsoft.com/graph/mcp-server/get-started#supported-clients) lists Copilot Studio and Microsoft Foundry as the server-hosted clients, not Copilot Cowork. These values keep the Cowork setup this repo used for the Enterprise server, with the new URL and scopes. Test them in your tenant and tell me what you see.
 
 Open [Teams Developer Portal](https://dev.teams.microsoft.com/tools) > **Tools > OAuth client registration > Register client**:
 
 | Field | Value |
 | --- | --- |
-| Registration name | Entra ID Security Review - Enterprise MCP |
-| Base URL | `https://mcp.svc.cloud.microsoft/enterprise` |
+| Registration name | Entra ID Security Review - IT Admins MCP |
+| Base URL | `https://mcp.svc.cloud.microsoft/admin` |
 | Restrict usage by org | Your organization |
 | Restrict usage by app | **Any Teams app** (a specific app makes every tool call fail with 404) |
-| Client ID and secret | From step 2 |
+| Client ID and secret | From step 1 |
 | Authorization endpoint | `https://login.microsoftonline.com/TENANT-ID/oauth2/v2.0/authorize`, with **TENANT-ID replaced by your Directory (tenant) ID** |
 | Token endpoint and refresh endpoint | `https://login.microsoftonline.com/TENANT-ID/oauth2/v2.0/token`, with TENANT-ID replaced the same way |
-| Scope | `api://e8c77dc2-69b3-43f4-bc51-3213c9d915b4/.default offline_access` |
+| Scope | `https://mcp.svc.cloud.microsoft/admin/MCP.Server.Access https://mcp.svc.cloud.microsoft/admin/User.Read https://mcp.svc.cloud.microsoft/admin/EntitlementMgmt-SubjectAccess.ReadWrite offline_access` |
 | PKCE | On |
 
-Save, then copy the **OAuth client registration ID**. (`e8c77dc2-...` is the Microsoft MCP Server for Enterprise app ID, the same in every tenant.)
+Save, then copy the **OAuth client registration ID**. (The scope is the three required permissions, written as the server URL plus the permission name, as Microsoft's [Get started](https://learn.microsoft.com/graph/mcp-server/get-started#required-permissions) lists them. Don't add the read-only permissions here; the MCP server uses what you consented to on the app.)
 
 > **AADSTS90013: Invalid input received from the user** when Cowork connects means an endpoint still has the placeholder in it. Edit the registration, put in your real tenant ID, and save. The registration ID stays the same.
 
-### 5. Build and upload the plugin
+### 3. Build and upload the plugin
 
 ```powershell
 .\New-CoworkPluginPackage.ps1 -ReferenceId "<OAuth client registration ID>"
@@ -186,7 +169,7 @@ This writes **EntraIdSecurityReview-Cowork.zip**. If the `plugin` folder isn't n
 
 In the **Microsoft 365 admin center > Agents > Tools > Registry**, select **Upload**, choose the zip, and on **Scope users** pick **Specific users or groups**. Choose **Copilot Entra ID Operations Reader** from the [Access Governance Guide](../../Access%20Governance%20Guide/readme.md#copilot-entra-id-operations-reader). Don't pick all users.
 
-### 6. Test it
+### 4. Test it
 
 1. Activate **Copilot Entra ID Operations Reader** in PIM.
 2. In Copilot Cowork, select **+ > Customize > Plugins** and add **Entra ID Security Review**.
@@ -207,13 +190,13 @@ Several checks have no API through the MCP (federation settings, Entra Connect s
 
 > **"That archive has files outside the folder containing SKILL.md"** means you uploaded the plugin zip under Skills. The plugin zip goes under **Customize > Plugins > Upload plugin** (way A). The skills box only takes the `-SkillOnly` zip.
 
-Without the Enterprise MCP connector, Cowork works only from the files you attach.
+Without the IT Admins MCP connector, Cowork works only from the files you attach.
 
 ## What's in this folder
 
 | File | What it is |
 | --- | --- |
-| [plugin/manifest.json](plugin/manifest.json) | Plugin manifest: the skill plus the Enterprise MCP connector |
+| [plugin/manifest.json](plugin/manifest.json) | Plugin manifest: the skill plus the IT Admins MCP connector |
 | [plugin/skills/entra-id-security-review/SKILL.md](plugin/skills/entra-id-security-review/SKILL.md) | The steps Cowork follows, with the exact Graph calls |
 | [plugin/skills/entra-id-security-review/references/rules.md](plugin/skills/entra-id-security-review/references/rules.md) | The rules, severities, scoring and manual checks, each tied to its attack and sources |
 | [plugin/skills/entra-id-security-review/references/guidance.md](plugin/skills/entra-id-security-review/references/guidance.md) | Every source with its link, and the CISA and CIS coverage tables |
@@ -232,5 +215,5 @@ Provided as is, with no warranty. Test in your own tenant before relying on it.
 
 - The baselines, Playbook chapters and articles behind the checks: [guidance.md](plugin/skills/entra-id-security-review/references/guidance.md)
 - [Build plugins for Copilot Cowork](https://learn.microsoft.com/copilot/cowork/cowork-plugin-development) and [Manage plugins for Copilot Cowork](https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins)
-- [Get started with the Microsoft MCP Server for Enterprise](https://learn.microsoft.com/graph/mcp-server/get-started) (the list of MCP scopes)
+- [Get started with the Microsoft MCP Server for IT Admins](https://learn.microsoft.com/graph/mcp-server/get-started) (app registration, permissions and migration from the Enterprise server)
 - [Use the local browser with Copilot Cowork](https://learn.microsoft.com/copilot/cowork/cowork-local-browser)

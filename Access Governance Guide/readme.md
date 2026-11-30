@@ -993,7 +993,7 @@ One group for the people who run the [Entra ID Operations Report](../Entra%20ID%
 
 **Not for this group:**
 - **Making the fixes.** Use the matching admin role through its own PIM group (Conditional Access Administrator, Authentication Policy Administrator, Privileged Role Administrator and so on), for the change only.
-- **Entra Connect, hybrid agents and Secure Score.** The Enterprise MCP can't read them whatever the role (no MCP scope covers them), so they're on the report's manual checklist.
+- **Entra Connect, hybrid agents and Secure Score.** Tested through the Enterprise MCP, which returned 403 whatever the role. Not re-tested through the IT Admins MCP (it may now read some of them if the app holds the permission), so they stay on the report's manual checklist.
 
 Members also need a Microsoft 365 Copilot license and Cowork access to run the report in Copilot Cowork, or a GitHub Copilot plan to run it in VS Code. Scope the Entra ID Operations and Entra ID Security Review plugins to this group when you upload them (**Agents > Tools > Registry > Upload > Scope users > Specific users or groups**). Review the group's eligible members with an access review, like the report itself recommends.
 

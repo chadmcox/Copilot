@@ -9,7 +9,7 @@ A read-only security review of your Microsoft Entra tenant against the attacks t
 - The community **[Attack and Defense Playbook for Microsoft Entra](https://github.com/Cloud-Architekt/AzureAD-Attack-Defense)**: password spray, consent grant, service principals, Entra Connect sync and application-based authentication, PRT replay, adversary-in-the-middle, agent identities, and lateral movement from a fallen Active Directory.
 - **Incident guidance from Microsoft, NSA and Mandiant**: DEV-0537 (Lapsus$), Solorigate identity IOCs, NSA's *Detecting Abuse of Authentication Mechanisms*, recovery from systemic identity compromise, illicit consent grants, protecting Microsoft 365 from on-premises attacks, the keyCredential disclosure (CVE-2021-42306), resilient access controls, the Entra security operations guide, and Mandiant's APT29 hardening paper.
 
-A skill reads the tenant live through the **Microsoft MCP Server for Enterprise**, so there's no script to run: ask **Copilot Cowork** or **GitHub Copilot** in VS Code.
+A skill reads the tenant live through the **Microsoft MCP Server for IT Admins**, so there's no script to run: ask **Copilot Cowork** or **GitHub Copilot** in VS Code.
 
 It complements the [Entra ID Operations Report](../Entra%20ID%20Operations%20Report/README.md). That one checks day-to-day operations against Microsoft's operations guide; this one checks attack paths against CISA, CIS and incident guidance. Some checks appear in both (legacy authentication, consent, PIM); run both if you can.
 
@@ -18,11 +18,11 @@ It complements the [Entra ID Operations Report](../Entra%20ID%20Operations%20Rep
 | Way | How |
 | --- | --- |
 | **Copilot Cowork** (recommended) | Set up the plugin once, activate the reader group in PIM, paste the prompt. See **[Cowork/readme.md](Cowork/readme.md)** |
-| **GitHub Copilot** (VS Code) | Install the skill with one script, add the Enterprise MCP server, then ask. See **[GitHub Copilot/readme.md](GitHub%20Copilot/readme.md)** |
+| **GitHub Copilot** (VS Code) | Install the skill with one script, add the IT Admins MCP server, then ask. See **[GitHub Copilot/readme.md](GitHub%20Copilot/readme.md)** |
 
 Both use the same skill and give the same HTML report from the same template: a score dial, a card per area, the CISA BOD 25-01 count, the phishing-resistant admins funnel, findings you can filter by severity, area, attack or source (search "MS.AAD" or "5.2.2"), CSV export, print, and the manual checklist.
 
-The Enterprise MCP server is [global cloud only](https://learn.microsoft.com/graph/mcp-server/overview), so this review doesn't run in GCC High or DoD.
+The IT Admins MCP server is [global cloud only](https://learn.microsoft.com/graph/mcp-server/overview), so this review doesn't run in GCC High or DoD.
 
 ## What it checks
 
@@ -45,9 +45,9 @@ Eight areas, about 110 checks. Every finding names the attack it helps stop and 
 
 **People aren't named.** The review gives counts for users, guests and admins ("3 admins are synced from on-premises"). Apps, policies, groups and roles are named.
 
-## Not readable through the Enterprise MCP (manual checklist in the report)
+## Not readable through the IT Admins MCP (manual checklist in the report)
 
-Some of the guidance is process, on-premises or Defender, and some Graph data has no MCP scope. The report lists these as a checklist, and Cowork or VS Code can read the admin center pages in the browser if you turn that on.
+Some of the guidance is process, on-premises or Defender, and some Graph data isn't readable through the MCP server. The report lists these as a checklist, and Cowork or VS Code can read the admin center pages in the browser if you turn that on.
 
 - **Federation settings** for federated domains (`federationConfiguration` returns 403): MFA behavior, signing certificate and issuer.
 - **Entra Connect sync features** (`/directory/onPremisesSynchronization` returns 403): BlockSoftMatch and BlockCloudObjectTakeoverThroughHardMatch, password hash sync, Seamless SSO.
@@ -61,7 +61,7 @@ The review reads the same things as the Entra ID Operations Report, with the sam
 
 1. **Create the group** with `New-CopilotGroups.ps1` and `New-CopilotAdminPim.ps1` in the Access Governance Guide, if you haven't for the Operations Report. People activate it for 8 hours with MFA, a reason and approval.
 2. **Scope the Cowork plugin to the group** when you upload it: Agents > Tools > Registry > Upload > Scope users > Specific users or groups > Copilot Entra ID Operations Reader.
-3. Members also need a Microsoft 365 Copilot license and Cowork access, or a GitHub Copilot plan for VS Code. The Enterprise MCP server acts as the signed-in person, so they see only what their activated role allows.
+3. Members also need a Microsoft 365 Copilot license and Cowork access, or a GitHub Copilot plan for VS Code. The IT Admins MCP server acts as the signed-in person, so they see only what their activated role allows.
 
 | Entra role | What the review reads with it |
 | --- | --- |
@@ -86,13 +86,13 @@ The report describes your tenant's weak spots. Keep it private; the `.gitignore`
 - CIS: [Microsoft 365 Foundations Benchmark](https://www.cisecurity.org/benchmark/microsoft_365)
 - [Attack and Defense Playbook for Microsoft Entra](https://github.com/Cloud-Architekt/AzureAD-Attack-Defense)
 - Every other article, with what the review takes from it: [guidance.md](Cowork/plugin/skills/entra-id-security-review/references/guidance.md)
-- [Overview](https://learn.microsoft.com/graph/mcp-server/overview) and [Get started](https://learn.microsoft.com/graph/mcp-server/get-started) with the Microsoft MCP Server for Enterprise
+- [Overview](https://learn.microsoft.com/graph/mcp-server/overview) and [Get started](https://learn.microsoft.com/graph/mcp-server/get-started) with the Microsoft MCP Server for IT Admins
 
 ## What's verified and what isn't
 
 Checked against the sources and a live test tenant on Nov 2, 2026.
 
-**Tested through the Enterprise MCP:** the authorization, consent, app management, authentication methods (including the Authenticator feature settings), authentication strength, device registration and cross-tenant policies; directory settings; Conditional Access with session controls; role definitions, role assignments with `onPremisesImmutableId`, PIM policy rules with notification recipients; app registrations with owners and app instance lock; service principals with owners; role-assignable groups with owners; members' MFA capability; risky service principals; and the audit log filters for every Recent changes check. The calls that return 403 are listed above.
+**Tested through the IT Admins MCP:** the authorization, consent, app management, authentication methods (including the Authenticator feature settings), authentication strength, device registration and cross-tenant policies; directory settings; Conditional Access with session controls; role definitions, role assignments with `onPremisesImmutableId`, PIM policy rules with notification recipients; app registrations with owners and app instance lock; service principals with owners; role-assignable groups with owners; members' MFA capability; risky service principals; and the audit log filters for every Recent changes check. The calls that return 403 are listed above.
 
 **From the published baselines:** CISA policy IDs and BOD 25-01 marks from the ScubaGear baseline on GitHub (Oct 29, 2026). CIS v7.0.0 numbers from Prowler's public CIS 7.0 mapping, not the CIS PDF itself; check them against your copy.
 

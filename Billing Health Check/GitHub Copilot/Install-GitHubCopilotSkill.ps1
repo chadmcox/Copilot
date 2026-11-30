@@ -33,7 +33,7 @@ url: Use Agent Skills in VS Code - https://code.visualstudio.com/docs/agent-cust
 
       - User (default): ~/.copilot/skills. Works in every VS Code workspace and in the Copilot CLI.
       - Workspace: <folder>/.github/skills, plus <folder>/.vscode/mcp.json with the Microsoft MCP
-        Server for Enterprise (unless -NoMcpConfig). Everyone who opens that folder gets both.
+        Server for IT Admins (unless -NoMcpConfig). Everyone who opens that folder gets both.
 
     Running it again updates the skill. If the files aren't next to this script (for example, you
     downloaded only this script), it downloads them from the GitHub repo. That's the only network
@@ -48,6 +48,7 @@ param(
     [ValidateSet("User", "Workspace")][string]$Scope = "User",
     [string]$WorkspacePath = (Get-Location).Path,
     [switch]$NoMcpConfig,
+    [string]$McpClientId = "<REGISTERED_APP_CLIENT_ID>",
     [string]$GitHubBaseUrl = "https://raw.githubusercontent.com/chadmcox/Copilot/main/Billing%20Health%20Check"
 )
 
@@ -55,7 +56,7 @@ param(
 $ErrorActionPreference = "Stop"
 
 $skillNames = @("copilot-billing-health")
-$mcpUrl = "https://mcp.svc.cloud.microsoft/enterprise"
+$mcpUrl = "https://mcp.svc.cloud.microsoft/admin"
 
 # Every file to install: where it is in this solution folder, and where it goes under the skills folder.
 $files = @(
@@ -88,31 +89,33 @@ function Install-SkillFile([string]$SkillsFolder) {
     }
 }
 
-# Adds the Enterprise MCP server to the workspace's .vscode/mcp.json, or says how to add it.
+# Adds the IT Admins MCP server to the workspace's .vscode/mcp.json, or says how to add it.
 function Set-WorkspaceMcpConfig {
     $path = Join-Path $WorkspacePath ".vscode/mcp.json"
-    $config = @'
+    $config = @"
 {
   "servers": {
-    "microsoft-mcp-server-for-enterprise": {
+    "mcp-admin": {
       "type": "http",
-      "url": "https://mcp.svc.cloud.microsoft/enterprise"
+      "url": "https://mcp.svc.cloud.microsoft/admin",
+      "oauth": { "clientId": "$McpClientId" }
     }
   }
 }
-'@
+"@
     if (-not (Test-Path $path)) {
         New-Item -ItemType Directory -Path (Split-Path $path) -Force | Out-Null
         # UTF-8 without a byte order mark; Windows PowerShell 5.1 adds one with Set-Content.
         [System.IO.File]::WriteAllText($path, $config, [System.Text.UTF8Encoding]::new($false))
-        Write-Host "Wrote $path with the Microsoft MCP Server for Enterprise."
+        Write-Host "Wrote $path with the Microsoft MCP Server for IT Admins."
+        if ($McpClientId -like "<*") { Write-Warning "Put your apps Application (client) ID in $path (oauth > clientId), or rerun with -McpClientId. Set the app up with MCP Admin Server Setup/New-McpAdminApp.ps1." }
     }
     elseif ((Get-Content $path -Raw) -match [regex]::Escape($mcpUrl)) {
-        Write-Host "$path already has the Microsoft MCP Server for Enterprise."
+        Write-Host "$path already has the Microsoft MCP Server for IT Admins."
     }
     else {
         Write-Warning "$path already exists, so it wasn't changed. Add this server to its ""servers"" section:"
-        Write-Host '    "microsoft-mcp-server-for-enterprise": { "type": "http", "url": "https://mcp.svc.cloud.microsoft/enterprise" }'
+        Write-Host '    "mcp-admin": { "type": "http", "url": "https://mcp.svc.cloud.microsoft/admin", "oauth": { "clientId": "<REGISTERED_APP_CLIENT_ID>" } }'
     }
 }
 
@@ -129,7 +132,7 @@ if ($Scope -eq "Workspace" -and -not $NoMcpConfig) { Set-WorkspaceMcpConfig }
 Write-Host ""
 Write-Host "Installed the skill in $skillsFolder."
 if ($Scope -eq "User") {
-    Write-Host "To use the Enterprise MCP in VS Code, add it once: Command Palette > MCP: Add Server > HTTP > $mcpUrl"
+    Write-Host "To use the IT Admins MCP in VS Code, add it once: run MCP: Open User Configuration and add 'mcp-admin' with url $mcpUrl and oauth clientId set to your app's Application (client) ID (see the readme)"
 }
 Write-Host "In VS Code, open Copilot Chat in Agent mode and type /$($skillNames[0]), or ask: Run the Copilot billing health check."
 Write-Host "In the Copilot CLI, run copilot and ask the same thing."

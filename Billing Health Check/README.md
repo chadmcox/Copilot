@@ -11,8 +11,8 @@ A plan for a health check that reviews Microsoft 365 Copilot **billing policies*
 | Way | Best for | How |
 | --- | --- | --- |
 | **PowerShell** | The full check, including each person's credit balance and Cowork readiness | `.\Get-CopilotBillingHealth.ps1`. It writes Findings.csv, Scorecard.csv, Readiness.csv, Policies.csv and an interactive Report.html |
-| **Copilot Cowork** | Asking in plain language, follow-ups, and drafting notes to group owners | Attach Policies.csv and paste the prompt. Cowork reads groups and members live through the Microsoft MCP Server for Enterprise. See [Cowork/readme.md](Cowork/readme.md) |
-| **GitHub Copilot** (VS Code or the Copilot CLI) | Asking in plain language, with the full check: Copilot runs the script for you | Install the skill with one script. Copilot runs `Get-CopilotBillingHealth.ps1`, or reads live through the Enterprise MCP. See [GitHub Copilot/readme.md](GitHub%20Copilot/readme.md) |
+| **Copilot Cowork** | Asking in plain language, follow-ups, and drafting notes to group owners | Attach Policies.csv and paste the prompt. Cowork reads groups and members live through the Microsoft MCP Server for IT Admins. See [Cowork/readme.md](Cowork/readme.md) |
+| **GitHub Copilot** (VS Code or the Copilot CLI) | Asking in plain language, with the full check: Copilot runs the script for you | Install the skill with one script. Copilot runs `Get-CopilotBillingHealth.ps1`, or reads live through the IT Admins MCP. See [GitHub Copilot/readme.md](GitHub%20Copilot/readme.md) |
 
 The script uses only `Connect-MgGraph` and `Invoke-MgGraphRequest` (module Microsoft.Graph.Authentication) and changes nothing. Every Report.html ends with the Cowork prompt, so people can see it and rerun the check in Cowork.
 
@@ -23,7 +23,7 @@ The script uses only `Connect-MgGraph` and `Invoke-MgGraphRequest` (module Micro
 .\Get-CopilotBillingHealth.ps1 -Environment USGov  # GCC High, without the cloud question
 ```
 
-**Cloud:** the script asks for **Global** (also GCC), **USGov** (GCC High) or **USGovDoD**. Press Enter for Global, or pass `-Environment`. China isn't offered, and not every Copilot API exists in every national cloud. The Enterprise MCP server is [global cloud only](https://learn.microsoft.com/graph/mcp-server/overview), so in GCC High and DoD use the script.
+**Cloud:** the script asks for **Global** (also GCC), **USGov** (GCC High) or **USGovDoD**. Press Enter for Global, or pass `-Environment`. China isn't offered, and not every Copilot API exists in every national cloud. The IT Admins MCP server is [global cloud only](https://learn.microsoft.com/graph/mcp-server/overview), so in GCC High and DoD use the script.
 
 ## How many active Copilot users are ready for Cowork?
 
@@ -77,7 +77,7 @@ Put the people who run the health checks in one group: **Copilot Health Check Us
 1. **Create it as a role-assignable security group, and put it under PIM.** `New-CopilotGroups.ps1` and `New-CopilotAdminPim.ps1` in the [Access Governance Guide](../Access%20Governance%20Guide/readme.md#copilot-health-check-users) do both. The roles sit on the group, so Groups Administrators and User Administrators can't change its members (only Global Administrators, Privileged Role Administrators and the group's owners can; give it no owners). People activate it for 8 hours with MFA, a reason and approval instead of holding reader roles all the time. Microsoft recommends approval for groups used to activate Entra roles.
 2. **Give the group reader roles only** (table below). Prefer these to Global Reader, which reads the whole tenant.
 3. **Scope the Cowork plugin to the group** when you upload it: Agents > Tools > Registry > Upload > Scope users > Specific users or groups > Copilot Health Check Users.
-4. Members also need a Microsoft 365 Copilot license and Cowork access to run the check in Copilot Cowork. The Enterprise MCP server acts as the signed-in person, so they see only what their activated roles allow.
+4. Members also need a Microsoft 365 Copilot license and Cowork access to run the check in Copilot Cowork. The IT Admins MCP server acts as the signed-in person, so they see only what their activated roles allow.
 
 | Entra role | What this check reads with it |
 | --- | --- |
@@ -207,7 +207,7 @@ The checks enforce this baseline:
 
 ## Build order
 
-1. **Proof of concept (done).** A PowerShell script you run signed in. It covers spending policies from the API, plus the group and member checks. A Copilot Cowork plugin runs the same group and member checks through the Enterprise MCP.
+1. **Proof of concept (done).** A PowerShell script you run signed in. It covers spending policies from the API, plus the group and member checks. A Copilot Cowork plugin runs the same group and member checks through the IT Admins MCP.
 2. Add billing policies from the config file, the Copilot usage report and Azure Cost Management.
 3. Add the HTML scorecard and the weekly change list.
 4. Split it into the unattended weekly part and the monthly signed-in snapshot.
@@ -220,13 +220,13 @@ Microsoft doesn't document these, so test them in a tenant before relying on the
 - Whether spending policies count members of nested groups.
 - What the linked-groups call returns: full group details or only IDs.
 - How the per-person balance calls slow down (throttle) on large groups.
-- Whether the Cowork plugin package uploads as written. It uses app manifest 1.29, so Cowork reads the tool list from the MCP server and no tool description file is needed. The OAuth setup for the Enterprise MCP in Cowork isn't fully documented yet.
+- Whether the Cowork plugin package uploads as written. It uses app manifest 1.29, so Cowork reads the tool list from the MCP server and no tool description file is needed. The OAuth setup for the IT Admins MCP in Cowork isn't fully documented yet.
 - The real service names for SharePoint, OneDrive, Code, Managed Runtime and Teams Phone Agent. Microsoft only documents `cowork` and `workIQ`. `New-CopilotSpendingPolicies.ps1 -ShowServiceIds` reads them from your own policies.
 
 ## Sources
 
 - [Build plugins for Copilot Cowork](https://learn.microsoft.com/copilot/cowork/cowork-plugin-development)
-- [Overview of the Microsoft MCP Server for Enterprise](https://learn.microsoft.com/graph/mcp-server/overview)
+- [Overview of the Microsoft MCP Server for IT Admins](https://learn.microsoft.com/graph/mcp-server/overview)
 - [Microsoft Copilot pay-as-you-go overview (billing policies)](https://learn.microsoft.com/microsoft-365/copilot/pay-as-you-go/pay-as-you-go-overview)
 - [Set up Copilot pay-as-you-go: budgets only send alerts](https://learn.microsoft.com/microsoft-365/copilot/pay-as-you-go/setup-pay-as-you-go)
 - [Pay-as-you-go setup in the Copilot node (one group per policy)](https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-copilot)
