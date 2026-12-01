@@ -1,5 +1,5 @@
 <#PSScriptInfo
-.VERSION 2026.11
+.VERSION 2026.12
 .GUID 8df2b09c-d9af-45de-be9b-3c59d3c2af94
 .AUTHOR Chad Cox
     https://blogs.technet.microsoft.com/chadcox/
@@ -28,27 +28,25 @@ url: Build plugins for Copilot Cowork - https://learn.microsoft.com/copilot/cowo
     Builds the Copilot AI SME plugin .zip, or the skill-only .zip, for Copilot Cowork.
 
 .DESCRIPTION
-    Copies the plugin folder, puts your OAuth client registration ID (from the Teams Developer
-    Portal) and a new app ID into manifest.json, and zips it.
+    Copies the plugin folder, puts a new app ID into manifest.json, and zips it.
 
     If the plugin folder isn't next to this script (for example, you downloaded only this
     script), it downloads the plugin files from the GitHub repo instead. That's the only
     network call it makes.
 
     Two kinds of zip:
-      - Plugin (default): the skill plus the IT Admins MCP connector. Upload it in Cowork under
-        Customize > Plugins > Upload plugin, or in the admin center under Agents > Tools > Registry.
       - Skill only (-SkillOnly): just the skill, in one folder. Upload it in Cowork under
-        Customize > Skills > Add > Upload skill. No connector, so Cowork works from the files you attach.
+        Customize > Skills > Add > Upload skill. This is the way to use it.
+      - Plugin (default): the same skill wrapped in a plugin manifest, for an admin who wants to roll it
+        out from the admin center under Agents > Tools > Registry. Neither one has a connector.
 
 .EXAMPLE
-    .\New-CoworkPluginPackage.ps1 -ReferenceId "<OAuth client registration ID>"
     .\New-CoworkPluginPackage.ps1 -SkillOnly
+    .\New-CoworkPluginPackage.ps1
 #>
-[CmdletBinding(DefaultParameterSetName = "Plugin")]
+[CmdletBinding()]
 param(
-    [Parameter(Mandatory, ParameterSetName = "Plugin")][string]$ReferenceId,
-    [Parameter(Mandatory, ParameterSetName = "Skill")][switch]$SkillOnly,
+    [switch]$SkillOnly,
     [string]$AppId = [guid]::NewGuid().ToString(),
     [string]$OutputFile = $(if ($SkillOnly) { ".\copilot-ai-sme.zip" } else { ".\CopilotAiSme-Cowork.zip" }),
     [string]$GitHubBaseUrl = "https://raw.githubusercontent.com/chadmcox/Copilot/main/Copilot%20AI%20SME%20Skill/Cowork/plugin"
@@ -102,7 +100,6 @@ function Test-PluginFolder {
 function Set-ManifestValues([string]$ManifestPath) {
     $text = Get-Content $ManifestPath -Raw
     $text = $text.Replace("00000000-0000-0000-0000-000000000000", $AppId)
-    $text = $text.Replace("REPLACE-WITH-OAUTH-CLIENT-REGISTRATION-ID", $ReferenceId)
     # Write UTF-8 without a byte order mark; Windows PowerShell 5.1 adds one with Set-Content.
     [System.IO.File]::WriteAllText($ManifestPath, $text, [System.Text.UTF8Encoding]::new($false))
 }

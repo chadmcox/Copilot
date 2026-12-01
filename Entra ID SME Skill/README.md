@@ -6,12 +6,12 @@ Works in **Copilot Cowork** and **GitHub Copilot** (VS Code and the Copilot CLI)
 
 **Read-only.** The skill only runs or suggests read-only Graph GET calls. Any script that changes the tenant is handed to you to run, after a change list, a backup step and your explicit OK.
 
-> Microsoft changes Entra, Cowork, GitHub Copilot and the IT Admins MCP server often. The skill re-checks the docs every time, but test anything it suggests in your own tenant first.
+> Microsoft changes Entra, Cowork and GitHub Copilot often. The skill re-checks the docs every time, but test anything it suggests in your own tenant first.
 
 ## Short version
 
 1. Pick where to run it: [Copilot Cowork](Cowork/readme.md) or [GitHub Copilot](GitHub%20Copilot/readme.md).
-2. Install the skill (about 2 minutes). The tenant connection (Microsoft MCP Server for IT Admins) is optional.
+2. Install the skill (about 2 minutes). It's a skill only: no connector, no MCP server, no tenant sign-in.
 3. Ask an Entra ID question, for example: *"Is there a Graph property to block device code flow?"*
 
 ## What it covers

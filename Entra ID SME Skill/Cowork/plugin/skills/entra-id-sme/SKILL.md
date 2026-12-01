@@ -49,7 +49,7 @@ This skill holds no assumptions about the person using it: no accounts, memories
 | Need | Tool | If unavailable |
 |------|------|----------------|
 | Verify docs | `web_search`, `web_fetch` | Say the answer is **Unverified** and list the exact pages to check |
-| Live tenant read (optional) | Read-only Graph GET calls, if the user has a Graph tool and consent (in Copilot Cowork and GitHub Copilot: the Microsoft MCP Server for IT Admins, `microsoft_graph_get`) | Provide the GET query or a Microsoft Graph PowerShell script for the user to run; state "no live tenant access in this session" |
+| Live tenant read | None. This skill has no tenant connector | Provide the GET query or a Microsoft Graph PowerShell script for the user to run; state "no live tenant access in this session" |
 | Scripts | Microsoft Graph PowerShell SDK only | Never AzureAD or MSOnline modules (deprecated) |
 
 ## If you're running in GitHub Copilot (VS Code or Copilot CLI)
@@ -57,7 +57,6 @@ This skill holds no assumptions about the person using it: no accounts, memories
 Everything works the same, with these differences:
 
 - Doc checks use whatever web search or fetch tool the session has. If there is none, mark every claim **Unverified** and list the pages to check, as the Tools table says. Don't answer from memory.
-- Live tenant reads need the **Microsoft MCP Server for IT Admins** added in VS Code, in Agent mode. If its tools are missing, give the GET query or script for the user to run instead.
 - Scripts the user asks for are written to the open workspace folder. Remind the user not to commit output that holds tenant data.
 
 ## Mode routing
