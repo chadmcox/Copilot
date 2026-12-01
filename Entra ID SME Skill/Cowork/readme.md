@@ -4,22 +4,16 @@ Ask **Microsoft Copilot Cowork** Entra ID questions and get answers checked agai
 
 Use GitHub Copilot in VS Code instead? The same skill works there. See [GitHub Copilot/readme.md](../GitHub%20Copilot/readme.md).
 
-> Microsoft changes Cowork, plugins and the IT Admins MCP server often, and parts are in preview. Test this in your own tenant first.
+> Microsoft changes Cowork and plugins often, and parts are in preview. Test this in your own tenant first.
 
 ## Short version
 
-1. Pick a way. **B (skill only)** is enough for most questions. **A (plugin)** adds live, read-only tenant reads through the IT Admins MCP.
-2. Set it up: [Way B](#way-b-skill-only) (each person, about 2 minutes) or [Way A](#way-a-plugin-with-the-enterprise-mcp-admin-once-per-tenant).
-3. Ask a question, for example: *"We're still on the legacy ID Protection user risk policy. What now?"*
+1. Build the skill zip and upload it to Cowork (each person, about 2 minutes). There's no connector and no admin setup.
+2. Ask a question, for example: *"We're still on the legacy ID Protection user risk policy. What now?"*
 
-## Pick a way
+It works from Microsoft Learn, the Graph API reference and files you attach (CA policy JSON, sign-in exports). It doesn't read your tenant: it writes the Graph GET call, KQL or PowerShell for you to run.
 
-| Way | Setup | What Cowork can do |
-| --- | --- | --- |
-| **B. Skill only** (start here) | Each person, about 2 minutes | Answers and checks them against Microsoft Learn and Graph; writes KQL and Graph PowerShell for you to run; explains files you attach (CA policy JSON, sign-in exports) |
-| **A. Plugin with the IT Admins MCP** | An admin does it once | Everything in B, plus read-only reads of your tenant, such as your CA policies or authentication methods policy |
-
-## Way B: skill only
+## Set up: skill only
 
 1. Build the skill zip: `.\New-CoworkPluginPackage.ps1 -SkillOnly`. It writes **entra-id-sme.zip**, which holds one folder with SKILL.md and its references.
 2. In Copilot Cowork, open **Customize > Skills**, select the arrow next to **Add**, then **Upload skill**, and choose the zip.
@@ -27,22 +21,9 @@ Use GitHub Copilot in VS Code instead? The same skill works there. See [GitHub C
 
 > **"That archive has files outside the folder containing SKILL.md"** means you uploaded the plugin zip under Skills. The skills box only takes the `-SkillOnly` zip.
 
-## Way A: plugin with the IT Admins MCP (admin, once per tenant)
+## Admin rollout (optional)
 
-The setup is the same as the [Entra ID Security Review](../../Entra%20ID%20Security%20Review/Cowork/readme.md#way-a-admin-setup-once-per-tenant). **Already set that up?** Reuse its app registration and OAuth client registration, and go straight to step 2 below.
-
-1. Do steps 1 and 2 of the [Entra ID Security Review admin setup](../../Entra%20ID%20Security%20Review/Cowork/readme.md#way-a-admin-setup-once-per-tenant): register the app and give it the read-only permissions (`New-McpAdminApp.ps1`), then register the OAuth client in the Teams Developer Portal. Name the app and registration **Entra ID SME - Cowork** if you're not reusing them.
-2. Build the plugin:
-
-   ```powershell
-   .\New-CoworkPluginPackage.ps1 -ReferenceId "<OAuth client registration ID>"
-   ```
-
-   This writes **EntraIdSme-Cowork.zip**. If the `plugin` folder isn't next to the script, it downloads the plugin files from this repo on GitHub.
-3. In the **Microsoft 365 admin center > Agents > Tools > Registry**, select **Upload**, choose the zip, and on **Scope users** pick **Specific users or groups**. Choose the admins who should use it, such as **Copilot Entra ID Operations Reader** from the [Access Governance Guide](../../Access%20Governance%20Guide/readme.md). Don't pick all users.
-4. Test: activate your reader role in PIM, add **Entra ID SME** under **+ > Customize > Plugins**, and ask: *"List my Conditional Access policies that are in report-only."* Sign in when asked.
-
-The MCP server acts as the signed-in person, so it can't see more than their activated roles allow, and it can't change the tenant.
+To hand it to a group from the admin center instead, run `.\New-CoworkPluginPackage.ps1` (no parameters). It writes **EntraIdSme-Cowork.zip**. In the **Microsoft 365 admin center > Agents > Tools > Registry**, select **Upload**, choose the zip, and on **Scope users** pick **Specific users or groups**. It has no connector, so nothing else needs to be registered.
 
 ## Good questions to try
 
@@ -57,14 +38,14 @@ The MCP server acts as the signed-in person, so it can't see more than their act
 
 | File | What it is |
 | --- | --- |
-| [plugin/manifest.json](plugin/manifest.json) | Plugin manifest: the skill plus the IT Admins MCP connector |
+| [plugin/manifest.json](plugin/manifest.json) | Plugin manifest for the admin rollout (the skill only, no connector) |
 | [plugin/skills/entra-id-sme/SKILL.md](plugin/skills/entra-id-sme/SKILL.md) | The skill: anti-hallucination rules, verification workflow, modes, output format, change safety |
 | [plugin/skills/entra-id-sme/references/](plugin/skills/entra-id-sme/references) | Per-area pointers, author wiki guidance, script and KQL index, gotchas, test prompts |
-| [New-CoworkPluginPackage.ps1](New-CoworkPluginPackage.ps1) | Builds the plugin zip with your registration ID, or the skill-only zip |
+| [New-CoworkPluginPackage.ps1](New-CoworkPluginPackage.ps1) | Builds the skill-only zip, or the plugin zip for admin rollout |
 
 ## Privacy
 
-The plugin collects nothing. Cowork calls Microsoft Graph as the signed-in person, and results stay in that person's Cowork session and OneDrive. The skill doesn't put tenant IDs, UPNs, object IDs or secrets in shareable output.
+The skill collects nothing and makes no calls to your tenant. The skill doesn't put tenant IDs, UPNs, object IDs or secrets in shareable output.
 
 ## Terms
 
@@ -74,4 +55,3 @@ Provided as is, with no warranty. Test in your own tenant before relying on it.
 
 - The skill's source list: [sources.md](plugin/skills/entra-id-sme/references/sources.md)
 - [Build plugins for Copilot Cowork](https://learn.microsoft.com/copilot/cowork/cowork-plugin-development) and [Manage plugins for Copilot Cowork](https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins)
-- [Get started with the Microsoft MCP Server for IT Admins](https://learn.microsoft.com/graph/mcp-server/get-started)
