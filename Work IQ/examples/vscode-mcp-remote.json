@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "workiq-remote": {
+      "type": "http",
+      "url": "https://workiq.svc.cloud.microsoft/mcp"
+    }
+  }
+}

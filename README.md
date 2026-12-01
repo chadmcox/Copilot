@@ -34,6 +34,12 @@ Do these in order.
 | [Daily Summary](Daily%20Summary/readme.md) | Cowork prompts you schedule to run every day, a few minutes apart, each emailing you its result | Daily summary emails that arrive in a predictable order |
 | [Second Brain Project](Second%20Brain%20Project/readme.md) | Scheduled Cowork prompts that read your meetings, Teams, email and public sources | A personal "second brain" of Markdown notes in OneDrive that Copilot can search |
 
+## Connect Copilot to business apps
+
+| Folder | What it is | What you get |
+| --- | --- | --- |
+| [Work IQ](Work%20IQ/readme.md) | What Work IQ is, how it brings Dynamics 365 and Dataverse data into Copilot without a Copilot connector, every admin setting, and how to set up the Work IQ MCP server in GitHub Copilot and Claude | A setup checklist by admin center and role, MCP steps for the Copilot CLI, VS Code, Claude Code and Claude Desktop, and troubleshooting |
+
 ## Make Copilot work your way
 
 | Folder | What it is | What you get |
