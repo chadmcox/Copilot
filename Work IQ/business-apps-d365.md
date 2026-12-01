@@ -38,7 +38,6 @@ Copilot connectors still matter for sources that are not in Dataverse. Work IQ a
 | Dynamics 365 Customer Service | **GA** | Customer Service MCP tools through Work IQ |
 | Custom model-driven Power Apps | **GA** | Uses the app's tables, forms and views |
 | Dynamics 365 ERP (finance and operations) | **PREVIEW** | Through the Dynamics 365 ERP MCP server. Not available as MCP tools in Copilot Chat |
-| Dynamics 365 Business Central | Not in the supported list | A Copilot connector or another integration is still needed |
 
 ## Where you can use it
 
