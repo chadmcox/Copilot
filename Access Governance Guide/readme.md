@@ -1,6 +1,6 @@
 # Copilot Access Governance Guide
 
-Updated Nov 30, 2026 · @Chad Cox
+Updated Dec 1, 2026 · @Chad Cox
 
 This guide shows where to use each Copilot group. The scripts in this folder create the groups. You add each group to its admin center setting one time. After that, you add or remove people with access packages, not in the admin centers.
 
@@ -119,6 +119,8 @@ The access package script puts every package in a catalog named **Copilot Access
 | Copilot + Code Secure Execution Exemption | Copilot Code secure local execution, the Policy exemption group setting | Copilot + Code Secure Execution Exemption (Admin) |
 
 ### Models
+
+A model group doesn't give anyone a paid service. For Cowork, people also need a spending policy. See [Model access and billing: keep them in step](#model-access-and-billing-keep-them-in-step).
 
 | Group | Where you assign it | Access package (tier) · also adds |
 | --- | --- | --- |
@@ -806,6 +808,56 @@ Use this group for every independent-processor provider, including SpaceXAI for 
 - *Not checked:* accepting the provider's terms. Microsoft docs say SpaceXAI needs Global Administrator and a terms checkbox. The providers I saw were already allowed, so I didn't see that step.
 
 Don't use the Pilot Ring for these providers. Sending data outside Microsoft's terms is a legal decision.
+
+### Model access and billing: keep them in step
+
+**Short answer:** a model group says which models a person can see. A spending policy says whether they can run the paid service at all. For Cowork you need both, and nothing in the admin center links them. You line them up yourself.
+
+*Checked in the admin center on Dec 1, 2026* (provider scopes, spending policy services, model templates). *From Microsoft docs* ([Manage Copilot Cowork](https://learn.microsoft.com/copilot/cowork/cowork-admin-governance#manage-models), [Assign AI provider access to users and groups](https://learn.microsoft.com/copilot/implement/copilot-ai-provider-user-sec-group-access)): provider assignments apply to the provider, not to one model, and are enforced across Microsoft Copilot and Copilot Studio.
+
+| Where people use the model | Model group alone | Needs a spending policy too? |
+| --- | --- | --- |
+| **Cowork** | Doesn't give access. It only changes which models show. | **Yes.** A policy that includes **Cowork** gives access. Without one, the model group does nothing for Cowork |
+| **Chat and Office, models past the license limit** | Doesn't cover it | **Yes.** The **Models with usage-based billing in Chat and Office** service (step 20 in Do these first) |
+| **Chat and Office, models included in the license** | Enough | No |
+| **Copilot Studio** | Not enough | Studio billing is separate. A Power Platform admin must also allow the provider in each environment |
+| **Independent processors** (SpaceXAI, Mistral AI) | Gives access | Not a billing question. It's a legal sign-off |
+
+What this means in practice:
+
+- A person in a model group but in no Cowork spending policy can't use Cowork.
+- A person in a Cowork spending policy but not in the model group still gets Cowork. They just don't see that provider's models, and **Auto** picks from the rest.
+- A model template (see Model templates (Cowork)) narrows the models further, for Cowork only.
+- *Not checked:* how a model template behaves for a person who is in the policy but not in the provider's group. Microsoft docs only say a template can't use a provider that's turned off.
+
+**Two ways to keep them in step**
+
+| Option | When to use it | Tradeoff |
+| --- | --- | --- |
+| **A. Bundle in access packages** | You use this guide's groups (**Copilot + Cowork Spend Limit** and **Copilot + Cowork Spend Unlimited**). Add **Copilot Anthropic Models Access** and **Copilot OpenAI Models Access** to the `Groups` list of the two Cowork packages in `New-CopilotAccessPackages.ps1`. Don't add **Copilot Independent Processor Models Access**: it's Admin tier and needs legal sign-off | Easy to review, and you can remove one group without the other. Everyone who gets Cowork gets both providers. Someone who needs Cowork without Anthropic needs a separate package |
+| **B. Point the provider settings at the groups your spending policies already use** | Your Cowork spending policies are scoped to their own groups (for example, one group per department and tier) and you don't want a second set of groups | No new groups. You must keep the two lists in step by hand |
+
+*Option B was set up in a test tenant on Dec 1, 2026.* Steps:
+
+1. Go to **Copilot** → **Settings** → **View all** → **AI providers operating as Microsoft subprocessors**. You need AI Administrator or Global Administrator.
+2. Select the arrow next to **Anthropic**. Keep **Specific users and groups** and keep **Copilot Anthropic Models Access** in the box.
+3. Add every group that a spending policy with **Cowork** uses. Leave out groups whose policies don't include Cowork, for example a tier that only covers the Work IQ API.
+4. Select **Save**. The panel shows "Changes saved".
+5. Do the same for **OpenAI**.
+6. Leave **AI providers operating as independent processors** alone.
+
+Picker tips (checked Dec 1, 2026): type the group's name up to the tier's first two letters, wait about 3 seconds for the list to filter, then press Enter. If you press Enter too early, the picker adds the first group in the unfiltered list. Check every group in the box before you select **Save**.
+
+When you add a group to a Cowork spending policy, add it to both providers too. Microsoft docs say each provider takes up to 999 users and groups.
+
+**Before you deploy**
+
+| Item | What to check |
+| --- | --- |
+| Permissions | AI Administrator or Global Administrator to change provider settings (Microsoft docs). *Not checked:* the least role for spending policies |
+| Prerequisites | A spending policy that includes Cowork and has a billing method. Provider settings turned on |
+| Known gaps | Chat and Office models past the license limit need their own policy (step 20). Copilot Studio needs the Power Platform admin center setting |
+| Check each month | Compare the groups in your Cowork spending policies with the groups in the Anthropic and OpenAI boxes |
 
 ## Capability and exception groups
 

@@ -2,6 +2,14 @@
 
 [Back to the guide](readme.md)
 
+## What changed on Dec 1, 2026
+
+| Change | What it means for you |
+| --- | --- |
+| New section **Model access and billing: keep them in step** under Model access groups | A model group only controls which models people see. For Cowork, people also need a spending policy that includes Cowork. Nothing in the admin center links the two, so check that the lists match |
+| Two ways to keep model groups and spending policies in step: bundle the model groups in the Cowork access packages, or point the Anthropic and OpenAI settings at the groups your spending policies already use | Option B was set up in a test tenant on Dec 1, 2026. No script changed |
+| Checked on Dec 1, 2026: the provider panels, the **Access requests to usage-based billing experiences** setting, spending policies and model templates | The old setting **AI experiences enabled by usage-based billing** was still on. No spending policy lists **Models with usage-based billing in Chat and Office** yet. The test tenant has one model template and no policy uses it |
+
 ## What changed on Oct 23, 2026
 
 I checked each step against the admin centers. These are the differences from the earlier version:
