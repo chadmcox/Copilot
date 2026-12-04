@@ -26,3 +26,18 @@ Look ahead: this month plus the next 3. Product filter:
 2. search: `Defender`, filter: `modified ge {since}`
 
 Keep entries about a Microsoft Defender product.
+
+## Microsoft Learn
+
+Fetch these pages and no others:
+
+| What | Page |
+| --- | --- |
+| Defender XDR | https://learn.microsoft.com/defender-xdr/whats-new |
+| Defender for Office 365 | https://learn.microsoft.com/defender-office-365/defender-for-office-365-whats-new |
+| Defender for Endpoint | https://learn.microsoft.com/defender-endpoint/whats-new-in-microsoft-defender-endpoint |
+| Defender for Identity | https://learn.microsoft.com/defender-for-identity/whats-new |
+| Defender for Cloud Apps | https://learn.microsoft.com/defender-cloud-apps/release-notes |
+
+Skip routine build, platform and sensor version rows unless they retire or change something an admin
+relies on.

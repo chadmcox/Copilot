@@ -10,6 +10,8 @@ What's new for AI FinOps and observability, and what do I need to do?
 
 Changes to AI pricing, billing, Copilot Credits, spending limits and cost reports, and to how you measure, monitor and audit AI. Searches the inside of message center posts across all products, plus the roadmap and Azure Updates.
 
+Microsoft Learn: [Microsoft 365 Copilot release notes](https://learn.microsoft.com/microsoft-365/copilot/release-notes), [Copilot Cowork](https://learn.microsoft.com/copilot/cowork/whats-new) and [Copilot Studio](https://learn.microsoft.com/microsoft-copilot-studio/whats-new), AI cost and monitoring entries only.
+
 ## Limits
 
 - Searching inside post bodies worked when tested on Dec 4, 2026, but I found no Microsoft documentation for it.

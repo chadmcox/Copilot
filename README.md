@@ -25,7 +25,7 @@ Do these in order.
 
 | Folder | What it is | What you get |
 | --- | --- | --- |
-| [Roadmap and Message Center](Roadmap%20and%20Message%20Center/README.md) | How to get Microsoft's roadmap and your message center. Reports for Microsoft as a whole, Copilot, Cowork and Autopilot, Entra, Defender, Exchange Online, SharePoint, Dynamics 365, AI FinOps and Observability. Copilot Cowork, GitHub Copilot or Microsoft 365 Copilot. Read-only | Admin actions first, then coming features, each listed once |
+| [Roadmap and Message Center](Roadmap%20and%20Message%20Center/README.md) | How to get Microsoft's roadmap, your message center and Learn "What's new" pages. Reports for Microsoft as a whole, Copilot, Cowork and Autopilot, Entra, Defender, Exchange Online, SharePoint, Dynamics 365, AI FinOps and Observability. Copilot Cowork, GitHub Copilot or Microsoft 365 Copilot. Read-only | Admin actions first, then coming features, each listed once |
 
 ## Clean up what isn't used
 

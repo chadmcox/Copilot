@@ -26,3 +26,11 @@ Look ahead: this month plus the next 3. Product filter:
 2. search: `Entra`, filter: `modified ge {since}`
 
 Keep entries about Microsoft Entra itself, and retirements that make you move something to Entra ID. Skip entries that only say an Azure service now supports Entra sign-in.
+
+## Microsoft Learn
+
+Fetch these pages and no others:
+
+| What | Page |
+| --- | --- |
+| Microsoft Entra | https://learn.microsoft.com/entra/fundamentals/whats-new |

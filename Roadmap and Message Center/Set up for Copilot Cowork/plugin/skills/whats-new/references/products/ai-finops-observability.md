@@ -47,6 +47,18 @@ The search can match descriptions, so drop repeats and keep only entries that pa
 
 `productCategories/any(pc: pc eq 'AI + machine learning') and modified ge {since}`
 
+## Microsoft Learn
+
+Fetch these pages and no others:
+
+| What | Page |
+| --- | --- |
+| Microsoft 365 Copilot release notes | https://learn.microsoft.com/microsoft-365/copilot/release-notes |
+| Copilot Cowork | https://learn.microsoft.com/copilot/cowork/whats-new |
+| Copilot Studio | https://learn.microsoft.com/microsoft-copilot-studio/whats-new |
+
+Keep only entries that pass the two tests under Message center.
+
 ## Extra rules
 
 - A change that can create new charges and is on by default, or has no action statement, is `check`.

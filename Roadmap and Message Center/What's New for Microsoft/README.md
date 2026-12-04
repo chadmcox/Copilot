@@ -10,6 +10,8 @@ What's new for Microsoft, and what do I need to do?
 
 Everything in your message center, in one report, with each post listed once. Roadmap entries named by those posts.
 
+Microsoft Learn pages only when you ask for them.
+
 ## Limits
 
 - It opens only the posts likely to need action. The rest are listed as **not opened**, so their actions are unknown.

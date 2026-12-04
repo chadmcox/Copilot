@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.29/MicrosoftTeams.schema.json",
   "manifestVersion": "1.29",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "id": "00000000-0000-0000-0000-000000000000",
   "developer": {
     "name": "Roadmap and Message Center",
@@ -15,7 +15,7 @@
   },
   "description": {
     "short": "What's new for Microsoft products, and what the admin has to do about it",
-    "full": "Reads your tenant's Microsoft 365 message center through the Microsoft MCP Server for IT Admins, and the public Microsoft 365 Roadmap and Azure Updates through the Microsoft Release Communications MCP server. Reports for Microsoft as a whole, Copilot, Cowork and Autopilot, Entra, Defender, Exchange Online, SharePoint, Dynamics 365, AI FinOps and Observability. Lists admin actions first, with each feature listed once. Read-only."
+    "full": "Reads your tenant's Microsoft 365 message center through the Microsoft MCP Server for IT Admins, and the public Microsoft 365 Roadmap and Azure Updates through the Microsoft Release Communications MCP server, and Microsoft Learn What's new pages through the Microsoft Learn MCP server. Reports for Microsoft as a whole, Copilot, Cowork and Autopilot, Entra, Defender, Exchange Online, SharePoint, Dynamics 365, AI FinOps and Observability. Lists admin actions first, with each feature listed once. Read-only."
   },
   "icons": {
     "color": "color.png",
@@ -49,6 +49,19 @@
       "toolSource": {
         "remoteMcpServer": {
           "mcpServerUrl": "https://www.microsoft.com/releasecommunications/mcp",
+          "authorization": {
+            "type": "None"
+          }
+        }
+      }
+    },
+    {
+      "id": "microsoft-learn-mcp",
+      "displayName": "Microsoft Learn MCP server",
+      "description": "Reads public Microsoft Learn What's new pages. No sign-in.",
+      "toolSource": {
+        "remoteMcpServer": {
+          "mcpServerUrl": "https://learn.microsoft.com/api/mcp",
           "authorization": {
             "type": "None"
           }
