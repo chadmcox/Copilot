@@ -8,8 +8,10 @@ The Microsoft MCP Server for IT Admins (`https://mcp.svc.cloud.microsoft/admin`)
 | --- | --- |
 | `Grant-EntraBetaMCPServerPermission` provisioned the server and granted `MCP.<name>` scopes | Nothing to provision. Each client signs in with its own Entra app that holds Microsoft Graph delegated permissions (`<name>`) |
 | VS Code used Microsoft's built-in app | VS Code needs its own app registration |
-| Cowork scope `api://e8c77dc2-.../.default` | Three scopes written as the server URL plus the permission name (see the Cowork readmes) |
+| Cowork scope `api://e8c77dc2-.../.default` | Three scopes written as the server URL plus the permission name (see the [Cowork readme](Cowork/readme.md)) |
 | Read-only server | Read and write in clients that confirm writes. claude.ai, Claude Desktop and Claude mobile deny writes. The apps here hold only `.Read` permissions, so they can't change the tenant |
+
+**Using Copilot Cowork?** Follow [Shared connectors for Copilot Cowork](Cowork/readme.md): one app and one OAuth client registration for every skill in this repo.
 
 ## Run it
 
@@ -19,8 +21,8 @@ You need **Cloud Application Administrator** or **Application Administrator**. T
 # VS Code, for the Entra ID reports
 .\New-McpAdminApp.ps1 -Client VSCode -Solution EntraOperations, EntraSecurity
 
-# Cowork, for one solution (then add a client secret and register the OAuth client in the Teams Developer Portal)
-.\New-McpAdminApp.ps1 -Client Cowork -Solution AgentToolsCleanup -AppName "Agent and Tools Cleanup - Cowork"
+# Cowork: one app for every solution (see Cowork/readme.md for the rest of the setup)
+.\New-McpAdminApp.ps1 -Client Cowork -Solution All -AppName "Microsoft Admin MCP - Cowork"
 
 # Add another solution's permissions to an app you already made
 .\New-McpAdminApp.ps1 -ApplicationId "<Application (client) ID>" -Solution BillingHealth

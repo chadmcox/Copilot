@@ -49,7 +49,8 @@ more than one appears **once**. Use the first product named as its area.
 ## If an MCP tool isn't available
 
 Check which tools you have before Step 1. Skills used on their own (for example in Copilot Chat or
-Agent Builder) don't bring the MCP servers with them.
+Agent Builder) don't bring the MCP servers with them. In Copilot Cowork the servers come from the
+**Microsoft Admin Connectors** plugin: if a tool is missing, tell the user to turn it on and sign in.
 
 - **No `microsoft_graph_get`:** you can't read the message center. Work from message center posts the
   user pastes or attaches, if any, and say the report covers only those. With none, set

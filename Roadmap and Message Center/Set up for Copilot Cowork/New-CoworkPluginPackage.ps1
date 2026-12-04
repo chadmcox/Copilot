@@ -28,27 +28,27 @@ url: Build plugins for Copilot Cowork - https://learn.microsoft.com/copilot/cowo
     Builds the What's New plugin .zip for Copilot Cowork, or the skill-only .zip.
 
 .DESCRIPTION
-    Copies the plugin folder, puts your OAuth client registration ID (from the Teams Developer
-    Portal) and a new app ID into manifest.json, and zips it.
+    Copies the plugin folder, puts a new app ID into manifest.json, and zips it. The plugin has
+    no connector of its own: it uses the connections from the shared connectors plugin
+    (MCP Admin Server Setup/Cowork).
 
     If the plugin folder isn't next to this script (for example, you downloaded only this
     script), it downloads the plugin files from the GitHub repo instead. That's the only
     network call it makes. It doesn't sign in to anything or change your tenant.
 
     Two kinds of zip:
-      - Plugin (default): the skill plus the three MCP connectors. Upload it in Cowork under
+      - Plugin (default): the skill. Connections come from the shared connectors plugin. Upload it in Cowork under
         Plugins > Add > Upload, or in the admin center under Agents > Tools > Registry.
       - Skill only (-SkillOnly): just the skill, with SKILL.md at the root of the zip. Upload the
-        same zip in Cowork, in Copilot Chat, or in Agent Builder. No connectors come with it.
+        same zip in Cowork, in Copilot Chat, or in Agent Builder. No plugin comes with it.
 
 .EXAMPLE
-    .\New-CoworkPluginPackage.ps1 -ReferenceId "<OAuth client registration ID>"
+    .\New-CoworkPluginPackage.ps1
     .\New-CoworkPluginPackage.ps1 -SkillOnly
 #>
 
 [CmdletBinding(DefaultParameterSetName = "Plugin")]
 param(
-    [Parameter(Mandatory, ParameterSetName = "Plugin")][string]$ReferenceId,
     [Parameter(Mandatory, ParameterSetName = "Skill")][switch]$SkillOnly,
     [string]$AppId = [guid]::NewGuid().ToString(),
     [string]$OutputFile = $(if ($SkillOnly) { ".\whats-new.zip" } else { ".\WhatsNew-Cowork.zip" }),
@@ -100,7 +100,6 @@ function Test-PluginFolder {
 function Set-ManifestValues([string]$ManifestPath) {
     $text = Get-Content $ManifestPath -Raw
     $text = $text.Replace("00000000-0000-0000-0000-000000000000", $AppId)
-    $text = $text.Replace("REPLACE-WITH-OAUTH-CLIENT-REGISTRATION-ID", $ReferenceId)
     # Write UTF-8 without a byte order mark; Windows PowerShell 5.1 adds one with Set-Content.
     [System.IO.File]::WriteAllText($ManifestPath, $text, [System.Text.UTF8Encoding]::new($false))
 }

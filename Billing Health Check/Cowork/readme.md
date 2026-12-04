@@ -30,7 +30,7 @@ The IT Admins MCP server **can't read spending policies**: it has no Copilot cos
 
 | Way | Setup | What Cowork can do |
 | --- | --- | --- |
-| **A. Plugin with the IT Admins MCP** (recommended) | An admin does it once (below) | Runs the whole check live, then helps with follow-ups |
+| **A. Plugin plus the shared connectors** (recommended) | An admin does it once (below) | Runs the whole check live, then helps with follow-ups |
 | **B. Skill only** | Each person, about 2 minutes | Explains and prioritizes the CSV files from `Get-CopilotBillingHealth.ps1`, and drafts follow-ups |
 
 ## The prompt
@@ -108,66 +108,37 @@ Policies.csv has group IDs and alert recipients. Keep it private and out of sour
 
 ## Way A: admin setup (once per tenant)
 
-You need **Application Administrator** or **Cloud Application Administrator** for step 1, and a Microsoft 365 admin for step 3. The people who run the check go in **Copilot Health Check Users**: a role-assignable group under PIM that holds **AI Reader** and **Reports Reader** (plus Security Reader for the Agent and Tools Health Check). They also need a Microsoft 365 Copilot license and Cowork access. The MCP server acts as the signed-in person, so it can't see more than their activated roles allow. See [Who runs it](../README.md#who-runs-it-copilot-health-check-users).
+You need **Application Administrator** or **Cloud Application Administrator** for step 1, and a Microsoft 365 admin for steps 1 and 2. The people who run the check go in **Copilot Health Check Users**: a role-assignable group under PIM that holds **AI Reader** and **Reports Reader** (plus Security Reader for the Agent and Tools Health Check). They also need a Microsoft 365 Copilot license and Cowork access. The MCP server acts as the signed-in person, so it can't see more than their activated roles allow. See [Who runs it](../README.md#who-runs-it-copilot-health-check-users).
 
-### 1. Register the app and give it read-only permissions
+### 1. Set up the shared connectors (once per tenant)
 
-Run this once in PowerShell. It's Graph only (module Microsoft.Graph.Authentication) and needs **Cloud Application Administrator** or **Application Administrator**. It creates a single-tenant app with the Cowork redirect URI (`https://teams.microsoft.com/api/platform/v1.0/oAuthRedirect`) as a **Web** platform, adds the three permissions the IT Admins MCP server requires plus the read-only ones below, and grants admin consent. Run it again any time to add permissions. It only adds; it never removes one.
+Follow [Shared connectors for Copilot Cowork](../../MCP%20Admin%20Server%20Setup/Cowork/readme.md): one app, one OAuth client registration, one secret and the **Microsoft Admin Connectors** plugin. This plugin has no connector of its own.
 
-```powershell
-& "..\..\MCP Admin Server Setup\New-McpAdminApp.ps1" -Client Cowork -Solution BillingHealth -AppName "Copilot Billing Health - Cowork"
-```
-
-It prints the **Application (client) ID**. Copy it. Then in the **Microsoft Entra admin center > App registrations**, open the app:
-
-1. **Overview**: copy the **Directory (tenant) ID**.
-2. **Certificates & secrets > New client secret**. Copy the secret value.
-
-
-
-The permissions the script adds are Microsoft Graph delegated permissions. The IT Admins MCP server calls Graph with whatever you consent to here, so the app holds only `.Read` permissions and can't change your tenant. The older `MCP.<name>` scopes map to `<name>` (see Microsoft's [migration steps](https://learn.microsoft.com/graph/mcp-server/get-started#migrate-from-microsoft-mcp-server-for-enterprise)). Every app also gets `MCP.Server.Access`, `User.Read` and `EntitlementMgmt-SubjectAccess.ReadWrite`.
-
-
-
-### 2. Register the OAuth client in the Teams Developer Portal
-
-> Microsoft's [IT Admins MCP setup](https://learn.microsoft.com/graph/mcp-server/get-started#supported-clients) lists Copilot Studio and Microsoft Foundry as the server-hosted clients, not Copilot Cowork. These values keep the Cowork setup this repo used for the Enterprise server, with the new URL and scopes. Test them in your tenant and tell me what you see.
-
-Open [Teams Developer Portal](https://dev.teams.microsoft.com/tools) > **Tools > OAuth client registration > Register client**:
-
-| Field | Value |
-| --- | --- |
-| Registration name | Copilot Billing Health - IT Admins MCP |
-| Base URL | `https://mcp.svc.cloud.microsoft/admin` |
-| Restrict usage by org | Your organization |
-| Restrict usage by app | **Any Teams app** (a specific app makes every tool call fail with 404) |
-| Client ID and secret | From step 1 |
-| Authorization endpoint | `https://login.microsoftonline.com/TENANT-ID/oauth2/v2.0/authorize`, with **TENANT-ID replaced by your Directory (tenant) ID** from step 1 |
-| Token endpoint and refresh endpoint | `https://login.microsoftonline.com/TENANT-ID/oauth2/v2.0/token`, with TENANT-ID replaced the same way |
-| Scope | `https://mcp.svc.cloud.microsoft/admin/MCP.Server.Access https://mcp.svc.cloud.microsoft/admin/User.Read https://mcp.svc.cloud.microsoft/admin/EntitlementMgmt-SubjectAccess.ReadWrite offline_access` |
-| PKCE | On |
-
-Save, then copy the **OAuth client registration ID**.
-
-> **AADSTS90013: Invalid input received from the user** when Cowork connects means an endpoint still has the placeholder in it (the sign-in address shows `<tenant ID>` or `TENANT-ID`). Edit the registration, put in your real tenant ID, and save. The registration ID stays the same, so you don't need to rebuild the plugin.
-
-### 3. Build and upload the plugin
+If the shared app was set up with `-Solution All`, it already has this check's permissions. If not, add them:
 
 ```powershell
-.\New-CoworkPluginPackage.ps1 -ReferenceId "<OAuth client registration ID>"
+& "..\..\MCP Admin Server Setup\New-McpAdminApp.ps1" -ApplicationId "<Application (client) ID>" -Solution BillingHealth
 ```
 
-This writes **CopilotBillingHealth-Cowork.zip**. You can download just the script: if the `plugin` folder isn't next to it, the script downloads the plugin files from this repo on GitHub.
+The permissions the script adds are Microsoft Graph delegated permissions. The IT Admins MCP server calls Graph with whatever you consent to here, and the ones this solution adds are all read permissions. The older `MCP.<name>` scopes map to `<name>` (see Microsoft's [migration steps](https://learn.microsoft.com/graph/mcp-server/get-started#migrate-from-microsoft-mcp-server-for-enterprise)). The shared app also holds the three the server requires: `MCP.Server.Access`, `User.Read` and `EntitlementMgmt-SubjectAccess.ReadWrite` (the last one lets a user request an access package).
+
+### 2. Build and upload this plugin
+
+```powershell
+.\New-CoworkPluginPackage.ps1
+```
+
+This writes **CopilotBillingHealth-Cowork.zip**. If the `plugin` folder isn't next to the script, it downloads the plugin files from this repo on GitHub.
 
 In the **Microsoft 365 admin center > Agents > Tools > Registry**, select **Upload**, choose the zip, and on **Scope users** pick **Specific users or groups**. Choose **Copilot Health Check Users** from the [Access Governance Guide](../../Access%20Governance%20Guide/readme.md#copilot-health-check-users). Don't pick all users.
 
-### 4. Test it
+### 3. Test it
 
-1. In Copilot Cowork, select **+ > Customize > Plugins** and add **Copilot Billing Health**.
-2. Start a task and ask: *"How many members are in the group Copilot + Cowork Spend Limit?"* Sign in when asked.
+1. In Copilot Cowork, select **+ > Customize > Plugins** and add **Microsoft Admin Connectors** (sign in) and **Copilot Billing Health**.
+2. Start a task and ask: *"How many members are in the group Copilot + Cowork Spend Limit?"*
 3. If that works, attach Policies.csv and paste the prompt above.
 
-If tool calls fail, check that the base URL, the "Any Teams app" setting and the registration ID all match. Microsoft's [plugin authentication troubleshooting](https://learn.microsoft.com/microsoft-365/copilot/extensibility/plugin-authentication-troubleshooting) lists the common causes.
+If sign-in or tool calls fail, see [the shared connectors readme](../../MCP%20Admin%20Server%20Setup/Cowork/readme.md#4-test-it).
 
 ## Way B: skill only
 
@@ -179,17 +150,17 @@ Or copy the files by hand: create `Documents/Cowork/skills/copilot-billing-healt
 
 > **"That archive has files outside the folder containing SKILL.md"** means you uploaded the plugin zip under Skills. The plugin zip goes under **Customize > Plugins > Upload plugin** (way A). The skills box only takes the `-SkillOnly` zip.
 
-Without the IT Admins MCP connector, Cowork works only from the files you attach.
+A skill brings no connection of its own. Without the **Microsoft Admin Connectors** plugin, Cowork works only from the files you attach.
 
 ## What's in this folder
 
 | File | What it is |
 | --- | --- |
-| [plugin/manifest.json](plugin/manifest.json) | Plugin manifest: the skill plus the IT Admins MCP connector |
+| [plugin/manifest.json](plugin/manifest.json) | Plugin manifest: the skill. Connections come from the shared connectors plugin |
 | [plugin/skills/copilot-billing-health/SKILL.md](plugin/skills/copilot-billing-health/SKILL.md) | The steps Cowork follows, with the exact Graph calls |
 | [plugin/skills/copilot-billing-health/references/rules.md](plugin/skills/copilot-billing-health/references/rules.md) | The rules and severities |
 | [plugin/skills/copilot-billing-health/assets/report-template.html](plugin/skills/copilot-billing-health/assets/report-template.html) | The HTML report template. Cowork and the PowerShell script fill in its data block |
-| [New-CoworkPluginPackage.ps1](New-CoworkPluginPackage.ps1) | Builds the zip with your registration ID |
+| [New-CoworkPluginPackage.ps1](New-CoworkPluginPackage.ps1) | Builds the zip |
 | [Policies-template.csv](Policies-template.csv) | Template for typing policies in by hand |
 
 ## Privacy

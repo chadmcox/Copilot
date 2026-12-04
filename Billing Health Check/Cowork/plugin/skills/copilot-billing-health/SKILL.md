@@ -59,6 +59,9 @@ connector isn't available, skip to Step 4 and work from those files.
 
 ## Step 2: Read each group and its people
 
+In Copilot Cowork, `microsoft_graph_get` comes from the **Microsoft Admin Connectors** plugin. If you
+don't have the tool, tell the user to turn that plugin on and sign in.
+
 **Call the IT Admins MCP connector's `microsoft_graph_get` tool directly, one call per request.
 Never write or run a script to call Microsoft Graph.** Scripts run in a sandbox that isn't signed
 in to the tenant, so every read from a script fails. Scripts are fine afterwards, for scoring the

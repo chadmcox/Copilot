@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.29/MicrosoftTeams.schema.json",
   "manifestVersion": "1.29",
-  "version": "1.0.5",
+  "version": "2.0.0",
   "id": "00000000-0000-0000-0000-000000000000",
   "developer": {
     "name": "Copilot Billing Health Check",
@@ -15,7 +15,7 @@
   },
   "description": {
     "short": "Read-only check of Copilot spending policies, groups and members",
-    "full": "Checks Microsoft 365 Copilot spending policies, the groups they use and the people in those groups, then explains how to fix each problem. Reads groups, members, licenses and sign-ins through the Microsoft MCP Server for IT Admins. Read-only."
+    "full": "Checks Microsoft 365 Copilot spending policies, the groups they use and the people in those groups, then explains how to fix each problem. Reads groups, members, licenses and sign-ins through the Microsoft MCP Server for IT Admins. Read-only. Needs the Microsoft Admin Connectors plugin for live reads."
   },
   "icons": {
     "color": "color.png",
@@ -24,21 +24,5 @@
   "accentColor": "#2B579A",
   "agentSkills": [
     { "folder": "./skills/copilot-billing-health" }
-  ],
-  "agentConnectors": [
-    {
-      "id": "it-admins-mcp",
-      "displayName": "Microsoft MCP Server for IT Admins",
-      "description": "Read-only Microsoft Graph calls for Microsoft Entra users, groups, licenses, sign-ins and access reviews, as the signed-in admin.",
-      "toolSource": {
-        "remoteMcpServer": {
-          "mcpServerUrl": "https://mcp.svc.cloud.microsoft/admin",
-          "authorization": {
-            "type": "OAuthPluginVault",
-            "referenceId": "REPLACE-WITH-OAUTH-CLIENT-REGISTRATION-ID"
-          }
-        }
-      }
-    }
   ]
 }

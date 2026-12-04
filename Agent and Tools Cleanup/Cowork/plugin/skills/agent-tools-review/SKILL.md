@@ -39,6 +39,9 @@ Everything below works the same, with these differences:
 
 ## What the IT Admins MCP server can and can't read
 
+In Copilot Cowork, `microsoft_graph_get` comes from the **Microsoft Admin Connectors** plugin. If you
+don't have the tool, tell the user to turn that plugin on and sign in.
+
 Use the Microsoft MCP Server for IT Admins `microsoft_graph_get` tool on the **beta** endpoint. Follow `@odata.nextLink` until it's gone.
 
 | Data | GET | Through the MCP |

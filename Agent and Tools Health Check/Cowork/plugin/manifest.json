@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.29/MicrosoftTeams.schema.json",
   "manifestVersion": "1.29",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "id": "00000000-0000-0000-0000-000000000000",
   "developer": {
     "name": "Copilot Agent and Tools Health",
@@ -15,7 +15,7 @@
   },
   "description": {
     "short": "Read-only health check of agents, tools, agent identities and blueprints",
-    "full": "Checks Copilot agents and tools, Entra agent identities, agent identity blueprints and Conditional Access for agents: group-scoped access, sponsors and owners, least privilege, clear names and descriptions, and stale items. Scores each area and explains how to fix each problem. Reads Entra through the Microsoft MCP Server for IT Admins. Read-only."
+    "full": "Checks Copilot agents and tools, Entra agent identities, agent identity blueprints and Conditional Access for agents: group-scoped access, sponsors and owners, least privilege, clear names and descriptions, and stale items. Scores each area and explains how to fix each problem. Reads Entra through the Microsoft MCP Server for IT Admins. Read-only. Needs the Microsoft Admin Connectors plugin for live reads."
   },
   "icons": {
     "color": "color.png",
@@ -24,21 +24,5 @@
   "accentColor": "#2B579A",
   "agentSkills": [
     { "folder": "./skills/agent-tools-health" }
-  ],
-  "agentConnectors": [
-    {
-      "id": "it-admins-mcp",
-      "displayName": "Microsoft MCP Server for IT Admins",
-      "description": "Read-only Microsoft Graph calls for Microsoft Entra agent identities, blueprints, permissions, sign-in activity, groups, users and Conditional Access, as the signed-in admin.",
-      "toolSource": {
-        "remoteMcpServer": {
-          "mcpServerUrl": "https://mcp.svc.cloud.microsoft/admin",
-          "authorization": {
-            "type": "OAuthPluginVault",
-            "referenceId": "REPLACE-WITH-OAUTH-CLIENT-REGISTRATION-ID"
-          }
-        }
-      }
-    }
   ]
 }
