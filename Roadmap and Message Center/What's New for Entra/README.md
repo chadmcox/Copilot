@@ -15,4 +15,4 @@ Message center posts for Microsoft Entra, plus posts about Conditional Access, m
 - The public roadmap had one Entra entry for the next 3 months on Dec 4, 2026, so most content comes from the message center.
 - Microsoft's [What's new in Microsoft Entra](https://learn.microsoft.com/entra/fundamentals/whats-new) page is not read.
 
-The exact filters are in the [profile](../Cowork/plugin/skills/whats-new/references/products/entra.md). To change what this report includes, edit that file.
+The exact filters are in the [profile](../Set%20up%20for%20Copilot%20Cowork/plugin/skills/whats-new/references/products/entra.md). To change what this report includes, edit that file.

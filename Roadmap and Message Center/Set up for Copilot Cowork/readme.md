@@ -113,7 +113,7 @@ Tips:
 
 ## Agents in Cowork
 
-I found no Microsoft documentation for adding your own agent file to Cowork. A Cowork [plugin](https://learn.microsoft.com/copilot/cowork/cowork-plugin-development) is skills plus remote MCP connectors, and that is how this project packages the agent behavior. For a named agent, use [Microsoft 365 Copilot](../Microsoft%20365%20Copilot/readme.md) or [GitHub Copilot](../GitHub%20Copilot/readme.md).
+I found no Microsoft documentation for adding your own agent file to Cowork. A Cowork [plugin](https://learn.microsoft.com/copilot/cowork/cowork-plugin-development) is skills plus remote MCP connectors, and that is how this project packages the agent behavior. For a named agent, use [Set up for Copilot Chat and Agents](../Set%20up%20for%20Copilot%20Chat%20and%20Agents/readme.md) or [Set up for GitHub Copilot](../Set%20up%20for%20GitHub%20Copilot/readme.md).
 
 Custom skills and plugins aren't available in Cowork on mobile.
 

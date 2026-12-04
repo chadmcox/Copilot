@@ -124,4 +124,4 @@ A custom agent is a Markdown file with a persona and a tool list ([VS Code refer
 | [whats-new.agent.md](whats-new.agent.md) | The custom agent |
 | [mcp.json](mcp.json) | Both MCP servers |
 | [Install-GitHubCopilotSkill.ps1](Install-GitHubCopilotSkill.ps1) | Installs the skill and agent |
-| [../Cowork/plugin/skills/](../Cowork/plugin/skills/whats-new/SKILL.md) | The one copy of the skill and its product profiles |
+| [../Set up for Copilot Cowork/plugin/skills/](../Set%20up%20for%20Copilot%20Cowork/plugin/skills/whats-new/SKILL.md) | The one copy of the skill and its product profiles |

@@ -15,4 +15,4 @@ Message center posts for Exchange Online, Outlook, EWS (Exchange Web Services) a
 - Outlook is included. Say "leave out Outlook" to drop it.
 - Exchange Server (on-premises) is not covered.
 
-The exact filters are in the [profile](../Cowork/plugin/skills/whats-new/references/products/exchange-online.md). To change what this report includes, edit that file.
+The exact filters are in the [profile](../Set%20up%20for%20Copilot%20Cowork/plugin/skills/whats-new/references/products/exchange-online.md). To change what this report includes, edit that file.

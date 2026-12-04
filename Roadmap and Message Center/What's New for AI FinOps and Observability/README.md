@@ -16,4 +16,4 @@ Changes to AI pricing, billing, Copilot Credits, spending limits and cost report
 - Shows announced changes, not your actual spend. For your spending policies, see the [Billing Health Check](../../Billing%20Health%20Check/README.md).
 - Pay-as-you-go changes that aren't about AI are only listed by ID in the notes.
 
-The exact filters are in the [profile](../Cowork/plugin/skills/whats-new/references/products/ai-finops-observability.md). To change what this report includes, edit that file.
+The exact filters are in the [profile](../Set%20up%20for%20Copilot%20Cowork/plugin/skills/whats-new/references/products/ai-finops-observability.md). To change what this report includes, edit that file.

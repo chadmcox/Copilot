@@ -52,7 +52,7 @@ param(
     [Parameter(Mandatory, ParameterSetName = "Skill")][switch]$SkillOnly,
     [string]$AppId = [guid]::NewGuid().ToString(),
     [string]$OutputFile = $(if ($SkillOnly) { ".\whats-new.zip" } else { ".\WhatsNew-Cowork.zip" }),
-    [string]$GitHubBaseUrl = "https://raw.githubusercontent.com/chadmcox/Copilot/main/Roadmap%20and%20Message%20Center/Cowork/plugin"
+    [string]$GitHubBaseUrl = "https://raw.githubusercontent.com/chadmcox/Copilot/main/Roadmap%20and%20Message%20Center/Set%20up%20for%20Copilot%20Cowork/plugin"
 )
 
 # Stop at the first error, so a failed download never produces a broken zip.
@@ -87,7 +87,7 @@ function Get-PluginFromGitHub([string]$Destination) {
         $target = Join-Path $Destination $file
         New-Item -ItemType Directory -Path (Split-Path $target) -Force | Out-Null
         try { Invoke-WebRequest -Uri "$GitHubBaseUrl/$file" -OutFile $target -UseBasicParsing }
-        catch { throw "Couldn't download $GitHubBaseUrl/$file. Check your internet connection, or download the whole Cowork folder from GitHub and run the script from there. $($_.Exception.Message)" }
+        catch { throw "Couldn't download $GitHubBaseUrl/$file. Check your internet connection, or download the whole 'Set up for Copilot Cowork' folder from GitHub and run the script from there. $($_.Exception.Message)" }
         Write-Host "Downloaded $file"
     }
 }

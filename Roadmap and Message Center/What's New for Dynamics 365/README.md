@@ -15,4 +15,4 @@ Message center posts for Dynamics 365 Apps and Finance and Operations Apps. 13 D
 - The roadmap had 218 entries for Dec 2026 to Mar 2027 on Dec 4, 2026, so this report looks ahead 2 months, not 3. Name your apps to shorten it.
 - Posts appear only for services your tenant has.
 
-The exact filters are in the [profile](../Cowork/plugin/skills/whats-new/references/products/dynamics-365.md). To change what this report includes, edit that file.
+The exact filters are in the [profile](../Set%20up%20for%20Copilot%20Cowork/plugin/skills/whats-new/references/products/dynamics-365.md). To change what this report includes, edit that file.

@@ -14,4 +14,4 @@ Message center posts for SharePoint Online and OneDrive. Roadmap products ShareP
 
 - OneDrive is included. SharePoint Server (on-premises) is not.
 
-The exact filters are in the [profile](../Cowork/plugin/skills/whats-new/references/products/sharepoint.md). To change what this report includes, edit that file.
+The exact filters are in the [profile](../Set%20up%20for%20Copilot%20Cowork/plugin/skills/whats-new/references/products/sharepoint.md). To change what this report includes, edit that file.

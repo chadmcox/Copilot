@@ -16,4 +16,4 @@ Message center posts for Microsoft Defender XDR (extended detection and response
 - Not every Defender change is posted to the message center. [What's new in Microsoft Defender XDR](https://learn.microsoft.com/defender-xdr/whats-new) is not read.
 - Microsoft Sentinel is not covered.
 
-The exact filters are in the [profile](../Cowork/plugin/skills/whats-new/references/products/defender.md). To change what this report includes, edit that file.
+The exact filters are in the [profile](../Set%20up%20for%20Copilot%20Cowork/plugin/skills/whats-new/references/products/defender.md). To change what this report includes, edit that file.

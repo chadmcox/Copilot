@@ -15,4 +15,4 @@ Message center posts about Copilot, Cowork, Microsoft Autopilot, Agent 365, Work
 - Microsoft Autopilot means the agent, not Windows Autopilot device setup.
 - Cost posts filed under Power Platform can be missed. Use the AI FinOps and Observability report for those.
 
-The exact filters are in the [profile](../Cowork/plugin/skills/whats-new/references/products/copilot.md). To change what this report includes, edit that file.
+The exact filters are in the [profile](../Set%20up%20for%20Copilot%20Cowork/plugin/skills/whats-new/references/products/copilot.md). To change what this report includes, edit that file.
