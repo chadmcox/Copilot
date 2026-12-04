@@ -25,12 +25,7 @@ Do these in order.
 
 | Folder | What it is | What you get |
 | --- | --- | --- |
-| [What's New in Copilot](What%27s%20New%20in%20Copilot/README.md) | What is coming in Copilot, from your message center and the Microsoft 365 Roadmap, with how to create the skill and agent in Microsoft 365 Copilot, Cowork and GitHub Copilot. Read-only | Admin actions first, then coming features, each listed once |
-| [What's New in Entra](What%27s%20New%20in%20Entra/README.md) | What is coming in Microsoft Entra, from your message center and Microsoft's public release data. Read-only | Admin actions first, then coming features, each listed once |
-| [What's New in Exchange Online](What%27s%20New%20in%20Exchange%20Online/README.md) | What is coming in Exchange Online, from your message center and the Microsoft 365 Roadmap. Read-only | Admin actions first, then coming features, each listed once |
-| [What's New in SharePoint](What%27s%20New%20in%20SharePoint/README.md) | What is coming in SharePoint and OneDrive, from your message center and the Microsoft 365 Roadmap. Read-only | Admin actions first, then coming features, each listed once |
-| [What's New in Defender](What%27s%20New%20in%20Defender/README.md) | What is coming in Microsoft Defender, from your message center and Microsoft's public release data. Read-only | Admin actions first, then coming features, each listed once |
-| [What's New in Dynamics 365](What%27s%20New%20in%20Dynamics%20365/README.md) | What is coming in Microsoft Dynamics 365, from your message center and the Microsoft 365 Roadmap. Read-only | Admin actions first, then coming features, each listed once |
+| [Roadmap and Message Center](Roadmap%20and%20Message%20Center/README.md) | How to get Microsoft's roadmap and your message center. Reports for Microsoft as a whole, Copilot, Cowork and Autopilot, Entra, Defender, Exchange Online, SharePoint, Dynamics 365, AI FinOps and Observability. Copilot Cowork, GitHub Copilot or Microsoft 365 Copilot. Read-only | Admin actions first, then coming features, each listed once |
 
 ## Clean up what isn't used
 

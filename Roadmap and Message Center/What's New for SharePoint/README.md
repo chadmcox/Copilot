@@ -1,0 +1,17 @@
+# What's New for SharePoint
+
+Part of [Roadmap and Message Center](../README.md). Set it up there once, then ask:
+
+```text
+What's new for SharePoint, and what do I need to do?
+```
+
+## What it covers
+
+Message center posts for SharePoint Online and OneDrive. Roadmap products SharePoint and OneDrive.
+
+## Limits
+
+- OneDrive is included. SharePoint Server (on-premises) is not.
+
+The exact filters are in the [profile](../Cowork/plugin/skills/whats-new/references/products/sharepoint.md). To change what this report includes, edit that file.
