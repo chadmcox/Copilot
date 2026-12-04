@@ -24,7 +24,7 @@ Use GitHub Copilot in VS Code or the Copilot CLI (command line interface). You g
    .\Install-GitHubCopilotSkill.ps1 -Scope Workspace -WorkspacePath "C:\Microsoft News" -McpClientId "<Application (client) ID>"
    ```
 
-3. **MCP servers** (profile install only). In VS Code run **MCP: Open User Configuration** and add the two entries from [mcp.json](mcp.json), with your client ID.
+3. **MCP servers** (profile install only). In VS Code run **MCP: Open User Configuration** and add the three entries from [mcp.json](mcp.json), with your client ID.
 
    Copilot CLI: add to `~/.copilot/mcp-config.json`:
 
@@ -42,6 +42,12 @@ Use GitHub Copilot in VS Code or the Copilot CLI (command line interface). You g
        "microsoft-release-communications": {
          "type": "http",
          "url": "https://www.microsoft.com/releasecommunications/mcp",
+         "headers": {},
+         "tools": ["*"]
+       },
+       "microsoft-learn": {
+         "type": "http",
+         "url": "https://learn.microsoft.com/api/mcp",
          "headers": {},
          "tools": ["*"]
        }
@@ -114,7 +120,7 @@ A custom agent is a Markdown file with a persona and a tool list ([VS Code refer
 | Symptom | Fix |
 | --- | --- |
 | 403 reading messages | Add `ServiceMessage.Read.All` (step 1), activate your role, then restart the MCP server and sign in again |
-| Tools missing | Check the server names are `mcp-admin` and `microsoft-release-communications`, and that Agent mode is on |
+| Tools missing | Check the server names are `mcp-admin`, `microsoft-release-communications` and `microsoft-learn`, and that Agent mode is on |
 | Roadmap tool name not found | Some clients show `get_recent_roadmaps` instead of `get_recent_m365_roadmaps`. The skill accepts both |
 
 ## Files
@@ -122,6 +128,6 @@ A custom agent is a Markdown file with a persona and a tool list ([VS Code refer
 | File | What it is |
 | --- | --- |
 | [whats-new.agent.md](whats-new.agent.md) | The custom agent |
-| [mcp.json](mcp.json) | Both MCP servers |
+| [mcp.json](mcp.json) | All three MCP servers |
 | [Install-GitHubCopilotSkill.ps1](Install-GitHubCopilotSkill.ps1) | Installs the skill and agent |
 | [../Set up for Copilot Cowork/plugin/skills/](../Set%20up%20for%20Copilot%20Cowork/plugin/skills/whats-new/SKILL.md) | The one copy of the skill and its product profiles |

@@ -2,7 +2,7 @@
 
 Updated Dec 4, 2026
 
-Ask Copilot Cowork what is new for any Microsoft product and what you have to do about it. Cowork reads your message center through the Microsoft MCP Server for IT Admins and the roadmap through the Microsoft Release Communications MCP server. Read-only.
+Ask Copilot Cowork what is new for any Microsoft product and what you have to do about it. Cowork reads your message center through the Microsoft MCP Server for IT Admins the roadmap through the Microsoft Release Communications MCP server, and "What's new" pages through the Microsoft Learn MCP server. Read-only.
 
 > Microsoft changes Cowork, plugins and these servers often. Test in your own tenant first.
 
@@ -64,7 +64,7 @@ Skip this if you reuse a registration from another plugin in this repo that uses
 | Scope | `https://mcp.svc.cloud.microsoft/admin/MCP.Server.Access https://mcp.svc.cloud.microsoft/admin/User.Read https://mcp.svc.cloud.microsoft/admin/EntitlementMgmt-SubjectAccess.ReadWrite offline_access` |
 | PKCE | On |
 
-Copy the **OAuth client registration ID**. The roadmap server needs no registration: the manifest sets its authorization to `None`.
+Copy the **OAuth client registration ID**. The roadmap and Learn servers need no registration: the manifest sets their authorization to `None`.
 
 ## 3. Build and upload the plugin
 
@@ -121,7 +121,7 @@ Custom skills and plugins aren't available in Cowork on mobile.
 
 | File | What it is |
 | --- | --- |
-| [plugin/manifest.json](plugin/manifest.json) | The skill plus both MCP connectors |
+| [plugin/manifest.json](plugin/manifest.json) | The skill plus the three MCP connectors |
 | [plugin/skills/whats-new/SKILL.md](plugin/skills/whats-new/SKILL.md) | The steps and queries |
 | [plugin/skills/whats-new/references/](plugin/skills/whats-new/references/rules.md) | Merge and action rules, and one profile per product |
 | [plugin/skills/whats-new/assets/report-template.html](plugin/skills/whats-new/assets/report-template.html) | Report template |
@@ -129,7 +129,7 @@ Custom skills and plugins aren't available in Cowork on mobile.
 
 ## Privacy
 
-The plugin collects nothing. Cowork reads the message center as the signed-in person and reads public release data. Results stay in that person's Cowork session and OneDrive.
+The plugin collects nothing. Cowork reads the message center as the signed-in person and reads public release data and documentation. Results stay in that person's Cowork session and OneDrive.
 
 ## Terms
 
@@ -141,3 +141,4 @@ Provided as is, with no warranty. Test in your own tenant before relying on it. 
 - [Build plugins for Copilot Cowork](https://learn.microsoft.com/copilot/cowork/cowork-plugin-development)
 - [Get started with the Microsoft MCP Server for IT Admins](https://learn.microsoft.com/graph/mcp-server/get-started)
 - [Microsoft Release Communications MCP server](https://learn.microsoft.com/microsoft-365/admin/manage/mrc-mcp)
+- [Microsoft Learn MCP Server](https://learn.microsoft.com/training/support/mcp)

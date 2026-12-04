@@ -65,8 +65,9 @@ Copilot Studio has two agent types today, and Microsoft's articles cover differe
 1. Create an agent in [Copilot Studio](https://copilotstudio.microsoft.com). Paste [agent-instructions.md](agent-instructions.md) as the instructions.
 2. Add the **IT Admins MCP**: follow [Microsoft's article](https://learn.microsoft.com/graph/mcp-server/use-it-admins-mcp-server-copilot-studio) end to end (OAuth 2.0 manual, redirect URI, Power Apps connector security, federated credential).
 3. Add the **Release Communications MCP**: **Tools > Add a tool > Model Context Protocol** ([how](https://learn.microsoft.com/microsoft-copilot-studio/mcp-add-existing-server-to-agent)). URL `https://www.microsoft.com/releasecommunications/mcp`, authentication **None**.
-4. **Test** with *"What's new for Microsoft and what do I need to do?"* and check the tool calls.
-5. Publish: **Channels > Microsoft Copilot and Microsoft Teams**. An admin then [approves it](https://learn.microsoft.com/copilot/manage/copilot-agent-store).
+4. Add the **Microsoft Learn MCP** the same way. URL `https://learn.microsoft.com/api/mcp`, authentication **None**.
+5. **Test** with *"What's new for Microsoft and what do I need to do?"* and check the tool calls.
+6. Publish: **Channels > Microsoft Copilot and Microsoft Teams**. An admin then [approves it](https://learn.microsoft.com/copilot/manage/copilot-agent-store).
 
 ### New experience agent (preview)
 
@@ -79,7 +80,7 @@ Copilot Studio has two agent types today, and Microsoft's articles cover differe
 
 | Topic | Detail |
 | --- | --- |
-| Authentication | IT Admins MCP: delegated OAuth 2.0 with your app. Release Communications MCP: [none](https://learn.microsoft.com/microsoft-365/admin/manage/mrc-mcp) |
+| Authentication | IT Admins MCP: delegated OAuth 2.0 with your app. Release Communications MCP: [none](https://learn.microsoft.com/microsoft-365/admin/manage/mrc-mcp). Learn MCP: [none](https://learn.microsoft.com/training/support/mcp) |
 | Authorization | Each user reads only what their own roles allow. They need [message center access](https://learn.microsoft.com/microsoft-365/admin/manage/message-center) |
 | Scale | The IT Admins MCP [limits each user to 100 requests a minute](https://learn.microsoft.com/graph/mcp-server/overview). A 30-day run can read hundreds of posts, so keep the window short |
 | Upkeep | Change the rules in the skill and in agent-instructions.md together |

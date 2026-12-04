@@ -30,12 +30,12 @@ url: Use Agent Skills in VS Code - https://code.visualstudio.com/docs/agent-cust
 
 .DESCRIPTION
     Copies the skill (the same one Copilot Cowork uses) and the custom agent into folders GitHub
-    Copilot reads. Both read live through two MCP servers, so there's no data script to install.
+    Copilot reads. Both read live through three MCP servers, so there's no data script to install.
 
       - User (default): ~/.copilot/skills and ~/.copilot/agents. Works in every VS Code workspace
         and in the Copilot CLI.
       - Workspace: <folder>/.github/skills and <folder>/.github/agents, plus <folder>/.vscode/mcp.json
-        with both MCP servers (unless -NoMcpConfig). Everyone who opens that folder gets them.
+        with all three MCP servers (unless -NoMcpConfig). Everyone who opens that folder gets them.
 
     Running it again updates the files. If they aren't next to this script (for example, you
     downloaded only this script), it downloads them from the GitHub repo. That's the only network
@@ -98,7 +98,7 @@ function Install-SolutionFile([string]$RootFolder) {
     }
 }
 
-# Adds both MCP servers to the workspace's .vscode/mcp.json, or says how to add them.
+# Adds all three MCP servers to the workspace's .vscode/mcp.json, or says how to add them.
 function Set-WorkspaceMcpConfig {
     $path = Join-Path $WorkspacePath ".vscode/mcp.json"
     $config = @"
@@ -112,6 +112,10 @@ function Set-WorkspaceMcpConfig {
     "microsoft-release-communications": {
       "type": "http",
       "url": "https://www.microsoft.com/releasecommunications/mcp"
+    },
+    "microsoft-learn": {
+      "type": "http",
+      "url": "https://learn.microsoft.com/api/mcp"
     }
   }
 }
@@ -120,13 +124,14 @@ function Set-WorkspaceMcpConfig {
         New-Item -ItemType Directory -Path (Split-Path $path) -Force | Out-Null
         # UTF-8 without a byte order mark; Windows PowerShell 5.1 adds one with Set-Content.
         [System.IO.File]::WriteAllText($path, $config, [System.Text.UTF8Encoding]::new($false))
-        Write-Host "Wrote $path with both MCP servers."
+        Write-Host "Wrote $path with all three MCP servers."
         if ($McpClientId -like "<*") { Write-Warning "Put your app's Application (client) ID in $path (oauth > clientId), or delete the file and rerun with -McpClientId. Set the app up with MCP Admin Server Setup/New-McpAdminApp.ps1 -Solution WhatsNew." }
     }
     else {
-        Write-Warning "$path already exists, so it wasn't changed. Make sure its ""servers"" section has both of these:"
+        Write-Warning "$path already exists, so it wasn't changed. Make sure its ""servers"" section has all of these:"
         Write-Host '    "mcp-admin": { "type": "http", "url": "https://mcp.svc.cloud.microsoft/admin", "oauth": { "clientId": "<REGISTERED_APP_CLIENT_ID>" } },'
-        Write-Host '    "microsoft-release-communications": { "type": "http", "url": "https://www.microsoft.com/releasecommunications/mcp" }'
+        Write-Host '    "microsoft-release-communications": { "type": "http", "url": "https://www.microsoft.com/releasecommunications/mcp" },'
+        Write-Host '    "microsoft-learn": { "type": "http", "url": "https://learn.microsoft.com/api/mcp" }'
     }
 }
 
@@ -143,6 +148,6 @@ if ($Scope -eq "Workspace" -and -not $NoMcpConfig) { Set-WorkspaceMcpConfig }
 Write-Host ""
 Write-Host "Installed the skill and the agent under $rootFolder."
 if ($Scope -eq "User") {
-    Write-Host "Add both MCP servers once: run MCP: Open User Configuration in VS Code and copy the entries from mcp.json (see the readme)."
+    Write-Host "Add all three MCP servers once: run MCP: Open User Configuration in VS Code and copy the entries from mcp.json (see the readme)."
 }
 Write-Host "In VS Code, open Copilot Chat, pick the $skillName agent, and ask: What's new for Microsoft and what do I need to do?"

@@ -15,12 +15,12 @@
     "window": "Posts changed ... Features expected ...", "cloud": "Worldwide",
     "messageCenterRead": true,   // false shows a warning that admin actions are unknown
     "sample": false,             // true shows a "sample data" banner
-    "counts": {"messagesRead": 6, "messagesMatched": 6, "roadmapRead": 0},
+    "counts": {"messagesRead": 6, "messagesMatched": 6, "roadmapRead": 0, "learnRead": 0},   // learnRead = Learn pages read
     "items": [ {
       "title": "", "area": "", "bucket": "actByDate|actBeforeRollout|check|tell|none|roadmapOnly|notRead",
       "actBy": "YYYY-MM-DD or empty", "action": "", "suggested": "", "where": "", "summary": "",
       "month": "YYYY-MM or empty", "timing": "", "status": "", "flags": [],
-      "mc": ["MC0000000"], "roadmap": [000000], "azure": [000000], "match": "roadmapId|title|mcOnly|roadmapOnly|azureOnly", "conflict": ""
+      "mc": ["MC0000000"], "roadmap": [000000], "azure": [000000], "learn": ["https://learn.microsoft.com/..."], "match": "roadmapId|title|mcOnly|roadmapOnly|azureOnly|learnOnly", "conflict": ""
     } ],
     "notes": [ "" ]
   }
@@ -86,15 +86,16 @@ footer { margin-top:32px; color:var(--muted); font-size:12px; }
   "cloud": "Worldwide",
   "messageCenterRead": true,
   "sample": true,
-  "counts": {"messagesRead": 6, "messagesMatched": 5, "roadmapRead": 4},
+  "counts": {"messagesRead": 6, "messagesMatched": 5, "roadmapRead": 4, "learnRead": 1},
   "items": [
-    {"title": "Sample: Retiring an old option", "area": "Entra", "bucket": "actByDate", "actBy": "2026-01-31", "action": "Export the data you need before the retirement date.", "suggested": "Tell the help desk the old entry point goes away.", "where": "Microsoft 365 admin center", "summary": "A made-up preview experience is replaced.", "month": "2026-02", "timing": "Retires early February 2026", "status": "", "flags": ["Retirement"], "mc": ["MC0000001"], "roadmap": [], "match": "mcOnly", "conflict": "", "azure": []},
-    {"title": "Sample: New setting, on by default", "area": "Copilot", "bucket": "actBeforeRollout", "actBy": "", "action": "Review which plugins are allowed.", "suggested": "Pilot with one group first.", "where": "Agents > Tools", "summary": "A made-up tool reaches Word and Excel.", "month": "2026-02", "timing": "Mid February 2026", "status": "In development", "flags": ["Default on", "New data access"], "mc": ["MC0000002", "MC0000003"], "roadmap": [100001], "match": "roadmapId", "conflict": "", "azure": []},
-    {"title": "Sample: Dates disagree", "area": "Teams", "bucket": "check", "actBy": "", "action": "Confirm the date before you tell anyone.", "suggested": "", "where": "", "summary": "A made-up report whose two sources differ.", "month": "2026-03", "timing": "March 2026", "status": "Launched", "flags": [], "mc": ["MC0000004"], "roadmap": [100002], "match": "roadmapId", "conflict": "Roadmap says Launched, November 2025. MC says March 2026. Plan from the MC date.", "azure": []},
-    {"title": "Sample: New screen", "area": "SharePoint", "bucket": "tell", "actBy": "", "action": "Tell users and the help desk.", "suggested": "", "where": "", "summary": "A made-up meeting feature.", "month": "2026-02", "timing": "Late February 2026", "status": "In development", "flags": [], "mc": ["MC0000005"], "roadmap": [100003], "match": "roadmapId", "conflict": "", "azure": []},
-    {"title": "Sample: Announced, no tenant post yet", "area": "Defender", "bucket": "roadmapOnly", "actBy": "", "action": "", "suggested": "", "where": "", "summary": "A made-up maker feature.", "month": "2026-04", "timing": "April 2026", "status": "In development", "flags": [], "mc": [], "roadmap": [100004], "match": "roadmapOnly", "conflict": "", "azure": []},
-    {"title": "Sample: Public retirement notice", "area": "Entra", "bucket": "check", "actBy": "", "action": "", "suggested": "", "where": "", "summary": "A made-up retirement announced publicly.", "month": "2026-06", "timing": "Retires June 2026", "status": "", "flags": ["Retirement"], "mc": [], "roadmap": [], "match": "azureOnly", "conflict": "Azure Updates retirement June 2026. No message center post found. Check whether you use it.", "azure": [200001]},
-    {"title": "Sample: Post that wasn't opened", "area": "Intune", "bucket": "notRead", "actBy": "", "action": "", "suggested": "", "where": "", "summary": "A made-up post listed from its summary only.", "month": "2026-03", "timing": "", "status": "", "flags": [], "mc": ["MC0000006"], "roadmap": [], "match": "mcOnly", "conflict": "", "azure": []}
+    {"title": "Sample: Retiring an old option", "area": "Entra", "bucket": "actByDate", "actBy": "2026-01-31", "action": "Export the data you need before the retirement date.", "suggested": "Tell the help desk the old entry point goes away.", "where": "Microsoft 365 admin center", "summary": "A made-up preview experience is replaced.", "month": "2026-02", "timing": "Retires early February 2026", "status": "", "flags": ["Retirement"], "mc": ["MC0000001"], "roadmap": [], "match": "mcOnly", "conflict": "", "azure": [], "learn": []},
+    {"title": "Sample: New setting, on by default", "area": "Copilot", "bucket": "actBeforeRollout", "actBy": "", "action": "Review which plugins are allowed.", "suggested": "Pilot with one group first.", "where": "Agents > Tools", "summary": "A made-up tool reaches Word and Excel.", "month": "2026-02", "timing": "Mid February 2026", "status": "In development", "flags": ["Default on", "New data access"], "mc": ["MC0000002", "MC0000003"], "roadmap": [100001], "match": "roadmapId", "conflict": "", "azure": [], "learn": []},
+    {"title": "Sample: Dates disagree", "area": "Teams", "bucket": "check", "actBy": "", "action": "Confirm the date before you tell anyone.", "suggested": "", "where": "", "summary": "A made-up report whose two sources differ.", "month": "2026-03", "timing": "March 2026", "status": "Launched", "flags": [], "mc": ["MC0000004"], "roadmap": [100002], "match": "roadmapId", "conflict": "Roadmap says Launched, November 2025. MC says March 2026. Plan from the MC date.", "azure": [], "learn": []},
+    {"title": "Sample: New screen", "area": "SharePoint", "bucket": "tell", "actBy": "", "action": "Tell users and the help desk.", "suggested": "", "where": "", "summary": "A made-up meeting feature.", "month": "2026-02", "timing": "Late February 2026", "status": "In development", "flags": [], "mc": ["MC0000005"], "roadmap": [100003], "match": "roadmapId", "conflict": "", "azure": [], "learn": []},
+    {"title": "Sample: Announced, no tenant post yet", "area": "Defender", "bucket": "roadmapOnly", "actBy": "", "action": "", "suggested": "", "where": "", "summary": "A made-up maker feature.", "month": "2026-04", "timing": "April 2026", "status": "In development", "flags": [], "mc": [], "roadmap": [100004], "match": "roadmapOnly", "conflict": "", "azure": [], "learn": []},
+    {"title": "Sample: Listed on a What's new page only", "area": "Entra", "bucket": "roadmapOnly", "actBy": "", "action": "", "suggested": "", "where": "", "summary": "A made-up preview listed only in documentation.", "month": "2026-02", "timing": "February 2026", "status": "Preview", "flags": [], "mc": [], "roadmap": [], "match": "learnOnly", "conflict": "", "azure": [], "learn": ["https://learn.microsoft.com/entra/fundamentals/whats-new"]},
+    {"title": "Sample: Public retirement notice", "area": "Entra", "bucket": "check", "actBy": "", "action": "", "suggested": "", "where": "", "summary": "A made-up retirement announced publicly.", "month": "2026-06", "timing": "Retires June 2026", "status": "", "flags": ["Retirement"], "mc": [], "roadmap": [], "match": "azureOnly", "conflict": "Azure Updates retirement June 2026. No message center post found. Check whether you use it.", "azure": [200001], "learn": []},
+    {"title": "Sample: Post that wasn't opened", "area": "Intune", "bucket": "notRead", "actBy": "", "action": "", "suggested": "", "where": "", "summary": "A made-up post listed from its summary only.", "month": "2026-03", "timing": "", "status": "", "flags": [], "mc": ["MC0000006"], "roadmap": [], "match": "mcOnly", "conflict": "", "azure": [], "learn": []}
   ],
   "notes": ["Sample data. Nothing here describes a real tenant or a real feature."]
 }
@@ -144,6 +145,12 @@ footer { margin-top:32px; color:var(--muted); font-size:12px; }
       tags.push(el("span", { class: "tag" }, [el("a", { href: "https://www.microsoft.com/microsoft-365/roadmap?featureid=" + encodeURIComponent(id), target: "_blank", rel: "noopener noreferrer", text: "Roadmap " + id })]));
     });
     (i.azure || []).forEach(function (id) { tags.push(el("span", { class: "tag", text: "Azure update " + id })); });
+    (i.learn || []).forEach(function (u) {
+      // Only Microsoft Learn addresses become links; anything else is shown as plain text.
+      var safe = String(u).indexOf("https://learn.microsoft.com/") === 0;
+      tags.push(el("span", { class: "tag" }, [safe ? el("a", { href: u, target: "_blank", rel: "noopener noreferrer", text: "Microsoft Learn" }) : el("span", { text: "Learn: " + u })]));
+    });
+    if (i.match === "learnOnly") tags.push(el("span", { class: "tag", text: "Learn only" }));
     if (i.match === "azureOnly") tags.push(el("span", { class: "tag", text: "Azure Updates only" }));
     if (i.match === "mcOnly") tags.push(el("span", { class: "tag", text: "Tenant notice only" }));
     if (i.match === "roadmapOnly") tags.push(el("span", { class: "tag", text: "Roadmap only" }));
@@ -161,7 +168,7 @@ footer { margin-top:32px; color:var(--muted); font-size:12px; }
     return items.filter(function (i) {
       if (state.area && i.area !== state.area) return false;
       if (!state.q) return true;
-      return [i.title, i.area, i.action, i.suggested, i.summary, i.timing, (i.mc || []).join(" "), (i.roadmap || []).join(" "), (i.azure || []).join(" "), (i.flags || []).join(" ")]
+      return [i.title, i.area, i.action, i.suggested, i.summary, i.timing, (i.mc || []).join(" "), (i.roadmap || []).join(" "), (i.azure || []).join(" "), (i.learn || []).join(" "), (i.flags || []).join(" ")]
         .join(" ").toLowerCase().indexOf(state.q) >= 0;
     });
   }
@@ -200,10 +207,10 @@ footer { margin-top:32px; color:var(--muted); font-size:12px; }
       if (/^[=+\-@]/.test(s)) s = "'" + s;
       return '"' + s.replace(/"/g, '""') + '"';
     };
-    var head = ["Bucket", "Act by", "Title", "Area", "Action", "Suggested", "Where", "Timing", "Status", "Flags", "Message center", "Roadmap", "Azure Updates", "Conflict"];
+    var head = ["Bucket", "Act by", "Title", "Area", "Action", "Suggested", "Where", "Timing", "Status", "Flags", "Message center", "Roadmap", "Azure Updates", "Microsoft Learn", "Conflict"];
     var lines = [head.map(q).join(",")].concat(shown().map(function (i) {
       return [i.bucket, i.actBy, i.title, i.area, i.action, i.suggested, i.where, i.timing, i.status, (i.flags || []).join("; "),
-        (i.mc || []).join("; "), (i.roadmap || []).join("; "), (i.azure || []).join("; "), i.conflict].map(q).join(",");
+        (i.mc || []).join("; "), (i.roadmap || []).join("; "), (i.azure || []).join("; "), (i.learn || []).join("; "), i.conflict].map(q).join(",");
     }));
     var a = el("a", { href: URL.createObjectURL(new Blob(["﻿" + lines.join("\r\n")], { type: "text/csv" })), download: "Whats New for " + (data.name || "Microsoft") + ".csv" });
     document.body.appendChild(a); a.click(); a.remove();
@@ -245,7 +252,7 @@ footer { margin-top:32px; color:var(--muted); font-size:12px; }
   app.appendChild(body);
 
   var c = data.counts || {};
-  var notes = ["Message center posts read: " + (c.messagesRead || 0) + ", in this report: " + (c.messagesMatched || 0) + ". Roadmap entries read: " + (c.roadmapRead || 0) + "."].concat(data.notes || []);
+  var notes = ["Message center posts read: " + (c.messagesRead || 0) + ", in this report: " + (c.messagesMatched || 0) + ". Roadmap entries read: " + (c.roadmapRead || 0) + ". Learn pages read: " + (c.learnRead || 0) + "."].concat(data.notes || []);
   app.appendChild(el("h2", { text: "Coverage and notes" }));
   app.appendChild(el("ul", {}, notes.map(function (t) { return el("li", { text: t }); })));
   app.appendChild(el("footer", { text: "Read-only. Actions come from this tenant's message center. Confirm dates there before you act. Keep this report private." }));

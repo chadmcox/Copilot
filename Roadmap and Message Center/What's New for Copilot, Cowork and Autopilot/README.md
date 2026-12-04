@@ -10,6 +10,8 @@ What's new for Copilot, Cowork and Autopilot, and what do I need to do?
 
 Message center posts about Copilot, Cowork, Microsoft Autopilot, Agent 365, Work IQ and AI agents. Roadmap products Microsoft Copilot (Microsoft 365), Microsoft Copilot Studio and Work IQ.
 
+Microsoft Learn: [Microsoft 365 Copilot release notes](https://learn.microsoft.com/microsoft-365/copilot/release-notes), [Copilot Cowork](https://learn.microsoft.com/copilot/cowork/whats-new) and [Copilot Studio](https://learn.microsoft.com/microsoft-copilot-studio/whats-new).
+
 ## Limits
 
 - Microsoft Autopilot means the agent, not Windows Autopilot device setup.

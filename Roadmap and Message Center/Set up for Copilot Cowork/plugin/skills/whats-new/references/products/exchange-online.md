@@ -21,3 +21,14 @@ Look ahead: this month plus the next 3. Product filter:
 ## Azure Updates
 
 None.
+
+## Microsoft Learn
+
+Fetch these pages and no others:
+
+| What | Page |
+| --- | --- |
+| Microsoft 365 Copilot release notes: Outlook and Exchange entries only | https://learn.microsoft.com/microsoft-365/copilot/release-notes |
+| Exchange Online PowerShell module only | https://learn.microsoft.com/powershell/exchange/whats-new-in-the-exo-module |
+
+The "What's new in the Exchange admin center" page is out of date. Don't use it.

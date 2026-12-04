@@ -26,3 +26,8 @@ Don't list the whole roadmap. Look up only the Roadmap IDs named by opened posts
 ## Azure Updates
 
 Skip. **Only if the user asks:** filter `tags/any(t: t eq 'Retirements') and modified ge {180 days ago}`.
+
+## Microsoft Learn
+
+Skip. **Only if the user asks:** fetch the pages listed in the product profiles they name, or in
+entra.md, copilot.md and defender.md if they name none. Say first that this makes a long run.

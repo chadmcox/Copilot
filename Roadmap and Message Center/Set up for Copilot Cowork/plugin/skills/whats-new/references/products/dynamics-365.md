@@ -23,3 +23,7 @@ Look ahead: this month plus the next 2. Product filter:
 ## Azure Updates
 
 None.
+
+## Microsoft Learn
+
+None. Dynamics 365 has a separate page per app, and they haven't been checked for this report.

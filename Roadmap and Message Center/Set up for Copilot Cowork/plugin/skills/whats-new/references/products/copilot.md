@@ -21,3 +21,13 @@ Look ahead: this month plus the next 3. Product filter:
 ## Azure Updates
 
 None.
+
+## Microsoft Learn
+
+Fetch these pages and no others:
+
+| What | Page |
+| --- | --- |
+| Microsoft 365 Copilot release notes | https://learn.microsoft.com/microsoft-365/copilot/release-notes |
+| Copilot Cowork | https://learn.microsoft.com/copilot/cowork/whats-new |
+| Copilot Studio | https://learn.microsoft.com/microsoft-copilot-studio/whats-new |

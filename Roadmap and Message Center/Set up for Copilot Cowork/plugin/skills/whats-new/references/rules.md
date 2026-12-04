@@ -18,6 +18,15 @@ These are this project's choices, not Microsoft's.
 8. An Azure Updates entry with no message center post: `match` is `azureOnly`. Bucket `roadmapOnly`,
    except a retirement, which is `check` with `conflict` set to "Azure Updates retirement {month year}.
    No message center post found. Check whether you use it." Leave `action` and `actBy` empty.
+9. Microsoft Learn entries: a Roadmap link in the entry (`searchterms=` or `featureid=` and digits) puts
+   it in that item. If no item has that ID, it is its own item with the ID in `roadmap`. With no link, join only when title and product clearly describe the same change. Add the
+   page address to the item's `learn` list. One Learn entry belongs to one item.
+10. A Learn entry with no message center post, roadmap entry or Azure update: `match` is `learnOnly`.
+    Bucket `roadmapOnly`, except a retirement, deprecation, breaking change or change that turns on by
+    default, which is `check` with `conflict` set to "Microsoft Learn: {what} {date}. No message center
+    post found. Check whether it applies to you." Leave `action` and `actBy` empty.
+11. Learn entries: `title` as on the page without the preview or general availability prefix, `status`
+    "Preview" or "Generally available" when the page says, `month` from the heading.
 
 ## 2. Which source wins
 
@@ -83,7 +92,8 @@ this window".
 
 ## 5. Final checks
 
-1. No MC ID, Roadmap ID or Azure Updates ID in two items.
+1. No MC ID, Roadmap ID or Azure Updates ID in two items. Many items may cite the same Learn page, but
+   no Learn entry appears twice.
 2. Every kept post and every public entry kept is in exactly one item.
 3. Every `actByDate` item has `actBy`. Every `actByDate` and `actBeforeRollout` item has at least one MC ID.
 4. `counts` match what you read. If you stopped early or a call failed, say so in `notes`.
