@@ -16,4 +16,4 @@ Everything in your message center, in one report, with each post listed once. Ro
 - The full roadmap is large, so roadmap-only features are left out unless you ask for them.
 - Azure Updates are left out unless you ask for them.
 
-The exact filters are in the [profile](../Cowork/plugin/skills/whats-new/references/products/microsoft.md). To change what this report includes, edit that file.
+The exact filters are in the [profile](../Set%20up%20for%20Copilot%20Cowork/plugin/skills/whats-new/references/products/microsoft.md). To change what this report includes, edit that file.

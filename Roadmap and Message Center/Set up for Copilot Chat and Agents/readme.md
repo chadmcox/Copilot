@@ -15,7 +15,7 @@ How to create the skill and the agent in Copilot Studio, Agent Builder and Copil
 
 ## Get the skill file
 
-From the [Cowork](../Cowork) folder:
+From the [Set up for Copilot Cowork](../Set%20up%20for%20Copilot%20Cowork) folder:
 
 ```powershell
 .\New-CoworkPluginPackage.ps1 -SkillOnly

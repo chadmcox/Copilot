@@ -66,6 +66,8 @@ Each solution that has a skill has two folders, and both use the same skill file
 
 When you add a file to a skill, or a new skill, add it to both `New-CoworkPluginPackage.ps1` and `Install-GitHubCopilotSkill.ps1`. When a skill step only fits one product, say so in the skill's "If you're running in GitHub Copilot" section.
 
+**Exception: Roadmap and Message Center** names its setup folders **Set up for Copilot Cowork/**, **Set up for GitHub Copilot/** and **Set up for Copilot Chat and Agents/**, so they sit apart from the `What's New for ...` report folders. They work the same way: the skill lives only in `Set up for Copilot Cowork/plugin/skills/`.
+
 ## Access Governance Guide scripts
 
 The Copilot groups, admin PIM and access packages each have one script that checks the tenant and creates or fixes what's missing: `New-CopilotGroups.ps1`, `New-CopilotAdminPim.ps1` and `New-CopilotAccessPackages.ps1`. Put every change to the design (new group, new description, renamed or retired group, role or PIM setting, new package) in the table at the top of the right script. Don't add dated one-off update scripts.

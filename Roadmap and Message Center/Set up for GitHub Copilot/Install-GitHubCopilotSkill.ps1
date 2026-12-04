@@ -61,18 +61,18 @@ $skillName = "whats-new"
 
 # Every file to install: where it is in this solution folder, and where it goes under the root folder.
 $files = @(
-    @{ Source = "Cowork/plugin/skills/whats-new/SKILL.md"; Target = "skills/whats-new/SKILL.md" },
-    @{ Source = "Cowork/plugin/skills/whats-new/references/rules.md"; Target = "skills/whats-new/references/rules.md" },
-    @{ Source = "Cowork/plugin/skills/whats-new/references/products/microsoft.md"; Target = "skills/whats-new/references/products/microsoft.md" },
-    @{ Source = "Cowork/plugin/skills/whats-new/references/products/copilot.md"; Target = "skills/whats-new/references/products/copilot.md" },
-    @{ Source = "Cowork/plugin/skills/whats-new/references/products/entra.md"; Target = "skills/whats-new/references/products/entra.md" },
-    @{ Source = "Cowork/plugin/skills/whats-new/references/products/defender.md"; Target = "skills/whats-new/references/products/defender.md" },
-    @{ Source = "Cowork/plugin/skills/whats-new/references/products/exchange-online.md"; Target = "skills/whats-new/references/products/exchange-online.md" },
-    @{ Source = "Cowork/plugin/skills/whats-new/references/products/sharepoint.md"; Target = "skills/whats-new/references/products/sharepoint.md" },
-    @{ Source = "Cowork/plugin/skills/whats-new/references/products/dynamics-365.md"; Target = "skills/whats-new/references/products/dynamics-365.md" },
-    @{ Source = "Cowork/plugin/skills/whats-new/references/products/ai-finops-observability.md"; Target = "skills/whats-new/references/products/ai-finops-observability.md" },
-    @{ Source = "Cowork/plugin/skills/whats-new/assets/report-template.html"; Target = "skills/whats-new/assets/report-template.html" },
-    @{ Source = "GitHub Copilot/whats-new.agent.md"; Target = "agents/whats-new.agent.md" }
+    @{ Source = "Set up for Copilot Cowork/plugin/skills/whats-new/SKILL.md"; Target = "skills/whats-new/SKILL.md" },
+    @{ Source = "Set up for Copilot Cowork/plugin/skills/whats-new/references/rules.md"; Target = "skills/whats-new/references/rules.md" },
+    @{ Source = "Set up for Copilot Cowork/plugin/skills/whats-new/references/products/microsoft.md"; Target = "skills/whats-new/references/products/microsoft.md" },
+    @{ Source = "Set up for Copilot Cowork/plugin/skills/whats-new/references/products/copilot.md"; Target = "skills/whats-new/references/products/copilot.md" },
+    @{ Source = "Set up for Copilot Cowork/plugin/skills/whats-new/references/products/entra.md"; Target = "skills/whats-new/references/products/entra.md" },
+    @{ Source = "Set up for Copilot Cowork/plugin/skills/whats-new/references/products/defender.md"; Target = "skills/whats-new/references/products/defender.md" },
+    @{ Source = "Set up for Copilot Cowork/plugin/skills/whats-new/references/products/exchange-online.md"; Target = "skills/whats-new/references/products/exchange-online.md" },
+    @{ Source = "Set up for Copilot Cowork/plugin/skills/whats-new/references/products/sharepoint.md"; Target = "skills/whats-new/references/products/sharepoint.md" },
+    @{ Source = "Set up for Copilot Cowork/plugin/skills/whats-new/references/products/dynamics-365.md"; Target = "skills/whats-new/references/products/dynamics-365.md" },
+    @{ Source = "Set up for Copilot Cowork/plugin/skills/whats-new/references/products/ai-finops-observability.md"; Target = "skills/whats-new/references/products/ai-finops-observability.md" },
+    @{ Source = "Set up for Copilot Cowork/plugin/skills/whats-new/assets/report-template.html"; Target = "skills/whats-new/assets/report-template.html" },
+    @{ Source = "Set up for GitHub Copilot/whats-new.agent.md"; Target = "agents/whats-new.agent.md" }
 )
 
 function Get-RootFolder {

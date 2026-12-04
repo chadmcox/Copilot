@@ -44,9 +44,9 @@ To look by hand: the [message center](https://learn.microsoft.com/microsoft-365/
 
 | Where | Guide | Includes how to create your own |
 | --- | --- | --- |
-| GitHub Copilot (VS Code, Copilot CLI). Fastest to try | [GitHub Copilot](GitHub%20Copilot/readme.md) | Skill and agent |
-| Copilot Cowork | [Cowork](Cowork/readme.md) | Skill |
-| Microsoft 365 Copilot (Copilot Studio, Agent Builder, Copilot Chat) | [Microsoft 365 Copilot](Microsoft%20365%20Copilot/readme.md) | Skill and agent |
+| GitHub Copilot (VS Code, Copilot CLI). Fastest to try | [Set up for GitHub Copilot](Set%20up%20for%20GitHub%20Copilot/readme.md) | Skill and agent |
+| Copilot Cowork | [Set up for Copilot Cowork](Set%20up%20for%20Copilot%20Cowork/readme.md) | Skill |
+| Microsoft 365 Copilot (Copilot Studio, Agent Builder, Copilot Chat) | [Set up for Copilot Chat and Agents](Set%20up%20for%20Copilot%20Chat%20and%20Agents/readme.md) | Skill and agent |
 
 4. **Ask** with a line from the table above.
 
@@ -77,7 +77,7 @@ An HTML report (or a chat answer where files can't be created):
 | **Public only** | Roadmap or Azure Updates entries with no message center post found |
 | **Not opened** | Posts listed from their summary only, in the Microsoft report |
 
-Open the [template](Cowork/plugin/skills/whats-new/assets/report-template.html) in a browser to see it with made-up data. The [merge and action rules](Cowork/plugin/skills/whats-new/references/rules.md) are this project's choices, not Microsoft's. Everything is keyed on Roadmap ID, so a post and its roadmap entry are one item, and a post that fits two products appears once in a combined report.
+Open the [template](Set%20up%20for%20Copilot%20Cowork/plugin/skills/whats-new/assets/report-template.html) in a browser to see it with made-up data. The [merge and action rules](Set%20up%20for%20Copilot%20Cowork/plugin/skills/whats-new/references/rules.md) are this project's choices, not Microsoft's. Everything is keyed on Roadmap ID, so a post and its roadmap entry are one item, and a post that fits two products appears once in a combined report.
 
 ## Design choices
 
