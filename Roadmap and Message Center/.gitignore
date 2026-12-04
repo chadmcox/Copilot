@@ -1,0 +1,5 @@
+# Reports describe your tenant's message center posts and open actions. Keep them out of source control.
+Whats New for *.html
+Whats New for *.md
+Whats New for *.csv
+*.zip
