@@ -220,7 +220,7 @@ Write-Host ""
 Write-Host "Application (client) ID: $($app.appId)"
 Write-Host "Permissions on the app: $($definitions.Count). Server URL: https://mcp.svc.cloud.microsoft/admin"
 if ($Client -eq "Cowork") {
-    Write-Host "Cowork next: add a client secret under Certificates & secrets, then register the OAuth client in the Teams Developer Portal."
+    Write-Host "Cowork next: add a client secret under Certificates & secrets, then register the OAuth client in the Teams Developer Portal (see Cowork\readme.md)."
 }
 else {
     Write-Host "Put the client ID in your MCP client (see the readme for the setting)."

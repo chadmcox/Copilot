@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.29/MicrosoftTeams.schema.json",
   "manifestVersion": "1.29",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "id": "00000000-0000-0000-0000-000000000000",
   "developer": {
     "name": "Copilot Agent and Tools Cleanup",
@@ -15,7 +15,7 @@
   },
   "description": {
     "short": "Read-only review of unused agents, tools, agent identities and blueprints",
-    "full": "Finds Copilot agents and tools (plugins, skills, MCP servers) nobody uses, Entra agent identities that haven't signed in and agent identity blueprints with nothing active under them, and says what to block or disable. Reads Entra through the Microsoft MCP Server for IT Admins and the admin center Tools pages through the browser. Read-only."
+    "full": "Finds Copilot agents and tools (plugins, skills, MCP servers) nobody uses, Entra agent identities that haven't signed in and agent identity blueprints with nothing active under them, and says what to block or disable. Reads Entra through the Microsoft MCP Server for IT Admins and the admin center Tools pages through the browser. Read-only. Needs the Microsoft Admin Connectors plugin for live reads."
   },
   "icons": {
     "color": "color.png",
@@ -28,22 +28,6 @@
     },
     {
       "folder": "./skills/admin-center-tools-review"
-    }
-  ],
-  "agentConnectors": [
-    {
-      "id": "it-admins-mcp",
-      "displayName": "Microsoft MCP Server for IT Admins",
-      "description": "Read-only Microsoft Graph calls for Microsoft Entra agent identities, blueprints and service principal sign-in activity, as the signed-in admin.",
-      "toolSource": {
-        "remoteMcpServer": {
-          "mcpServerUrl": "https://mcp.svc.cloud.microsoft/admin",
-          "authorization": {
-            "type": "OAuthPluginVault",
-            "referenceId": "REPLACE-WITH-OAUTH-CLIENT-REGISTRATION-ID"
-          }
-        }
-      }
     }
   ]
 }

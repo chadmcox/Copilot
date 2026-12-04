@@ -1,0 +1,67 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.29/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.29",
+  "version": "1.0.0",
+  "id": "00000000-0000-0000-0000-000000000000",
+  "developer": {
+    "name": "Microsoft Admin Connectors",
+    "websiteUrl": "https://github.com/chadmcox/Copilot/tree/main/MCP%20Admin%20Server%20Setup/Cowork",
+    "privacyUrl": "https://github.com/chadmcox/Copilot/blob/main/MCP%20Admin%20Server%20Setup/Cowork/readme.md#privacy",
+    "termsOfUseUrl": "https://github.com/chadmcox/Copilot/blob/main/MCP%20Admin%20Server%20Setup/Cowork/readme.md#terms"
+  },
+  "name": {
+    "short": "Microsoft Admin Connectors",
+    "full": "Microsoft Admin Connectors for Copilot Cowork"
+  },
+  "description": {
+    "short": "One sign-in for the MCP servers the admin skills use",
+    "full": "Connects Copilot Cowork to the Microsoft MCP Server for IT Admins (Microsoft Graph, as the signed-in admin), the Microsoft Release Communications MCP server and the Microsoft Learn MCP server. It holds connections only, no skills. Add it once; the admin skills from this repo use these connections."
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "accentColor": "#0078D4",
+  "agentConnectors": [
+    {
+      "id": "it-admins-mcp",
+      "displayName": "Microsoft MCP Server for IT Admins",
+      "description": "Read-only Microsoft Graph calls as the signed-in admin, limited to the permissions consented on the app.",
+      "toolSource": {
+        "remoteMcpServer": {
+          "mcpServerUrl": "https://mcp.svc.cloud.microsoft/admin",
+          "authorization": {
+            "type": "OAuthPluginVault",
+            "referenceId": "REPLACE-WITH-OAUTH-CLIENT-REGISTRATION-ID"
+          }
+        }
+      }
+    },
+    {
+      "id": "release-communications-mcp",
+      "displayName": "Microsoft Release Communications MCP server",
+      "description": "Reads the public Microsoft 365 Roadmap and Azure Updates. No sign-in.",
+      "toolSource": {
+        "remoteMcpServer": {
+          "mcpServerUrl": "https://www.microsoft.com/releasecommunications/mcp",
+          "authorization": {
+            "type": "None"
+          }
+        }
+      }
+    },
+    {
+      "id": "microsoft-learn-mcp",
+      "displayName": "Microsoft Learn MCP server",
+      "description": "Reads public Microsoft Learn What's new pages. No sign-in.",
+      "toolSource": {
+        "remoteMcpServer": {
+          "mcpServerUrl": "https://learn.microsoft.com/api/mcp",
+          "authorization": {
+            "type": "None"
+          }
+        }
+      }
+    }
+  ]
+}

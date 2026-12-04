@@ -8,8 +8,8 @@ Ask Copilot Cowork what is new for any Microsoft product and what you have to do
 
 ## Short version
 
-1. [Set up the app](#1-set-up-the-app-and-permission) and [register the OAuth client](#2-register-the-oauth-client) (admin, once).
-2. [Build and upload the plugin](#3-build-and-upload-the-plugin).
+1. [Set up the shared connectors](#1-set-up-the-shared-connectors) (admin, once).
+2. [Build and upload the plugin](#2-build-and-upload-the-plugin).
 3. Paste [the prompt](#the-prompt).
 
 ## The prompt
@@ -28,56 +28,27 @@ Swap **Microsoft** for any [report name](../README.md#pick-a-report). Follow-ups
 
 To run it every week, ask Cowork to [schedule the prompt](https://learn.microsoft.com/copilot/cowork/use-cowork), for example every Monday at 8:00 AM.
 
-## 1. Set up the app and permission
+## 1. Set up the shared connectors
 
-You need **Cloud Application Administrator** or **Application Administrator**. Run from this folder:
+Follow [Shared connectors for Copilot Cowork](../../MCP%20Admin%20Server%20Setup/Cowork/readme.md) once per tenant: one app, one OAuth client registration, one secret and the **Microsoft Admin Connectors** plugin. It holds the three MCP servers this report reads.
+
+This report needs `ServiceMessage.Read.All`. An app set up with `-Solution All` already has it. If not, run from this folder:
 
 ```powershell
-# New app for Cowork
-& "..\..\MCP Admin Server Setup\New-McpAdminApp.ps1" -Client Cowork -Solution WhatsNew -AppName "Roadmap and Message Center - Cowork"
-
-# Or add the permission to the app another plugin from this repo already uses
 & "..\..\MCP Admin Server Setup\New-McpAdminApp.ps1" -ApplicationId "<Application (client) ID>" -Solution WhatsNew
 ```
 
-It adds `MCP.Server.Access`, `User.Read`, `EntitlementMgmt-SubjectAccess.ReadWrite` and `ServiceMessage.Read.All`. For a new app, then add a client secret under **Certificates & secrets** and copy the **Directory (tenant) ID**.
+People who run the report need **Message Center Reader** or another [role that can read the message center](https://learn.microsoft.com/microsoft-365/admin/manage/message-center), a Microsoft 365 Copilot license and Cowork access.
 
-People who run the plugin need **Message Center Reader** or another [role that can read the message center](https://learn.microsoft.com/microsoft-365/admin/manage/message-center), a Microsoft 365 Copilot license and Cowork access.
-
-## 2. Register the OAuth client
-
-Skip this if you reuse a registration from another plugin in this repo that uses the same app.
-
-> Microsoft's [IT Admins MCP setup](https://learn.microsoft.com/graph/mcp-server/get-started#supported-clients) lists Copilot Studio and Microsoft Foundry as server-hosted clients, not Copilot Cowork. Test this in your tenant.
-
-[Teams Developer Portal](https://dev.teams.microsoft.com/tools) > **Tools > OAuth client registration > Register client**:
-
-| Field | Value |
-| --- | --- |
-| Registration name | Roadmap and Message Center - IT Admins MCP |
-| Base URL | `https://mcp.svc.cloud.microsoft/admin` |
-| Restrict usage by org | Your organization |
-| Restrict usage by app | Any Teams app |
-| Client ID and secret | From step 1 |
-| Authorization endpoint | `https://login.microsoftonline.com/<tenant ID>/oauth2/v2.0/authorize` |
-| Token and refresh endpoint | `https://login.microsoftonline.com/<tenant ID>/oauth2/v2.0/token` |
-| Scope | `https://mcp.svc.cloud.microsoft/admin/MCP.Server.Access https://mcp.svc.cloud.microsoft/admin/User.Read https://mcp.svc.cloud.microsoft/admin/EntitlementMgmt-SubjectAccess.ReadWrite offline_access` |
-| PKCE | On |
-
-Copy the **OAuth client registration ID**. The roadmap and Learn servers need no registration: the manifest sets their authorization to `None`.
-
-## 3. Build and upload the plugin
+## 2. Build and upload the plugin
 
 ```powershell
-.\New-CoworkPluginPackage.ps1 -ReferenceId "<OAuth client registration ID>"
+.\New-CoworkPluginPackage.ps1
 ```
 
-This writes **WhatsNew-Cowork.zip**. Upload it one of two ways:
+This writes **WhatsNew-Cowork.zip**: the skill only, with no connector. Upload it in **Microsoft 365 admin center > Agents > Tools > Registry > Upload**, then scope it to your Copilot admins.
 
-- **For a group:** Microsoft 365 admin center > **Agents > Tools > Registry > Upload**, then scope it to your Copilot admins.
-- **For yourself:** Cowork > **Plugins > Add > Upload**.
-
-Test with: *"List the 3 newest message center posts."* Sign in when asked. If that works, paste the prompt.
+Then in Cowork, open **Plugins**, turn on **Microsoft Admin Connectors** (sign in) and **Roadmap and Message Center**. Test with: *"List the 3 newest message center posts."* If that works, paste the prompt.
 
 ## Create your own skill in Cowork
 
@@ -109,11 +80,11 @@ Tips:
 - Test in a new conversation.
 - Limits: 50 custom skills, 1 MB per `SKILL.md`, 20 companion files, 10 MB per skill.
 
-**Upload this project's skill without the plugin:** run `.\New-CoworkPluginPackage.ps1 -SkillOnly`, then **Plugins > Add > Upload** and pick **whats-new.zip** ([upload a skill](https://learn.microsoft.com/copilot/cowork/cowork-customize#upload-a-skill-or-plugin)). The skill alone brings no connectors, so it can only read what another added plugin or your attachments provide.
+**Upload this project's skill without the plugin:** run `.\New-CoworkPluginPackage.ps1 -SkillOnly`, then **Plugins > Add > Upload** and pick **whats-new.zip** ([upload a skill](https://learn.microsoft.com/copilot/cowork/cowork-customize#upload-a-skill-or-plugin)). A skill brings no connection of its own, so add the **Microsoft Admin Connectors** plugin too.
 
 ## Agents in Cowork
 
-I found no Microsoft documentation for adding your own agent file to Cowork. A Cowork [plugin](https://learn.microsoft.com/copilot/cowork/cowork-plugin-development) is skills plus remote MCP connectors, and that is how this project packages the agent behavior. For a named agent, use [Set up for Copilot Chat and Agents](../Set%20up%20for%20Copilot%20Chat%20and%20Agents/readme.md) or [Set up for GitHub Copilot](../Set%20up%20for%20GitHub%20Copilot/readme.md).
+I found no Microsoft documentation for adding your own agent file to Cowork. A Cowork [plugin](https://learn.microsoft.com/copilot/cowork/cowork-plugin-development) holds skills, remote MCP connectors or both. This project packages the skill and takes its connections from the shared connectors plugin. For a named agent, use [Set up for Copilot Chat and Agents](../Set%20up%20for%20Copilot%20Chat%20and%20Agents/readme.md) or [Set up for GitHub Copilot](../Set%20up%20for%20GitHub%20Copilot/readme.md).
 
 Custom skills and plugins aren't available in Cowork on mobile.
 
@@ -121,7 +92,7 @@ Custom skills and plugins aren't available in Cowork on mobile.
 
 | File | What it is |
 | --- | --- |
-| [plugin/manifest.json](plugin/manifest.json) | The skill plus the three MCP connectors |
+| [plugin/manifest.json](plugin/manifest.json) | The skill. Connections come from the shared connectors plugin |
 | [plugin/skills/whats-new/SKILL.md](plugin/skills/whats-new/SKILL.md) | The steps and queries |
 | [plugin/skills/whats-new/references/](plugin/skills/whats-new/references/rules.md) | Merge and action rules, and one profile per product |
 | [plugin/skills/whats-new/assets/report-template.html](plugin/skills/whats-new/assets/report-template.html) | Report template |

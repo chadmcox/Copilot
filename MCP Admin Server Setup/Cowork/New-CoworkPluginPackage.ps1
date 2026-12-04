@@ -1,0 +1,126 @@
+<#PSScriptInfo
+.VERSION 2026.12
+.GUID 6a1f3dc8-944e-4173-bf24-d4127654ac1e
+.AUTHOR Chad Cox
+    https://blogs.technet.microsoft.com/chadcox/
+    https://github.com/chadmcox
+.COMPANYNAME
+.COPYRIGHT This Sample Code is provided for the purpose of illustration only and is not
+intended to be used in a production environment.  THIS SAMPLE CODE AND ANY
+RELATED INFORMATION ARE PROVIDED "AS IS" WITHOUT WARRANTY OF ANY KIND, EITHER
+EXPRESSED OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE IMPLIED WARRANTIES OF
+MERCHANTABILITY AND/OR FITNESS FOR A PARTICULAR PURPOSE.  We grant You a
+nonexclusive, royalty-free right to use and modify the Sample Code and to
+reproduce and distribute the object code form of the Sample Code, provided
+that You agree: (i) to not use Our name, logo, or trademarks to market Your
+software product in which the Sample Code is embedded; (ii) to include a valid
+copyright notice on Your software product in which the Sample Code is embedded;
+and (iii) to indemnify, hold harmless, and defend Us and Our suppliers from and
+against any claims or lawsuits, including attorneys` fees, that arise or result
+from the use or distribution of the Sample Code..
+.description
+Builds the shared connectors plugin .zip (connectors only, no skills) for Copilot Cowork.
+url: Build plugins for Copilot Cowork - https://learn.microsoft.com/copilot/cowork/cowork-plugin-development
+#>
+
+<#
+.SYNOPSIS
+    Builds the Microsoft Admin Connectors plugin .zip for Copilot Cowork.
+
+.DESCRIPTION
+    Copies the plugin folder, puts your OAuth client registration ID (from the Teams Developer
+    Portal) and an app ID into manifest.json, and zips it. The plugin holds three MCP connectors
+    and no skills. Upload it once, in the Microsoft 365 admin center under
+    Agents > Tools > Registry.
+
+    If the plugin folder isn't next to this script (for example, you downloaded only this
+    script), it downloads the plugin files from the GitHub repo instead. That's the only
+    network call it makes. It doesn't sign in to anything or change your tenant.
+
+    To update a plugin you already uploaded, pass the same -AppId as before.
+
+.EXAMPLE
+    .\New-CoworkPluginPackage.ps1 -ReferenceId "<OAuth client registration ID>"
+    .\New-CoworkPluginPackage.ps1 -ReferenceId "<OAuth client registration ID>" -AppId "<app ID from the first build>"
+#>
+
+[CmdletBinding()]
+param(
+    [Parameter(Mandatory)][string]$ReferenceId,
+    [string]$AppId = [guid]::NewGuid().ToString(),
+    [string]$OutputFile = ".\AdminConnectors-Cowork.zip",
+    [string]$GitHubBaseUrl = "https://raw.githubusercontent.com/chadmcox/Copilot/main/MCP%20Admin%20Server%20Setup/Cowork/plugin"
+)
+
+# Stop at the first error, so a failed download never produces a broken zip.
+$ErrorActionPreference = "Stop"
+
+# Every file in the plugin, relative to the plugin folder.
+$pluginFiles = @(
+    "manifest.json",
+    "color.png",
+    "outline.png"
+)
+
+function Copy-PluginFolder([string]$Destination) {
+    Copy-Item (Join-Path $PSScriptRoot "plugin") $Destination -Recurse
+}
+
+# Downloads each plugin file from GitHub into the same folder layout.
+function Get-PluginFromGitHub([string]$Destination) {
+    process {
+        $file = $_
+        $target = Join-Path $Destination $file
+        New-Item -ItemType Directory -Path (Split-Path $target) -Force | Out-Null
+        try { Invoke-WebRequest -Uri "$GitHubBaseUrl/$file" -OutFile $target -UseBasicParsing }
+        catch { throw "Couldn't download $GitHubBaseUrl/$file. Check your internet connection, or download the whole 'MCP Admin Server Setup/Cowork' folder from GitHub and run the script from there. $($_.Exception.Message)" }
+        Write-Host "Downloaded $file"
+    }
+}
+
+function Test-PluginFolder {
+    $folder = Join-Path $PSScriptRoot "plugin"
+    -not ($pluginFiles | Where-Object { -not (Test-Path (Join-Path $folder $_)) })
+}
+
+function Set-ManifestValues([string]$ManifestPath) {
+    $text = Get-Content $ManifestPath -Raw
+    $text = $text.Replace("00000000-0000-0000-0000-000000000000", $AppId)
+    $text = $text.Replace("REPLACE-WITH-OAUTH-CLIENT-REGISTRATION-ID", $ReferenceId)
+    # Write UTF-8 without a byte order mark; Windows PowerShell 5.1 adds one with Set-Content.
+    [System.IO.File]::WriteAllText($ManifestPath, $text, [System.Text.UTF8Encoding]::new($false))
+}
+
+# Zips a folder with forward slashes in every path. Compress-Archive in Windows PowerShell 5.1
+# writes backslashes, and Microsoft 365 then can't find the files the manifest points to.
+function New-ZipFile([string]$Source, [string]$Destination) {
+    Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
+    $root = (Resolve-Path $Source).Path.TrimEnd("\", "/")
+    $zipPath = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Destination)
+    Remove-Item $zipPath -Force -ErrorAction SilentlyContinue
+    $zip = [System.IO.Compression.ZipFile]::Open($zipPath, "Create")
+    try {
+        Get-ChildItem $root -Recurse -File | ForEach-Object {
+            $entry = $_.FullName.Substring($root.Length + 1).Replace("\", "/")
+            [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $_.FullName, $entry) | Out-Null
+        }
+    }
+    finally { $zip.Dispose() }
+}
+
+$work = Join-Path ([System.IO.Path]::GetTempPath()) "AdminConnectors-Cowork"
+Remove-Item $work -Recurse -Force -ErrorAction SilentlyContinue
+
+if (Test-PluginFolder) {
+    Copy-PluginFolder $work
+}
+else {
+    Write-Host "The plugin folder isn't next to this script. Downloading it from GitHub."
+    $pluginFiles | Get-PluginFromGitHub $work
+}
+
+Set-ManifestValues (Join-Path $work "manifest.json")
+# Everything sits at the root of the zip: manifest.json and icons.
+New-ZipFile $work $OutputFile
+Write-Host "Saved $OutputFile (app ID $AppId). Upload it in the Microsoft 365 admin center under Agents > Tools > Registry > Upload."
+Remove-Item $work -Recurse -Force

@@ -1,5 +1,5 @@
 <#PSScriptInfo
-.VERSION 2026.11
+.VERSION 2026.12
 .GUID c7344513-f051-445c-a77d-3e0ee50f664f
 .AUTHOR Chad Cox
     https://blogs.technet.microsoft.com/chadcox/
@@ -28,26 +28,26 @@ url: Build plugins for Copilot Cowork - https://learn.microsoft.com/copilot/cowo
     Builds the Entra ID Operations plugin .zip, or the skill-only .zip, for Copilot Cowork.
 
 .DESCRIPTION
-    Copies the plugin folder, puts your OAuth client registration ID (from the Teams Developer
-    Portal) and a new app ID into manifest.json, and zips it.
+    Copies the plugin folder, puts a new app ID into manifest.json, and zips it. The plugin has
+    no connector of its own: it uses the connections from the shared connectors plugin
+    (MCP Admin Server Setup/Cowork).
 
     If the plugin folder isn't next to this script (for example, you downloaded only this
     script), it downloads the plugin files from the GitHub repo instead. That's the only
     network call it makes.
 
     Two kinds of zip:
-      - Plugin (default): the skill plus the IT Admins MCP connector. Upload it in Cowork under
+      - Plugin (default): the skill. Connections come from the shared connectors plugin. Upload it in Cowork under
         Customize > Plugins > Upload plugin, or in the admin center under Agents > Tools > Registry.
       - Skill only (-SkillOnly): just the skill, in one folder. Upload it in Cowork under
-        Customize > Skills > Add > Upload skill. No connector, so Cowork works from the files you attach.
+        Customize > Skills > Add > Upload skill. Without the shared connectors plugin, Cowork works from the files you attach.
 
 .EXAMPLE
-    .\New-CoworkPluginPackage.ps1 -ReferenceId "<OAuth client registration ID>"
+    .\New-CoworkPluginPackage.ps1
     .\New-CoworkPluginPackage.ps1 -SkillOnly
 #>
 [CmdletBinding(DefaultParameterSetName = "Plugin")]
 param(
-    [Parameter(Mandatory, ParameterSetName = "Plugin")][string]$ReferenceId,
     [Parameter(Mandatory, ParameterSetName = "Skill")][switch]$SkillOnly,
     [string]$AppId = [guid]::NewGuid().ToString(),
     [string]$OutputFile = $(if ($SkillOnly) { ".\entra-id-operations.zip" } else { ".\EntraIdOperations-Cowork.zip" }),
@@ -91,7 +91,6 @@ function Test-PluginFolder {
 function Set-ManifestValues([string]$ManifestPath) {
     $text = Get-Content $ManifestPath -Raw
     $text = $text.Replace("00000000-0000-0000-0000-000000000000", $AppId)
-    $text = $text.Replace("REPLACE-WITH-OAUTH-CLIENT-REGISTRATION-ID", $ReferenceId)
     # Write UTF-8 without a byte order mark; Windows PowerShell 5.1 adds one with Set-Content.
     [System.IO.File]::WriteAllText($ManifestPath, $text, [System.Text.UTF8Encoding]::new($false))
 }
