@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What's New in Copilot</title>
+<!--
+  What's New in Copilot report template.
+  To make a report, replace ONLY the JSON inside <script id="report-data">. Everything else stays.
+  No external files or libraries, so it opens anywhere, offline. In the JSON, write < as <.
+  Data shape:
+  {
+    "generated": "YYYY-MM-DD HH:mm", "today": "YYYY-MM-DD", "source": "Copilot Cowork",
+    "window": "Posts changed ... Features expected ...", "cloud": "Worldwide",
+    "messageCenterRead": true,   // false shows a warning that admin actions are unknown
+    "sample": false,             // true shows a "sample data" banner
+    "counts": { "messagesRead": 0, "messagesMatched": 0, "roadmapRead": 0 },
+    "items": [ {
+      "title": "", "area": "", "bucket": "actByDate|actBeforeRollout|check|tell|none|roadmapOnly",
+      "actBy": "YYYY-MM-DD or empty", "action": "", "suggested": "", "where": "", "summary": "",
+      "month": "YYYY-MM or empty", "timing": "", "status": "", "flags": [],
+      "mc": ["MC0000000"], "roadmap": [000000], "match": "roadmapId|title|mcOnly|roadmapOnly", "conflict": ""
+    } ],
+    "notes": [ "" ]
+  }
+-->
+<style>
+:root {
+  --bg:#f6f7fb; --panel:#fff; --ink:#172033; --muted:#5c667a; --line:#e3e7ef; --accent:#3b5bdb; --soft:#e8edff;
+  --red:#c92a2a; --red-soft:#fdecec; --amber:#b35c00; --amber-soft:#fff1e0; --blue:#1c6ec6; --blue-soft:#e7f2fd;
+  --gray:#5f6673; --gray-soft:#eef0f4; --shadow:0 1px 2px rgba(16,24,40,.05),0 4px 16px rgba(16,24,40,.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:#0f1420; --panel:#171e2d; --ink:#e8ecf4; --muted:#9aa4b8; --line:#283246; --accent:#8ea2ff; --soft:#1f2a48;
+    --red:#ff8787; --red-soft:#3a1a1c; --amber:#ffb454; --amber-soft:#3a2a12; --blue:#6ab8ff; --blue-soft:#13283d;
+    --gray:#a8b0bf; --gray-soft:#222a38; --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.25);
+  }
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 "Segoe UI",system-ui,-apple-system,sans-serif; }
+.wrap { max-width:980px; margin:0 auto; padding:28px 16px 64px; }
+h1 { margin:0 0 4px; font-size:28px; }
+h2 { font-size:18px; margin:30px 0 10px; display:flex; gap:8px; align-items:center; }
+h3 { font-size:14px; margin:16px 0 8px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
+.meta { color:var(--muted); font-size:13px; }
+.count { font-size:12px; background:var(--soft); color:var(--accent); border-radius:999px; padding:2px 9px; font-weight:600; }
+.banner { border-radius:10px; padding:10px 14px; margin:14px 0 0; font-weight:600; background:var(--amber-soft); color:var(--amber); }
+.banner.bad { background:var(--red-soft); color:var(--red); }
+.tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:18px 0 6px; }
+.tile { background:var(--panel); border-radius:12px; padding:12px 14px; box-shadow:var(--shadow); border-top:4px solid var(--c,var(--accent)); }
+.tile b { display:block; font-size:26px; line-height:1.15; }
+.tile span { color:var(--muted); font-size:13px; }
+.bar { display:flex; gap:8px; flex-wrap:wrap; margin:16px 0 0; }
+.bar input, .bar select, .bar button { font:inherit; color:var(--ink); background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:7px 10px; }
+.bar input { flex:1; min-width:200px; }
+.bar button { cursor:pointer; }
+.card { background:var(--panel); border-radius:12px; padding:14px 16px; margin-bottom:10px; box-shadow:var(--shadow); border-left:5px solid var(--c,var(--gray)); overflow-wrap:anywhere; }
+.card .title { font-weight:700; }
+.card p { margin:6px 0 0; }
+.tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+.tag { font-size:12px; border-radius:6px; padding:1px 8px; background:var(--gray-soft); color:var(--gray); }
+.tag.date { background:var(--red-soft); color:var(--red); font-weight:700; }
+.tag.flag { background:var(--amber-soft); color:var(--amber); }
+.tag a { color:inherit; }
+.label { font-weight:700; }
+.conflict { background:var(--amber-soft); color:var(--amber); border-radius:8px; padding:6px 10px; }
+.empty { color:var(--muted); }
+details > summary { cursor:pointer; }
+ul { padding-left:20px; color:var(--muted); font-size:13px; }
+footer { margin-top:32px; color:var(--muted); font-size:12px; }
+@media print { .bar { display:none; } .card, .tile { box-shadow:none; border:1px solid #ccc; break-inside:avoid; } }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<script id="report-data" type="application/json">
+{
+  "generated": "2026-01-15 09:00",
+  "today": "2026-01-15",
+  "source": "Sample",
+  "window": "Posts changed Dec 16, 2025 to Jan 15, 2026. Features expected Jan to Apr 2026.",
+  "cloud": "Worldwide",
+  "messageCenterRead": true,
+  "sample": true,
+  "counts": { "messagesRead": 6, "messagesMatched": 5, "roadmapRead": 4 },
+  "items": [
+    { "title": "Sample: Retiring a preview experience", "area": "Copilot Chat", "bucket": "actByDate", "actBy": "2026-01-31",
+      "action": "Export the data you need before the retirement date.", "suggested": "Tell the help desk the old entry point goes away.", "where": "Microsoft 365 admin center",
+      "summary": "A made-up preview experience is replaced.", "month": "2026-02", "timing": "Retires early February 2026", "status": "", "flags": ["Retirement"],
+      "mc": ["MC0000001"], "roadmap": [], "match": "mcOnly", "conflict": "" },
+    { "title": "Sample: New connected tool, on by default", "area": "Agents", "bucket": "actBeforeRollout", "actBy": "",
+      "action": "Review which plugins are allowed.", "suggested": "Pilot with one group first.", "where": "Agents > Tools",
+      "summary": "A made-up tool reaches Word and Excel.", "month": "2026-02", "timing": "Mid February 2026", "status": "In development", "flags": ["Default on", "New data access"],
+      "mc": ["MC0000002", "MC0000003"], "roadmap": [100001], "match": "roadmapId", "conflict": "" },
+    { "title": "Sample: Dates disagree", "area": "Admin and analytics", "bucket": "check", "actBy": "",
+      "action": "Confirm the date before you tell anyone.", "suggested": "", "where": "",
+      "summary": "A made-up report whose two sources differ.", "month": "2026-03", "timing": "March 2026", "status": "Launched", "flags": [],
+      "mc": ["MC0000004"], "roadmap": [100002], "match": "roadmapId", "conflict": "Roadmap says Launched, November 2025. MC says March 2026. Plan from the MC date." },
+    { "title": "Sample: Follow-up mode in meetings", "area": "Copilot in apps", "bucket": "tell", "actBy": "",
+      "action": "Tell users and the help desk.", "suggested": "", "where": "",
+      "summary": "A made-up meeting feature.", "month": "2026-02", "timing": "Late February 2026", "status": "In development", "flags": [],
+      "mc": ["MC0000005"], "roadmap": [100003], "match": "roadmapId", "conflict": "" },
+    { "title": "Sample: Announced, no tenant post yet", "area": "Copilot Studio", "bucket": "roadmapOnly", "actBy": "",
+      "action": "", "suggested": "", "where": "", "summary": "A made-up maker feature.", "month": "2026-04", "timing": "April 2026", "status": "In development", "flags": [],
+      "mc": [], "roadmap": [100004], "match": "roadmapOnly", "conflict": "" }
+  ],
+  "notes": [ "Sample data. Nothing here describes a real tenant or a real feature." ]
+}
+</script>
+
+<script>
+(function () {
+  var data = JSON.parse(document.getElementById("report-data").textContent);
+  var items = data.items || [];
+  var app = document.getElementById("app");
+  var state = { q: "", area: "" };
+  var color = { actByDate: "var(--red)", actBeforeRollout: "var(--amber)", check: "var(--blue)" };
+  var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+  function el(tag, attrs, kids) {
+    var n = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      if (k === "text") n.textContent = attrs[k];
+      else if (k.slice(0, 2) === "on") n.addEventListener(k.slice(2), attrs[k]);
+      else n.setAttribute(k, attrs[k]);
+    });
+    (kids || []).forEach(function (c) { if (c) n.appendChild(c); });
+    return n;
+  }
+  function day(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || "");
+    return m ? months[m[2] - 1] + " " + Number(m[3]) + ", " + m[1] : (s || "");
+  }
+  function monthName(s) {
+    var m = /^(\d{4})-(\d{2})/.exec(s || "");
+    return m ? months[m[2] - 1] + " " + m[1] : "Date not given";
+  }
+  function line(label, value) {
+    return value ? el("p", {}, [el("span", { class: "label", text: label + ": " }), el("span", { text: value })]) : null;
+  }
+  function card(i) {
+    var tags = [];
+    if (i.actBy) tags.push(el("span", { class: "tag date", text: "By " + day(i.actBy) + (data.today && i.actBy < data.today ? " (past)" : "") }));
+    if (i.area) tags.push(el("span", { class: "tag", text: i.area }));
+    if (i.timing) tags.push(el("span", { class: "tag", text: i.timing }));
+    if (i.status) tags.push(el("span", { class: "tag", text: i.status }));
+    (i.flags || []).forEach(function (f) { tags.push(el("span", { class: "tag flag", text: f })); });
+    (i.mc || []).forEach(function (id) { tags.push(el("span", { class: "tag", text: id })); });
+    (i.roadmap || []).forEach(function (id) {
+      tags.push(el("span", { class: "tag" }, [el("a", { href: "https://www.microsoft.com/microsoft-365/roadmap?featureid=" + encodeURIComponent(id), target: "_blank", rel: "noopener noreferrer", text: "Roadmap " + id })]));
+    });
+    if (i.match === "mcOnly") tags.push(el("span", { class: "tag", text: "Tenant notice only" }));
+    if (i.match === "roadmapOnly") tags.push(el("span", { class: "tag", text: "Roadmap only" }));
+    if (i.match === "title") tags.push(el("span", { class: "tag", text: "Matched by title" }));
+    var c = el("div", { class: "card" }, [
+      el("div", { class: "title", text: i.title || "" }),
+      line("Do", i.action), line("Suggested (not from Microsoft)", i.suggested), line("Where", i.where),
+      i.conflict ? el("p", { class: "conflict", text: i.conflict }) : null,
+      i.summary ? el("p", { class: "meta", text: i.summary }) : null,
+      el("div", { class: "tags" }, tags)]);
+    c.style.setProperty("--c", color[i.bucket] || "var(--gray)");
+    return c;
+  }
+  function shown() {
+    return items.filter(function (i) {
+      if (state.area && i.area !== state.area) return false;
+      if (!state.q) return true;
+      return [i.title, i.area, i.action, i.suggested, i.summary, i.timing, (i.mc || []).join(" "), (i.roadmap || []).join(" "), (i.flags || []).join(" ")]
+        .join(" ").toLowerCase().indexOf(state.q) >= 0;
+    });
+  }
+  function section(parent, title, list, emptyText) {
+    parent.appendChild(el("h2", {}, [el("span", { text: title }), el("span", { class: "count", text: String(list.length) })]));
+    if (!list.length) parent.appendChild(el("p", { class: "empty", text: emptyText }));
+    list.forEach(function (i) { parent.appendChild(card(i)); });
+  }
+  function byMonth(parent, title, list) {
+    parent.appendChild(el("h2", {}, [el("span", { text: title }), el("span", { class: "count", text: String(list.length) })]));
+    if (!list.length) parent.appendChild(el("p", { class: "empty", text: "Nothing here." }));
+    var keys = list.map(function (i) { return i.month || "9999"; }).filter(function (k, n, a) { return a.indexOf(k) === n; }).sort();
+    keys.forEach(function (k) {
+      parent.appendChild(el("h3", { text: monthName(k === "9999" ? "" : k) }));
+      list.filter(function (i) { return (i.month || "9999") === k; }).forEach(function (i) { parent.appendChild(card(i)); });
+    });
+  }
+  var body = el("div");
+  function render() {
+    var rows = shown();
+    var pick = function (b) { return rows.filter(function (i) { return b.indexOf(i.bucket) >= 0; }); };
+    var unread = data.messageCenterRead === false;
+    body.textContent = "";
+    section(body, "Act by a date", pick(["actByDate"]).sort(function (a, b) { return String(a.actBy).localeCompare(String(b.actBy)); }),
+      unread ? "Unknown. The message center was not read." : "No dated actions found.");
+    section(body, "Act before it rolls out", pick(["actBeforeRollout"]),
+      unread ? "Unknown. The message center was not read." : "No undated actions found.");
+    section(body, "Check these", pick(["check"]), unread ? "Unknown." : "Nothing to check.");
+    byMonth(body, "Coming, no admin action required", pick(["tell", "none"]));
+    byMonth(body, "Roadmap only (no message center post found)", pick(["roadmapOnly"]));
+  }
+  function exportCsv() {
+    var q = function (v) {
+      var s = String(v == null ? "" : v);
+      if (/^[=+\-@]/.test(s)) s = "'" + s;
+      return '"' + s.replace(/"/g, '""') + '"';
+    };
+    var head = ["Bucket", "Act by", "Title", "Area", "Action", "Suggested", "Where", "Timing", "Status", "Flags", "Message center", "Roadmap", "Conflict"];
+    var lines = [head.map(q).join(",")].concat(shown().map(function (i) {
+      return [i.bucket, i.actBy, i.title, i.area, i.action, i.suggested, i.where, i.timing, i.status, (i.flags || []).join("; "),
+        (i.mc || []).join("; "), (i.roadmap || []).join("; "), i.conflict].map(q).join(",");
+    }));
+    var a = el("a", { href: URL.createObjectURL(new Blob(["﻿" + lines.join("\r\n")], { type: "text/csv" })), download: "Whats New in Copilot.csv" });
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  function duplicates() {
+    var seen = {}, dup = [];
+    items.forEach(function (i) {
+      (i.mc || []).concat((i.roadmap || []).map(function (r) { return "Roadmap " + r; })).forEach(function (id) {
+        if (seen[id]) dup.push(id);
+        seen[id] = true;
+      });
+    });
+    return dup;
+  }
+
+  app.appendChild(el("h1", { text: "What's New in Copilot" }));
+  app.appendChild(el("div", { class: "meta", text: [data.generated && "Generated " + data.generated, data.source, data.cloud].filter(Boolean).join(" · ") }));
+  if (data.window) app.appendChild(el("div", { class: "meta", text: data.window }));
+  if (data.sample) app.appendChild(el("div", { class: "banner", text: "Sample data. Not a real tenant or real features." }));
+  if (data.messageCenterRead === false) app.appendChild(el("div", { class: "banner bad", text: "The message center was not read, so admin actions are unknown. This report shows the public roadmap only." }));
+  var dup = duplicates();
+  if (dup.length) app.appendChild(el("div", { class: "banner bad", text: "Listed in more than one item: " + dup.join(", ") + ". Rebuild the report." }));
+
+  var tiles = [["Dated actions", "actByDate", "var(--red)"], ["Before rollout", "actBeforeRollout", "var(--amber)"], ["To check", "check", "var(--blue)"], ["Features", "", "var(--accent)"]];
+  app.appendChild(el("div", { class: "tiles" }, tiles.map(function (t) {
+    var unknown = data.messageCenterRead === false && t[1];
+    var tile = el("div", { class: "tile" }, [el("b", { text: unknown ? "?" : String(t[1] ? items.filter(function (i) { return i.bucket === t[1]; }).length : items.length) }), el("span", { text: t[0] })]);
+    tile.style.setProperty("--c", t[2]);
+    return tile;
+  })));
+
+  var areas = items.map(function (i) { return i.area; }).filter(function (a, n, all) { return a && all.indexOf(a) === n; }).sort();
+  app.appendChild(el("div", { class: "bar" }, [
+    el("input", { type: "search", placeholder: "Search title, MC ID, Roadmap ID", "aria-label": "Search", oninput: function (e) { state.q = e.target.value.toLowerCase(); render(); } }),
+    el("select", { "aria-label": "Area", onchange: function (e) { state.area = e.target.value; render(); } },
+      [el("option", { value: "", text: "All areas" })].concat(areas.map(function (a) { return el("option", { value: a, text: a }); }))),
+    el("button", { type: "button", text: "Export CSV", onclick: exportCsv }),
+    el("button", { type: "button", text: "Print", onclick: function () { window.print(); } })]));
+  app.appendChild(body);
+
+  var c = data.counts || {};
+  var notes = ["Message center posts read: " + (c.messagesRead || 0) + ", about Copilot: " + (c.messagesMatched || 0) + ". Roadmap entries read: " + (c.roadmapRead || 0) + "."].concat(data.notes || []);
+  app.appendChild(el("h2", { text: "Coverage and notes" }));
+  app.appendChild(el("ul", {}, notes.map(function (t) { return el("li", { text: t }); })));
+  app.appendChild(el("footer", { text: "Read-only. Actions come from this tenant's message center. Confirm dates there before you act. Keep this report private." }));
+  render();
+})();
+</script>
+</body>
+</html>
