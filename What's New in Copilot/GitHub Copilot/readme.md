@@ -9,7 +9,7 @@ Use GitHub Copilot in VS Code or the Copilot CLI (command line interface). You g
 1. **App and permission** (once). Needs Cloud Application Administrator or Application Administrator. Run from this folder:
 
    ```powershell
-   & "..\..\MCP Admin Server Setup\New-McpAdminApp.ps1" -Client VSCode -Solution WhatsNewCopilot
+   & "..\..\MCP Admin Server Setup\New-McpAdminApp.ps1" -Client VSCode -Solution WhatsNew
    ```
 
    For the Copilot CLI use `-Client CopilotCLI`. Copy the **Application (client) ID**.

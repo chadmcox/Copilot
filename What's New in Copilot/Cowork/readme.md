@@ -34,10 +34,10 @@ You need **Cloud Application Administrator** or **Application Administrator**. R
 
 ```powershell
 # New app for Cowork
-& "..\..\MCP Admin Server Setup\New-McpAdminApp.ps1" -Client Cowork -Solution WhatsNewCopilot -AppName "Whats New in Copilot - Cowork"
+& "..\..\MCP Admin Server Setup\New-McpAdminApp.ps1" -Client Cowork -Solution WhatsNew -AppName "Whats New in Copilot - Cowork"
 
 # Or add the permission to the app another plugin from this repo already uses
-& "..\..\MCP Admin Server Setup\New-McpAdminApp.ps1" -ApplicationId "<Application (client) ID>" -Solution WhatsNewCopilot
+& "..\..\MCP Admin Server Setup\New-McpAdminApp.ps1" -ApplicationId "<Application (client) ID>" -Solution WhatsNew
 ```
 
 It adds `MCP.Server.Access`, `User.Read`, `EntitlementMgmt-SubjectAccess.ReadWrite` and `ServiceMessage.Read.All`. For a new app, then add a client secret under **Certificates & secrets** and copy the **Directory (tenant) ID**.

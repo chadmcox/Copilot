@@ -80,7 +80,7 @@ url: Get started with Microsoft MCP Server for IT Admins - https://learn.microso
 #>
 [CmdletBinding()]
 param(
-    [ValidateSet("EntraOperations", "EntraSecurity", "AgentToolsHealth", "AgentToolsCleanup", "BillingHealth", "WhatsNewCopilot", "All")]
+    [ValidateSet("EntraOperations", "EntraSecurity", "AgentToolsHealth", "AgentToolsCleanup", "BillingHealth", "WhatsNew", "All")]
     [string[]]$Solution = "All",
     [ValidateSet("VSCode", "CopilotCLI", "ClaudeCode", "Claude", "Cowork")][string]$Client = "VSCode",
     [string]$ApplicationId,
@@ -116,7 +116,7 @@ $solutionScopes = @{
     BillingHealth     = "Group.Read.All", "GroupMember.Read.All", "User.Read.All", "AuditLog.Read.All",
                         "Organization.Read.All", "LicenseAssignment.Read.All", "AccessReview.Read.All",
                         "Reports.Read.All"
-    WhatsNewCopilot   = "ServiceMessage.Read.All"
+    WhatsNew          = "ServiceMessage.Read.All"
 }
 
 # Redirect URIs from Microsoft Learn: Get started, Supported clients. Public clients go under

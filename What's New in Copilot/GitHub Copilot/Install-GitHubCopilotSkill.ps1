@@ -113,7 +113,7 @@ function Set-WorkspaceMcpConfig {
         # UTF-8 without a byte order mark; Windows PowerShell 5.1 adds one with Set-Content.
         [System.IO.File]::WriteAllText($path, $config, [System.Text.UTF8Encoding]::new($false))
         Write-Host "Wrote $path with both MCP servers."
-        if ($McpClientId -like "<*") { Write-Warning "Put your app's Application (client) ID in $path (oauth > clientId), or delete the file and rerun with -McpClientId. Set the app up with MCP Admin Server Setup/New-McpAdminApp.ps1 -Solution WhatsNewCopilot." }
+        if ($McpClientId -like "<*") { Write-Warning "Put your app's Application (client) ID in $path (oauth > clientId), or delete the file and rerun with -McpClientId. Set the app up with MCP Admin Server Setup/New-McpAdminApp.ps1 -Solution WhatsNew." }
     }
     else {
         Write-Warning "$path already exists, so it wasn't changed. Make sure its ""servers"" section has both of these:"

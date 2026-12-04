@@ -57,7 +57,7 @@ Copilot Studio has two agent types today, and Microsoft's articles cover differe
 - Your own app registration with the three required permissions and `ServiceMessage.Read.All`. Follow Microsoft's article to register it, then run:
 
   ```powershell
-  & "..\..\MCP Admin Server Setup\New-McpAdminApp.ps1" -ApplicationId "<Application (client) ID>" -Solution WhatsNewCopilot
+  & "..\..\MCP Admin Server Setup\New-McpAdminApp.ps1" -ApplicationId "<Application (client) ID>" -Solution WhatsNew
   ```
 
 ### Standard agent

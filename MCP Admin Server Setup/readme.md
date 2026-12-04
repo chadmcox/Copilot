@@ -31,7 +31,7 @@ It prints the **Application (client) ID**. Put it in your MCP client. The soluti
 | Parameter | Values |
 | --- | --- |
 | `-Client` | VSCode, CopilotCLI, ClaudeCode, Claude, Cowork. Sets the redirect URI. Cowork is a Web (confidential) client, the others are public clients |
-| `-Solution` | EntraOperations, EntraSecurity, AgentToolsHealth, AgentToolsCleanup, BillingHealth, WhatsNewCopilot, All |
+| `-Solution` | EntraOperations, EntraSecurity, AgentToolsHealth, AgentToolsCleanup, BillingHealth, WhatsNew, All |
 | `-ApplicationId` | Update an existing app instead of creating one |
 | `-NoConsent` | Add the permissions, but let an admin grant consent in the portal |
 

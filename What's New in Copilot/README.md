@@ -24,9 +24,9 @@ Fastest to try: GitHub Copilot.
 ```powershell
 cd "..\MCP Admin Server Setup"
 # New app
-.\New-McpAdminApp.ps1 -Client VSCode -Solution WhatsNewCopilot
+.\New-McpAdminApp.ps1 -Client VSCode -Solution WhatsNew
 # Or add the permission to an app you already have
-.\New-McpAdminApp.ps1 -ApplicationId "<Application (client) ID>" -Solution WhatsNewCopilot
+.\New-McpAdminApp.ps1 -ApplicationId "<Application (client) ID>" -Solution WhatsNew
 ```
 
 The person signing in also needs a role that can read the message center, such as **Message Center Reader** ([Message center](https://learn.microsoft.com/microsoft-365/admin/manage/message-center)).
@@ -81,6 +81,18 @@ Options 3 and 4 are not in this project.
 | **Governance** | Name an owner. Reports hold tenant message center content, so keep them out of source control and shared channels |
 | **Known limits** | The IT Admins MCP is [global cloud only](https://learn.microsoft.com/graph/mcp-server/overview) (GCC High and DoD get a roadmap-only report). The roadmap data [refreshes daily](https://learn.microsoft.com/microsoft-365/admin/manage/mrc-mcp). Message center posts expire, so older ones may be gone |
 | **Unsupported** | Marking posts read, creating tasks, or sending notices. This project only reads and reports |
+
+## Same pattern for other products
+
+One app, one permission (`-Solution WhatsNew`) and one Cowork OAuth registration cover all of them.
+
+| Product | Skill |
+| --- | --- |
+| [Entra](../What%27s%20New%20in%20Entra/README.md) | `whats-new-in-entra` |
+| [Exchange Online](../What%27s%20New%20in%20Exchange%20Online/README.md) | `whats-new-in-exchange-online` |
+| [SharePoint](../What%27s%20New%20in%20SharePoint/README.md) | `whats-new-in-sharepoint` |
+| [Defender](../What%27s%20New%20in%20Defender/README.md) | `whats-new-in-defender` |
+| [Dynamics 365](../What%27s%20New%20in%20Dynamics%20365/README.md) | `whats-new-in-dynamics-365` |
 
 ## Overlap with the Copilot AI SME Skill
 
