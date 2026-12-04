@@ -49,7 +49,6 @@ Every finding names the guidance it comes from, in brackets after the fix: the *
 | No policy blocking high-risk agents | 6.7 | Behavioral |
 | Unclear name, missing description (including an agent skill's description) | 2.1, 5.5 | Accountability |
 | Not used or no sign-in for the stale period; blueprint with nothing active | 5.3, 6.2 | Accountability |
-| Agents exist, but almost no licensed Microsoft 365 Copilot user used one in 90 days (Copilot usage report) | 5.3, 6.2 | Accountability |
 | Pending request older than 14 days; blocked but still has a pending request | 6.1 | None |
 | Found by Defender but not in the registry | 1.1, 2.1, 2.3 | Accountability |
 | Local AI agent on devices | 2.1, 2.3, 2.5 | Design and configuration |
