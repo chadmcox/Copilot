@@ -21,6 +21,17 @@ Do these in order.
 | [Entra ID Operations Report](Entra%20ID%20Operations%20Report/README.md) | Read-only check of your Entra tenant against Microsoft's Entra operations reference guide. Cowork or GitHub Copilot through the IT Admins MCP | A scored HTML report with a fix for every finding, tied to the guide section it comes from |
 | [Entra ID Security Review](Entra%20ID%20Security%20Review/README.md) | Read-only security review of your Entra tenant against CISA SCuBA, the CIS Microsoft 365 benchmark, the Entra Attack and Defense Playbook, and Microsoft, NSA and Mandiant incident guidance. Cowork or GitHub Copilot through the IT Admins MCP | A scored HTML report with the CISA BOD 25-01 count, the attack each finding helps stop, and a fix tied to its CISA, CIS or Playbook source |
 
+## Keep up with changes
+
+| Folder | What it is | What you get |
+| --- | --- | --- |
+| [What's New in Copilot](What%27s%20New%20in%20Copilot/README.md) | What is coming in Copilot, from your message center and the Microsoft 365 Roadmap, with how to create the skill and agent in Microsoft 365 Copilot, Cowork and GitHub Copilot. Read-only | Admin actions first, then coming features, each listed once |
+| [What's New in Entra](What%27s%20New%20in%20Entra/README.md) | What is coming in Microsoft Entra, from your message center and Microsoft's public release data. Read-only | Admin actions first, then coming features, each listed once |
+| [What's New in Exchange Online](What%27s%20New%20in%20Exchange%20Online/README.md) | What is coming in Exchange Online, from your message center and the Microsoft 365 Roadmap. Read-only | Admin actions first, then coming features, each listed once |
+| [What's New in SharePoint](What%27s%20New%20in%20SharePoint/README.md) | What is coming in SharePoint and OneDrive, from your message center and the Microsoft 365 Roadmap. Read-only | Admin actions first, then coming features, each listed once |
+| [What's New in Defender](What%27s%20New%20in%20Defender/README.md) | What is coming in Microsoft Defender, from your message center and Microsoft's public release data. Read-only | Admin actions first, then coming features, each listed once |
+| [What's New in Dynamics 365](What%27s%20New%20in%20Dynamics%20365/README.md) | What is coming in Microsoft Dynamics 365, from your message center and the Microsoft 365 Roadmap. Read-only | Admin actions first, then coming features, each listed once |
+
 ## Clean up what isn't used
 
 | Folder | What it is | What you get |
