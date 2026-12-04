@@ -27,7 +27,8 @@ Everything comes live from the IT Admins MCP. No files to attach. Tested against
 | Conditional Access policies and named locations, risky users (P2), legacy authentication sign-ins (P1) | IT Admins MCP, live |
 | Role assignments, PIM eligibility and activation settings, access reviews, guests, access packages | IT Admins MCP, live |
 | Microsoft Entra recommendations (the Identity Secure Score list) and Entra Health alerts | IT Admins MCP, live |
-| Password hash sync and Entra Connect features, Secure Score, pass-through authentication agents, private network connectors | **Not readable**: the MCP returns 403 for these. Manual checklist, or recommendations cover them |
+| Secure Score, registration counts, pass-through authentication agents, private network connectors | IT Admins MCP, live (tested Nov 30, 2026) |
+| Password hash sync and Entra Connect features | **Not readable**: 403 because the app has no on-premises synchronization permission. Manual checklist |
 | Process checks: task owners, SIEM, staging server, Entra Connect version, AD FS, Tier 0 | No API. Manual checklist, or Cowork reads the admin center in the browser if you turn that on |
 
 ## Pick a way

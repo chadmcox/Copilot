@@ -97,6 +97,10 @@ Privileged roles are the role definitions with `isPrivileged` true. Microsoft ma
 | An active Microsoft Entra recommendation (`directory/recommendations`, `status` active) with priority high | High | Identity Secure Score | Follow its action steps; it's on Microsoft's list for this tenant | Ops > Identity secure score |
 | An active recommendation with priority medium | Medium | Identity Secure Score | Follow its action steps | Ops > Identity secure score |
 | An active recommendation with priority low | Low | Identity Secure Score | Plan it | Ops > Identity secure score |
+| Pass-through authentication has agents (`agentGroups` with `agents`) but fewer than three are `active` | Medium | Pass-through authentication agents | Install agents on servers other than the Entra Connect server until three are active. Microsoft recommends at least three in production; treat the servers as Tier 0 | Not in the ops guide. Source: [PTA quickstart, step 4](https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-pta-quick-start#step-4-ensure-high-availability) |
+| A private network connector group that has connectors (`connectorGroups` with `members`; skip empty groups) has fewer than two `active` ones | Medium | Private network connectors | Add connectors until the group has at least two, three preferred. Not in the ops guide. Source: [Application proxy high availability](https://learn.microsoft.com/entra/identity/app-proxy/application-proxy-high-availability-load-balancing#best-practices-for-high-availability-of-connectors) |
+| Secure Score (`secureScores`, newest): report `currentScore` of `maxScore` as a percentage | Info | Identity Secure Score | None. It covers more than Entra, so use it as a trend, and use the recommendations above for the actions | Ops > Identity secure score |
+| Tenant-wide registration (`usersRegisteredByFeature`): report `mfaCapable`, `passwordlessCapable` and `ssprRegistered` as a percentage of `totalUserCount` | Info | Strong credentials | None. For the member-only figure and findings, see the Security review | Auth > Strong credential management |
 | An active Microsoft Entra Health alert (`reports/healthMonitoring/alerts`, `state` active) | High | Monitoring | Investigate it now: high-severity alerts first | Ops > Microsoft Entra Connect Health alert baseline |
 | Fewer than two technical notification addresses (`organization.technicalNotificationMails`) | Medium | Notifications | Send notifications to a distribution list or shared mailbox the team watches, with at least two recipients. Don't list the addresses in the report | Ops > Notifications |
 
@@ -145,7 +149,7 @@ The guide has many process and on-premises checks that no API answers. List them
 
 **Operations**
 - Microsoft Entra Connect Health is installed for sync and AD FS, with email notifications on.
-- At least two pass-through authentication agents, and at least two private network connectors in each production connector group, all on automatic updates.
+- Pass-through authentication agents and private network connectors are on automatic updates (counts are checked above).
 - Hybrid agent logs (application proxy, pass-through authentication, password writeback, password protection, NPS extension) are archived and monitored.
 - Message Center notifications go to more than one person or a shared mailbox.
 - AD FS has extranet smart lockout on and unused WS-Trust endpoints off.

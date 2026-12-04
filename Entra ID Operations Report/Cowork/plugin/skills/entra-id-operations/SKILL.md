@@ -96,14 +96,19 @@ collections like `onPremisesProvisioningErrors` need the header `ConsistencyLeve
 | Guests | `GET /beta/users?$filter=userType eq 'Guest'&$select=id,createdDateTime,signInActivity&$top=999`. No `signInActivity` means no sign-in recorded |
 | Access packages | `GET /beta/identityGovernance/entitlementManagement/accessPackages?$select=id&$top=1` |
 | Entra recommendations | `GET /beta/directory/recommendations?$filter=status eq 'active'&$select=displayName,priority,featureAreas,impactType,currentScore,maxScore,actionSteps` |
+| Secure Score | `GET /beta/security/secureScores?$top=1&$select=createdDateTime,currentScore,maxScore`. Always `$select`: without it one call returns about 170k characters of per-control scores |
+| Registration counts (tenant-wide) | `GET /beta/reports/authenticationMethods/usersRegisteredByFeature` (`totalUserCount` and `userRegistrationFeatureCounts`) |
+| Pass-through authentication agents | `GET /beta/onPremisesPublishingProfiles/authentication/agentGroups?$expand=agents`. Empty means pass-through authentication isn't in use |
+| Private network connectors | `GET /beta/onPremisesPublishingProfiles/applicationProxy/connectorGroups?$expand=members`. Empty means application proxy isn't in use |
 | Entra Health alerts | `GET /beta/reports/healthMonitoring/alerts?$filter=state eq 'active'&$select=alertType,scenario,state,createdDateTime` |
 
-**Not readable through the IT Admins MCP** (tested on the Enterprise MCP: it returned 403 "not authorized by the
-available scopes". Not re-tested on the IT Admins MCP, where a 403 can also mean the app lacks the Graph permission): Entra Connect sync features such as password hash sync
-(`/directory/onPremisesSynchronization`), Secure Score (`/security/secureScores`; use
-recommendations instead), pass-through authentication agents and private network connectors
-(`/onPremisesPublishingProfiles/...`), and the tenant-wide registration counts
-(`usersRegisteredByFeature`). They go on the manual checklist, or are covered by recommendations.
+**Not readable through the IT Admins MCP** (tested Nov 30, 2026): Entra Connect sync features such as password hash sync
+(`/directory/onPremisesSynchronization` returns 403 `Authorization_RequestDenied`: the app has no on-premises
+synchronization permission, so this is a missing scope, not a server block). They go on the manual checklist.
+
+**Now readable** (tested Nov 30, 2026, on a tenant with no pass-through agents or connectors, so those two returned
+empty lists): Secure Score, the tenant-wide registration counts, pass-through authentication agents and private
+network connectors.
 
 If a call returns 403, say which part was skipped and carry on. The person running the report
 should be an activated member of **Copilot Entra ID Operations Reader** (Global Reader, through

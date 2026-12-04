@@ -103,6 +103,9 @@ Where a rule says *privileged roles* without "highly", it means every role defin
 | *P2:* no enabled policy covers medium sign-in risk (block, or MFA with sign-in frequency every time) | Medium | Token theft and AiTM | Block medium and high sign-in risk, or require MFA every time for medium | CIS 5.2.2.8; DEV-0537; Playbook: Adversary-in-the-Middle |
 | *P2:* users at high risk (`riskyUsers` with `riskState` atRisk and `riskLevel` high); one finding with the count | High | Token theft and AiTM | Investigate and remediate them now: revoke sessions, reset credentials, check MFA methods | CISA MS.AAD.2.1v1; IR recovery; Playbook: Replay of PRT |
 | *P2 plus Workload ID:* service principals at risk (`riskyServicePrincipals` atRisk); one finding per app | High | App credential abuse | Investigate; remove unexpected credentials and permissions | Solorigate IOCs; NSA |
+| *P2:* agents at risk (`riskyAgents`, `riskState` atRisk, `isDeleted` false); one finding per agent | High | Agent identities | Investigate its sign-ins and activity, then confirm it compromised or dismiss the risk | Playbook: Agent identities |
+| An active partner relationship (`delegatedAdminRelationships`, `status` active) grants Global Administrator (`accessDetails.unifiedRoles` has `62e90394-69f5-4237-9190-012177145e10`); one finding per relationship | High | Guest and cross-tenant abuse | Replace it with the least-privileged roles the partner needs, or end the relationship | Mandiant APT29 |
+| An active partner relationship grants any other privileged role from the list above, or auto-extends (`autoExtendDuration` is `P180D`); one finding per relationship | Medium | Guest and cross-tenant abuse | Give the partner only the roles it needs, and let the relationship end unless you renew it on purpose | Mandiant APT29 |
 | No enabled policy targets agent identities with agent risk high (`agentIdRiskLevels` high, block grant) | Medium | Agent identities | Block high-risk agents with Conditional Access for agents | CISA MS.AAD.9.1v1 (BOD 25-01); Playbook: Agent identities |
 | No enabled policy requires a compliant or hybrid-joined device (`compliantDevice` or `domainJoinedDevice`) for All users | Medium | Token theft and AiTM | Require a managed device for access; a stolen token from a phishing proxy then fails | CISA MS.AAD.3.7v1; CIS 5.2.2.9; Playbook: Adversary-in-the-Middle; DEV-0537 |
 | No enabled policy protects security info registration (user action `urn:user:registersecurityinfo`) with a managed device, a trusted location or MFA | High | MFA fatigue and phone fraud | Require a managed device (CISA) or a trusted location for MFA registration. Attackers register their own MFA after a password leak | CISA MS.AAD.3.8v1; CIS 5.2.2.10; DEV-0537; Playbook: Lateral movement |
@@ -218,7 +221,7 @@ List them all, grouped by area. If the browser is available, read the admin cent
 **Privileged access**
 - Admins use dedicated privileged access workstations, not their day-to-day devices (Protect M365 from on-premises; Playbook: Agent identities).
 - Emergency access accounts' credentials are stored offline, not in an online password vault, and their sign-ins raise an alert (DEV-0537; CIS 1.1.2).
-- Partner (CSP) relationships: only GDAP, with the least roles, and no old DAP relationships (Microsoft 365 admin center > Settings > Partner relationships). The MCP returns 403 for `delegatedAdminRelationships` (Mandiant APT29).
+- Partner (CSP) relationships: no old DAP relationships (Microsoft 365 admin center > Settings > Partner relationships). GDAP relationships are read above; DAP isn't in that API (Mandiant APT29).
 - Help desk verifies identity before resetting an admin's or executive's password or MFA (DEV-0537).
 
 **Authentication**

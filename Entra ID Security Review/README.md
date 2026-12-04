@@ -49,9 +49,9 @@ Eight areas, about 110 checks. Every finding names the attack it helps stop and 
 
 Some of the guidance is process, on-premises or Defender, and some Graph data isn't readable through the MCP server. The report lists these as a checklist, and Cowork or VS Code can read the admin center pages in the browser if you turn that on.
 
-- **Federation settings** for federated domains (`federationConfiguration` returns 403): MFA behavior, signing certificate and issuer.
+- **Federation settings** for federated domains (not tested on the IT Admins MCP; earlier tested on the Enterprise MCP: 403): MFA behavior, signing certificate and issuer.
 - **Entra Connect sync features** (`/directory/onPremisesSynchronization` returns 403): BlockSoftMatch and BlockCloudObjectTakeoverThroughHardMatch, password hash sync, Seamless SSO.
-- **Partner relationships** (GDAP and DAP; 403) and **risky agents** (403).
+- **DAP partner relationships**: the GDAP API doesn't list them. GDAP relationships and risky agents are read through the MCP.
 - Legacy MFA settings (trusted IPs, remember MFA), SSPR, Keep me signed in, LinkedIn, Restrict access to the Entra admin center, guest domain allowlist.
 - Privileged access workstations, offline break-glass credentials, help desk verification, Tier 0 for Entra Connect and AD FS, Defender XDR attack disruption, app governance, logs sent to a SIEM, the alerts the security operations guide recommends, and a recovery plan for a systemic identity compromise.
 
