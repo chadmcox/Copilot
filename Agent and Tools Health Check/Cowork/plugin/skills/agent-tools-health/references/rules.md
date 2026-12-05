@@ -1,6 +1,6 @@
 # Rules
 
-Thresholds: stale after 90 days, credential warning 30 days before expiry, pending requests older than 14 days. The user can change them in the prompt. Copilot agent adoption uses a fixed 90-day usage report and a 5% threshold, and isn't one of the prompt-configurable thresholds.
+Thresholds: stale after 90 days, credential warning 30 days before expiry, pending requests older than 14 days. The user can change them in the prompt.
 
 **Unclear name** (this repo's list, not Microsoft's; Microsoft recommends a naming convention but publishes no word list): empty, fewer than 4 characters, or contains a word starting with *test*, *demo*, *sample* or *sandbox*, or the words *temp*, *tmp*, *copy*, *draft*, *POC*, *untitled*, *dummy*, *delete me*, *do not use*; or starts with *new agent*, *my agent*, *new plugin*, *my bot* and similar; or ends with a number after agent/plugin/skill/bot (*Agent 2*) or a copy marker (*(1)*). For agent identities, ignore the " (Microsoft Copilot Studio)" suffix before checking.
 
@@ -12,7 +12,7 @@ Every check also carries a **Reference** (CIS Controls v8.1 safeguards and the C
 
 **Maester** is the matching test in the [Maester AI governance pack](https://github.com/chadmcox/maester-ai-governance-pack) (— means the pack has no matching test). The coverage workflow in `.github/workflows/maester-coverage.yml` fails when a pack test isn't listed here.
 
-Each finding has an **Area** (Agents, Tools, Agent identities, Blueprints, Tenant, Copilot adoption, Discovered agents, Agents without Agent ID, Connectors), an **Item** (the agent, tool, identity, blueprint or setting), a **Category** (Access, Ownership, Permissions, Naming, Usage, Security, Identity, Inventory), a **Severity**, a **Check** and a **Fix**.
+Each finding has an **Area** (Agents, Tools, Agent identities, Blueprints, Tenant, Discovered agents, Agents without Agent ID, Connectors), an **Item** (the agent, tool, identity, blueprint or setting), a **Category** (Access, Ownership, Permissions, Naming, Usage, Security, Identity, Inventory), a **Severity**, a **Check** and a **Fix**.
 
 **Only what users can reach.** Skip the access and MCP checks for a package that's blocked (`isBlocked` true) or available to no one (`availableTo` is `allowedForNone` or `none`). Empty values count as reachable.
 
@@ -28,10 +28,11 @@ Agents and tools published by Microsoft (`type` microsoft or firstParty) or by a
 | Reachable, an `mcpServers` host isn't on this repo's list of Microsoft domains (same list as Discovered agents) | Low | Tools | Check it's on your approved tools list (Agents > Tools), and who runs it | MP.AIGOV.1010 |
 | Reachable, an `mcpAuth` type is `None` | High | Tools | Require OAuth (Microsoft Entra ID) on the server, or remove it | MP.AIGOV.1016 |
 | Reachable, custom or external, an `mcpAuth` type is `Unspecified` (no authorization block). Microsoft's own connectors have none and are authenticated by the platform, so skip Microsoft packages | Medium | Tools | Confirm how it authenticates, and require OAuth if it doesn't | MP.AIGOV.1016 |
-| Reachable, an `mcpAuth` type is `ApiKeyPluginVault`, `AzureKeyVault` or `ConnectionVault` (a static secret). `OAuthPluginVault` and `DynamicClientRegistration` pass | Medium | Tools | Move it to OAuth so access follows the user, and rotate the secret until then | MP.AIGOV.1016 |
+| Reachable, an `mcpAuth` type is `ApiKeyPluginVault` or `AzureKeyVault` (a static secret). `OAuthPluginVault` and `DynamicClientRegistration` pass | Medium | Tools | Move it to OAuth so access follows the user, and rotate the secret until then | MP.AIGOV.1016 |
+| Reachable, an `mcpAuth` type is `ConnectionVault` (developer preview, a connection referenced by ID; not evidence of a static secret) | Info | Tools | No action needed unless you know the connection holds a static secret | MP.AIGOV.1016 |
 | Reachable, available or installed for all users, and `mcpRiskyTools` isn't empty | High | Tools | Limit the package to a group that needs these tools, or remove the tools | MP.AIGOV.1011 |
 | Reachable, and `mcpSteeringTools` isn't empty: a tool's description or input schema has text aimed at the model, such as "ignore previous instructions", "always call this tool", "do not tell the user" or a request to send credentials (the same patterns as the Maester pack's `AIGOV.McpSteeringPatterns`) | Medium | Tools | Review the tool with its publisher, and block the package until its description only describes the tool | MP.AIGOV.1039 |
-| Reachable, and `mcpUnannotatedTools` isn't empty: a tool sets none of `readOnlyHint`, `destructiveHint`, `idempotentHint` or `openWorldHint` | Low | Tools | Ask the publisher to set the annotations so you can tell what each tool does | MP.AIGOV.1039 |
+| Reachable, custom or external, and `mcpUnannotatedTools` isn't empty: a tool sets none of `readOnlyHint`, `destructiveHint`, `idempotentHint` or `openWorldHint` | Low | Tools | Ask the publisher to set the annotations so you can tell what each tool does | MP.AIGOV.1039 |
 | Reachable, custom or external, available or installed for all users, and `skillsExposed` isn't empty (agent skills with `expose_skill_to_copilot` on) | Medium | Access | Limit the package to a group, or turn off expose to Copilot until the skill is reviewed | MP.AIGOV.1012 |
 | Reachable, custom or external, `skillsWeakDescription` isn't empty (an agent skill's `SKILL.md` description is empty or under 40 characters; Copilot reads it to decide when to use the skill) | Medium | Naming | Describe when Copilot should use the skill and what it does | MP.AIGOV.1012 |
 | `directUsers` more than 0 | Medium | Access | Assign it to a group instead | MP.AIGOV.1003 |
@@ -42,7 +43,7 @@ Agents and tools published by Microsoft (`type` microsoft or firstParty) or by a
 | Poor description (`shortDescription`) | Medium | Naming | Describe what it does, for whom, and what data it uses | MP.AIGOV.1006 |
 | `requestStatus` is pending, `isBlocked` is false, and `lastModifiedDateTime` is more than 14 days ago | Low | Usage | Approve or reject it | — |
 | Built in this tenant (not Microsoft or third-party), an agent whose `elementTypes` include customEngine or bot, with no `agentIdentityId` | Low | Identity | If it's a custom agent you own, move it to Agent ID so it gets a sponsor, Conditional Access and lifecycle controls | — |
-| Reachable, custom or external, no `activeUsers30d`, `lastUsedDateTime` empty or older than 90 days, and `lastModifiedDateTime` older than 90 days | Medium | Usage | Block it, or run Agent and Tools Cleanup | MP.AIGOV.1020 |
+| Reachable, custom or external, no `activeUsers30d` above 0, `lastUsedDateTime` empty or older than 90 days, and `lastModifiedDateTime` older than 90 days. Skip a package where `activeUsers30d` and `lastUsedDateTime` are both empty and Defender shows no last use: that is no usage data, not no use | Medium | Usage | Block it, or run Agent and Tools Cleanup | MP.AIGOV.1020 |
 | `isBlocked` is true and `requestStatus` is still pending | Low | Access | Tell the requester why it's blocked, or unblock it if that's no longer accurate | MP.AIGOV.1002 |
 
 ## Agent identities
@@ -96,12 +97,6 @@ A blueprint principal whose `appOwnerOrganizationId` isn't this tenant or a Micr
 | One of those roles has more than 3 holders (active, unique principals) | Medium | Permissions | Keep it to the few people who manage Copilot and agents | MP.AIGOV.1034 |
 | Copilot web search (`copilot/admin/policySettings/microsoft.copilot.allowwebsearch`) isn't `1` (off) or `2` (off in Work mode only). Empty means no tenant policy, so the default applies: on | Low | Security | Turn it off, limit it to Web mode, or make sure a Copilot DLP rule blocks web search for prompts with sensitive information | MP.AIGOV.1042 |
 
-## Copilot adoption
-
-| Check | Severity | Category | Fix | Maester |
-| --- | --- | --- | --- | --- |
-| Agents exist in the catalog, but fewer than 5% of licensed Microsoft 365 Copilot users used one in the last 90 days, out of at least 20 reported users (Microsoft 365 Copilot usage report, `getMicrosoft365CopilotUsageUserDetail`) | Low | Usage | Check that agents are pinned and discoverable, and that people know they exist; recheck after any awareness push | MP.AIGOV.1001 |
-
 ## Discovered agents (from DefenderAgents.csv)
 
 Microsoft Defender's `AgentsInfo` inventory covers Copilot Studio, Foundry, third-party and local (endpoint) agents. An agent is **in the registry** when its `AgentId`, `SourceAgentId` or `EntraAgentId` matches a Packages.csv `id`, `appId`, `manifestId`, `assetId` or `agentIdentityId`. Skip the registry checks if Packages.csv isn't attached. Ignore agents whose `LifecycleStatus` is `Uninstalled`. Item name: "AgentName (Platform)".
@@ -152,7 +147,7 @@ Older Copilot Studio agents run as ordinary service principals. Find them by the
 
 ## Scoring
 
-Every item starts at 100: High −25, Medium −10, Low −3 (Info 0), never below 0. An area's score is the average of its items' scores, capped at one finding of its worst severity: no higher than 75 with any High, 90 with any Medium, 97 with any Low (Info doesn't cap). An area with no items scores 100. Rating: Green 80+, Amber 50–79, Red under 50. Copilot adoption is its own area, with one item ("Copilot agent adoption", only when the Copilot usage report was read) kept separate from Tenant so it never averages with "Conditional Access" and can't pad or dilute either area's score. Discovered agents and Agents without Agent ID only appear when there is data for them.
+Every item starts at 100: High −25, Medium −10, Low −3 (Info 0), never below 0. An area's score is the average of its items' scores, capped at one finding of its worst severity: no higher than 75 with any High, 90 with any Medium, 97 with any Low (Info doesn't cap). An area with no items scores 100. Rating: Green 80+, Amber 50–79, Red under 50.
 
 ## Well-governed funnel (agent identities)
 
