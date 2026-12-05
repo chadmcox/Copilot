@@ -13,3 +13,21 @@ MP.AIGOV.1049  # SharePoint tenant setting read with PnP.PowerShell (Get-PnPTena
 MP.AIGOV.1050  # SharePoint tenant settings read with PnP.PowerShell (Get-PnPTenant); Graph doesn't expose them and this health check uses Graph only
 MP.AIGOV.1051  # SharePoint tenant setting read with PnP.PowerShell (Get-PnPTenant); Graph doesn't expose it and this health check uses Graph only
 MP.AIGOV.1054  # Microsoft Entra diagnostic settings are read through Azure Resource Manager (microsoft.aadiam), not Graph
+MP.AIGOV.1056  # Azure resources (Resource Graph and Resource Manager RAI policies); the health checks don't read them
+MP.AIGOV.1057  # reads the Power Platform inventory through Azure Resource Graph; the health checks don't
+MP.AIGOV.1058  # reads the Power Platform inventory through Azure Resource Graph; the health checks don't
+MP.AIGOV.1059  # reads the Power Platform inventory through Azure Resource Graph; the health checks don't
+MP.AIGOV.1060  # reads the Power Platform inventory through Azure Resource Graph; the health checks don't
+MP.AIGOV.1061  # needs the Power Platform inventory (Azure Resource Graph) to find each agent's owner
+MP.AIGOV.1062  # reads the Power Platform inventory through Azure Resource Graph; the health checks don't
+MP.AIGOV.1063  # reads the Power Platform inventory through Azure Resource Graph; the health checks don't
+MP.AIGOV.1064  # reads the Power Platform inventory through Azure Resource Graph; the health checks don't
+MP.AIGOV.1065  # reads the Power Platform inventory through Azure Resource Graph; the health checks don't
+MP.AIGOV.1066  # Power Platform API with an Azure sign-in, compared with a baseline kept in the Maester config
+MP.AIGOV.1067  # needs the Power Platform inventory (Azure Resource Graph) to find each agent's identity
+MP.AIGOV.1068  # not built yet: Graph can read it, but it needs the new scope AppCatalog.Read.All
+MP.AIGOV.1069  # not built yet: Graph can read it, but it needs the new scope AppCatalog.Read.All
+MP.AIGOV.1070  # not built yet: Graph can read it, but it needs the new scope AccessReview.Read.All
+MP.AIGOV.1071  # not built yet: blocked packages and disabled identities that keep access; Graph can read it
+MP.AIGOV.1072  # not built yet: admin consent requests for every app, not only agents; needs a new scope
+MP.AIGOV.1073  # needs an approved package baseline kept between runs; the health check is a point-in-time read
