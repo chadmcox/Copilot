@@ -104,6 +104,8 @@ th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacin
 td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
 tr:last-child td { border-bottom: 0; }
 td.fix { color: var(--muted); }
+button.drill { border: 0; background: none; padding: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+tr.instance td { font-size: 13px; background: var(--info-soft); }
 .sev { display: inline-flex; align-items: center; gap: 6px; font-weight: 650; color: var(--f); white-space: nowrap; }
 .sev::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
 .sev.High { --f: var(--high); } .sev.Medium { --f: var(--medium); } .sev.Low { --f: var(--low); } .sev.Info { --f: var(--info); }
@@ -177,7 +179,7 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12px; }
   var subject = data.subjectLabel || "Policy";
   var findings = (data.findings || []).slice().sort(function (a, b) { return order.indexOf(a.severity) - order.indexOf(b.severity); });
   var cards = (data.scorecard || []).slice().sort(function (a, b) { return a.score - b.score; });
-  var state = { sev: "All", subj: null, q: "" };
+  var state = { sev: "All", subj: null, q: "", open: {} };
 
   function el(tag, attrs, kids) {
     var n = document.createElement(tag);
@@ -272,7 +274,7 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12px; }
   app.appendChild(toolbar);
   var tbody = el("tbody");
   app.appendChild(el("div", { class: "tablewrap" }, [el("table", {}, [
-    el("thead", {}, [el("tr", {}, ["Severity", subject, "Area", "Who or what", "What's wrong", "Fix"].map(function (h) { return el("th", { text: h }); }))]), tbody])]));
+    el("thead", {}, [el("tr", {}, ["Severity", subject, "Area", "What's wrong", "Instances", "Fix"].map(function (h) { return el("th", { text: h }); }))]), tbody])]));
 
   function visible() {
     return findings.filter(function (f) {
@@ -282,16 +284,41 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12px; }
       return true;
     });
   }
-  function render() {
-    var rows = visible();
-    tbody.textContent = "";
+  // One row per check. Names and counts inside a check's text don't split it into separate rows.
+  function checkType(check) {
+    return String(check || "").replace(/(^|\s)'[^']*'(?=[\s.,;:)]|$)/g, "$1'\u2026'").replace(/: .*$/, ": \u2026").replace(/\d+/g, "N");
+  }
+  function grouped(rows) {
+    var byKey = new Map();
     rows.forEach(function (f) {
-      tbody.appendChild(el("tr", {}, [el("td", {}, [el("span", { class: "sev " + f.severity, text: f.severity })]),
-        el("td", { text: f.subject || "" }), el("td", { text: f.area || "" }), el("td", { text: f.target || "" }),
-        el("td", { text: f.check || "" }), el("td", { class: "fix", text: f.fix || "" })]));
+      var key = [f.severity, f.subject, f.area, checkType(f.check)].join("|");
+      if (!byKey.has(key)) byKey.set(key, []);
+      byKey.get(key).push(f);
+    });
+    return Array.from(byKey, function (e) { return { key: e[0], items: e[1] }; }).sort(function (a, b) {
+      return order.indexOf(a.items[0].severity) - order.indexOf(b.items[0].severity) || b.items.length - a.items.length;
+    });
+  }
+  function same(items, k) { return items.every(function (f) { return f[k] === items[0][k]; }); }
+  function render() {
+    var rows = visible(), groups = grouped(rows);
+    tbody.textContent = "";
+    groups.forEach(function (g) {
+      var f = g.items[0], open = !!state.open[g.key];
+      var title = same(g.items, "check") ? f.check || "" : checkType(f.check);
+      var toggle = el("button", { class: "drill", type: "button", "aria-expanded": String(open), text: (open ? "\u25BE " : "\u25B8 ") + title,
+        onclick: function () { state.open[g.key] = !open; render(); } });
+      tbody.appendChild(el("tr", { class: "group" }, [el("td", {}, [el("span", { class: "sev " + f.severity, text: f.severity })]),
+        el("td", { text: f.subject || "" }), el("td", { text: f.area || "" }), el("td", {}, [toggle]), el("td", { text: String(g.items.length) }),
+        el("td", { class: "fix", text: same(g.items, "fix") ? f.fix || "" : "Varies. Open to see each one." })]));
+      if (!open) return;
+      g.items.forEach(function (i) {
+        tbody.appendChild(el("tr", { class: "instance" }, [el("td"), el("td", { colspan: "2", text: i.target || "" }),
+          el("td", { colspan: "2", text: i.check || "" }), el("td", { class: "fix", text: i.fix || "" })]));
+      });
     });
     if (!rows.length) tbody.appendChild(el("tr", {}, [el("td", { colspan: "6", class: "empty", text: findings.length ? "No findings match this filter." : "No findings. Nice work." })]));
-    document.getElementById("fcount").textContent = rows.length + " of " + findings.length + (state.subj ? " · " + state.subj : "");
+    document.getElementById("fcount").textContent = groups.length + " checks \u00B7 " + rows.length + " of " + findings.length + " instances" + (state.subj ? " · " + state.subj : "");
     Array.prototype.forEach.call(toolbar.querySelectorAll(".chip"), function (b) { b.setAttribute("aria-pressed", String(b.dataset.sev === state.sev)); });
     Array.prototype.forEach.call(cardWrap.children, function (c) { c.classList.toggle("on", c.dataset.name === state.subj); });
   }
@@ -323,6 +350,9 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12px; }
   }
   app.appendChild(el("footer", { text: "Read-only check. This report names people; share it only with the people who need it." }));
   render();
+  // Printing shows every instance.
+  window.addEventListener("beforeprint", function () { grouped(visible()).forEach(function (g) { state.open[g.key] = true; }); render(); });
+
 
   var themeBtn = document.getElementById("theme");
   themeBtn.addEventListener("click", function () {

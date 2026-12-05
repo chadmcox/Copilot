@@ -125,7 +125,6 @@ fails, stop and tell the user the connector can't read the tenant, with the erro
 | Conditional Access | `GET /beta/identity/conditionalAccess/policies?$select=displayName,state,conditions,grantControls` |
 | AI administration roles | `GET /beta/roleManagement/directory/roleAssignmentScheduleInstances?$filter=roleDefinitionId eq '{id}'&$expand=principal` for AI Administrator (d2562ede-74db-457e-a7b6-544e236ebb61), Agent ID Administrator (db506228-d27e-4b7d-95e5-295956d6615f) and Agent Registry Administrator (6b942400-691f-4bf0-9d12-d8a254a2baf5). RoleAssignmentSchedule.Read.Directory, Security Reader. If it returns 403, say the role check was skipped |
 | Copilot web search | `GET /beta/copilot/admin/policySettings/microsoft.copilot.allowwebsearch` (CopilotPolicySettings.Read, delegated only). If it returns 403 or isn't readable through the IT Admins MCP, put it on the manual checklist |
-| Copilot agent adoption (last 90 days) | `GET /beta/copilot/reports/getMicrosoft365CopilotUsageUserDetail(period='D90')`. Find the agent activity date column by name (it varies by tenant/version) rather than assuming one; count users active on an agent in the last 90 days against the total rows |
 | Agents without Agent ID | `GET /beta/servicePrincipals?$filter=tags/any(t:t eq 'AgentCreatedBy:CopilotStudio')&$select=id,appId,displayName,accountEnabled,tags,createdDateTime`, then the same for `AgenticApp`, `AIAgentBuilder` and `AgenticInstance`, and `tags/any(t:startswith(t,'power-virtual-agents-'))`. Leave out IDs that are agent identities or blueprint principals. Then owners and last sign-in as above |
 
 Not readable through the IT Admins MCP: the agent attestation date (`.../lifecycle` returns 403),
@@ -170,8 +169,7 @@ document instead**, even a short one. If you can't read the template, say so and
      `subjectLabel`: "Area"; `areaLabel`: "Category"; `sample`: false.
    - `funnelTitle`: "Well-governed agent identities: {percent}%", and `funnel`: the five steps,
      each `{ "label", "count", "note" }`.
-   - `scorecard`: one entry per area (Agents, Tools, Agent identities, Blueprints, Tenant, Copilot
-     adoption when you have the usage report, and Discovered agents, Agents without Agent ID and
+   - `scorecard`: one entry per area (Agents, Tools, Agent identities, Blueprints, Tenant, and Discovered agents, Agents without Agent ID and
      Connectors when you have data for them): `name`, `score`, `rating`, `high`, `medium`, `low`, `info`, and
      `detail` ("12 items checked").
    - `findings`: one entry per finding: `subject` (the area), `area` (the category), `severity`,

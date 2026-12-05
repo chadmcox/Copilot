@@ -1,5 +1,5 @@
 <#PSScriptInfo
-.VERSION 2026.11
+.VERSION 2026.12
 .GUID e67ca9ab-061f-4c62-b8ea-59d9c024d1b6
 .AUTHOR Chad Cox
     https://blogs.technet.microsoft.com/chadcox/
@@ -72,9 +72,6 @@ url: Best practices for Microsoft Entra Agent ID - https://learn.microsoft.com/e
       - Agents without Agent ID: older Copilot Studio agents that run as classic
         service principals (tags AgentCreatedBy:CopilotStudio, AgenticApp, AIAgentBuilder,
         AgenticInstance, power-virtual-agents-*), not as Entra agent identities.
-      - Copilot agent adoption: agents are in the catalog, but almost no licensed Microsoft 365
-        Copilot user has used one in the last 90 days (the Copilot usage report). Use -SkipCopilotUsage
-        without Reports Reader, or if the tenant has no Microsoft 365 Copilot licenses.
 
     Scores: every item starts at 100 (High -25, Medium -10, Low -3). Each area's score is the
     average of its items. Green 80+, Amber 50-79, Red under 50.
@@ -89,21 +86,19 @@ url: Best practices for Microsoft Entra Agent ID - https://learn.microsoft.com/e
     Permissions (delegated): CopilotPackages.Read.All (Agent 365 license, AI Administrator),
     Application.Read.All, AgentIdentityBlueprint.Read.All, AuditLog.Read.All (sign-ins),
     User.Read.All, Group.Read.All, Policy.Read.All (Conditional Access), ThreatHunting.Read.All
-    (Defender advanced hunting; Security Reader role), Reports.Read.All (Microsoft 365 Copilot
-    usage report; Reports Reader role), ExternalConnection.Read.All (synced Copilot connectors;
+    (Defender advanced hunting; Security Reader role), ExternalConnection.Read.All (synced Copilot connectors;
     AI Administrator), IdentityRiskyAgent.Read.All (Identity Protection for agents; Security
     Reader), RoleAssignmentSchedule.Read.Directory (AI administration roles; Security Reader),
     CopilotPolicySettings.Read (Copilot web search; AI Administrator). Use -SkipDefender without
     Defender, -SkipRiskyAgents without Identity Protection for agents, -SkipAiAdminRoles without
-    RoleAssignmentSchedule.Read.Directory, -SkipCopilotSettings without CopilotPolicySettings.Read,
-    -SkipCopilotUsage without Reports Reader or Microsoft 365 Copilot licenses, -SkipConnectors
+    RoleAssignmentSchedule.Read.Directory, -SkipCopilotSettings without CopilotPolicySettings.Read, -SkipConnectors
     without access to Copilot connectors.
 
 .EXAMPLE
     .\Get-AgentToolsHealth.ps1
     .\Get-AgentToolsHealth.ps1 -StaleDays 60
     .\Get-AgentToolsHealth.ps1 -PackagesOnly
-    .\Get-AgentToolsHealth.ps1 -SkipPackages -SkipDefender -SkipCopilotUsage -SkipConnectors -SkipRiskyAgents -SkipAiAdminRoles -SkipCopilotSettings
+    .\Get-AgentToolsHealth.ps1 -SkipPackages -SkipDefender -SkipConnectors -SkipRiskyAgents -SkipAiAdminRoles -SkipCopilotSettings
 #>
 [CmdletBinding()]
 param(
@@ -113,7 +108,6 @@ param(
     [switch]$PackagesOnly,
     [switch]$SkipPackages,
     [switch]$SkipDefender,
-    [switch]$SkipCopilotUsage,
     [switch]$SkipConnectors,
     [switch]$SkipRiskyAgents,
     [switch]$SkipAiAdminRoles,
@@ -142,7 +136,6 @@ $scopes = @(
     if (-not $PackagesOnly) { "Application.Read.All", "AgentIdentity.Read.All", "AgentIdentityBlueprint.Read.All", "AgentIdentityBlueprintPrincipal.Read.All", "AuditLog.Read.All", "User.Read.All", "Group.Read.All", "Policy.Read.All" }
     if ($PackagesOnly)      { "Group.Read.All" }
     if (-not $SkipDefender) { "ThreatHunting.Read.All" }
-    if (-not $PackagesOnly -and -not $SkipCopilotUsage) { "Reports.Read.All" }
     if (-not $SkipConnectors) { "ExternalConnection.Read.All" }
     if (-not $PackagesOnly -and -not $SkipRiskyAgents) { "IdentityRiskyAgent.Read.All" }
     if (-not $PackagesOnly -and -not $SkipAiAdminRoles) { "RoleAssignmentSchedule.Read.Directory" }
@@ -255,7 +248,7 @@ function Get-Reference([string]$Check) {
         'Local AI agent'                                         { "CIS 2.1, 2.3, 2.5 | CISA: design and configuration"; break }
         'MCP server without TLS'                                 { "CIS 3.10 | CISA: design and configuration"; break }
         'external MCP server'                                    { "CIS 2.5, 15.1 | CISA: design and configuration"; break }
-        'MCP server has no authentication|declare authentication|static secret' { "CIS 4.1, 6.7 | CISA: design and configuration"; break }
+        'MCP server has no authentication|declare authentication|static secret|ConnectionVault' { "CIS 4.1, 6.7 | CISA: design and configuration"; break }
         'instruction-like text|behavior annotations'             { "CIS 2.5, 16.1 | CISA: behavioral"; break }
         'MCP tool'                                               { "CIS 3.3, 6.1 | CISA: privilege, behavioral"; break }
         'through PIM|guest or a non-human|holders \(more than'   { "CIS 5.4, 6.8 | CISA: privilege"; break }
@@ -277,7 +270,7 @@ function Get-Reference([string]$Check) {
         'Available to all|Installed for the entire|directly, not through a group|available to all users|no longer exists' { "CIS 6.1, 6.8 | CISA: privilege"; break }
         "^Group '"                                               { "CIS 6.1 | CISA: accountability"; break }
         'Unclear name|description'                               { "CIS 2.1, 5.5 | CISA: accountability"; break }
-        'Not used|No sign-in|No active agents|used an agent in the last'   { "CIS 5.3, 6.2 | CISA: accountability"; break }
+        'Not used|No sign-in|No active agents'   { "CIS 5.3, 6.2 | CISA: accountability"; break }
         'pending'                                                { "CIS 6.1"; break }
         default                                                  { "" }
     }
@@ -354,6 +347,15 @@ function Get-SchemeHost([string]$Url) {
     if ($uri -and $uri.IsAbsoluteUri) { "$($uri.Scheme)://$($uri.Authority)" } else { "(unreadable URL)" }
 }
 
+# Every catalog package. An unfiltered list returns only titles that contain an agent, so MCP servers,
+# connectors and skills that ship without an agent need a second call filtered on the tool element
+# types. The two lists overlap, so keep each package once.
+function Get-CatalogPackage {
+    $toolFilter = [uri]::EscapeDataString("elementTypes/any(e:e eq 'AgentConnectors' or e eq 'AgentSkills')")
+    @(Get-GraphAll "$graph/copilot/admin/catalog/packages") + @(Get-GraphAll "$graph/copilot/admin/catalog/packages?`$filter=$toolFilter") |
+        Where-Object { $_ } | Sort-Object id -Unique
+}
+
 # One row per package, with the detail call's usage and access fields. This is Packages.csv.
 # mcpServers: scheme://host;... mcpAuth: scheme://host=authorization type;... (Unspecified when there's
 # none). mcpRiskyTools: tools whose annotations set destructiveHint or openWorldHint. mcpSteeringTools:
@@ -424,7 +426,10 @@ function Test-Package($P, $ActivityByKey) {
             # by the platform, so only a custom or external package is flagged, and at Medium.
             if ($auth -eq "None") { New-Finding $area $name "High" "MCP server has no authentication: $server" "Require OAuth (Microsoft Entra ID) on the server, or remove it" }
             elseif ($auth -eq "Unspecified" -and $custom) { New-Finding $area $name "Medium" "MCP server doesn't declare authentication: $server" "Confirm how it authenticates, and require OAuth if it doesn't" }
-            elseif ($auth -in "ApiKeyPluginVault", "AzureKeyVault", "ConnectionVault") { New-Finding $area $name "Medium" "MCP server uses a static secret ($auth), not OAuth: $server" "Move it to OAuth so access follows the user, and rotate the secret until then" }
+            elseif ($auth -in "ApiKeyPluginVault", "AzureKeyVault") { New-Finding $area $name "Medium" "MCP server uses a static secret ($auth), not OAuth: $server" "Move it to OAuth so access follows the user, and rotate the secret until then" }
+            # ConnectionVault (developer preview) is a connection referenced by ID. That doesn't show a static
+            # secret, so it's listed for review and doesn't lower the score.
+            elseif ($auth -eq "ConnectionVault") { New-Finding $area $name "Info" "MCP server uses a ConnectionVault connection (developer preview): $server" "No action needed unless you know the connection holds a static secret" }
         }
         if ($everyone -and $P.mcpRiskyTools) {
             New-Finding $area $name "High" "MCP tool(s) that change data or reach outside sources, in a package available to everyone: $($P.mcpRiskyTools -replace ';', ', ')" "Limit the package to a group that needs these tools, or remove the tools"
@@ -432,7 +437,7 @@ function Test-Package($P, $ActivityByKey) {
         if ($P.mcpSteeringTools) {
             New-Finding $area $name "Medium" "MCP tool description has instruction-like text aimed at the model: $($P.mcpSteeringTools -replace ';', ', ')" "Review the tool with its publisher, and block the package until its description only describes the tool"
         }
-        if ($P.mcpUnannotatedTools) {
+        if ($custom -and $P.mcpUnannotatedTools) {
             New-Finding $area $name "Low" "MCP tool(s) with no behavior annotations: $($P.mcpUnannotatedTools -replace ';', ', ')" "Ask the publisher to set readOnlyHint, destructiveHint, idempotentHint and openWorldHint so you can tell what each tool does"
         }
         # Microsoft's own packages are theirs to describe and roll out, like the name and description checks.
@@ -464,7 +469,9 @@ function Test-Package($P, $ActivityByKey) {
     $defenderLast = @($P.id, $P.appId, $P.manifestId, $P.assetId, $P.agentIdentityId) | Where-Object { $_ -and $ActivityByKey["$_"] } | ForEach-Object { $ActivityByKey["$_"] } | Sort-Object -Descending | Select-Object -First 1
     $lastUsed = @($P.lastUsedDateTime, $defenderLast) | Where-Object { $_ } | Sort-Object -Descending | Select-Object -First 1
     # Only packages people can reach: one that's blocked or available to no one has nothing to block.
-    if ($custom -and $reachable -and -not ($P.activeUsers30d -gt 0) -and (-not $lastUsed -or $lastUsed -lt $cutoff) -and $P.lastModifiedDateTime -lt $cutoff) {
+    # No activeUsers and no last-used date means there's no usage data, which isn't the same as no use.
+    $hasUsage = "$($P.activeUsers30d)" -ne "" -or $lastUsed
+    if ($custom -and $reachable -and $hasUsage -and -not ($P.activeUsers30d -gt 0) -and (-not $lastUsed -or $lastUsed -lt $cutoff) -and $P.lastModifiedDateTime -lt $cutoff) {
         New-Finding $area $name "Medium" "Not used in $StaleDays days" "Block it, or run Agent and Tools Cleanup"
     }
 }
@@ -632,32 +639,6 @@ function Test-ForeignBlueprint($Principals, [string]$TenantId) {
     }
     $Principals | Where-Object { $_.appOwnerOrganizationId -and $_.appOwnerOrganizationId -ne $TenantId -and $_.appOwnerOrganizationId -notin $microsoftTenantIds -and -not $_.verifiedPublisher.verifiedPublisherId } | ForEach-Object {
         New-Finding "Blueprints" "$($_.displayName) (other publisher)" "Medium" "Blueprint from another organization with no verified publisher" "Confirm who publishes it and that you approved it; remove its consent if you didn't"
-    }
-}
-
-# ---------------------------------------------------------------------------
-# Copilot agent adoption (Microsoft 365 Copilot usage report)
-# ---------------------------------------------------------------------------
-
-# Reads the last 90 days of the Copilot usage report. The column name for an agent's last activity
-# date isn't confirmed in Microsoft's docs (only the report's column header text is), so this finds
-# it by matching property names instead of a hard-coded name, and returns nothing if it can't.
-# Uses Get-GraphAll (not Get-GraphOptional) so a 403 or other failure reaches the caller instead of
-# being swallowed, and reads every page instead of just the first.
-function Get-CopilotAgentUsage {
-    $rows = @(Get-GraphAll "$graph/copilot/reports/getMicrosoft365CopilotUsageUserDetail(period='D90')")
-    if (-not $rows) { return }
-    $agentProp = ($rows | Select-Object -First 1).psobject.Properties.Name | Where-Object { $_ -match "Agent" -and $_ -match "Activity|LastActiv" } | Select-Object -First 1
-    if (-not $agentProp) { Write-Warning "Couldn't find a Copilot agent activity column in the usage report; skipping Copilot agent adoption."; return }
-    $rows | Select-Object -First 1 @{ n = "Total"; e = { $rows.Count } },
-        @{ n = "AgentActiveCount"; e = { @($rows | Where-Object { $_.$agentProp -and (ConvertTo-Utc $_.$agentProp) -ge $now.AddDays(-90) }).Count } }
-}
-
-function Test-CopilotAgentUsage($Usage, [int]$AgentCount) {
-    if (-not $Usage -or -not $AgentCount -or $Usage.Total -lt 20) { return }   # too few licensed users to judge adoption
-    $percent = [math]::Round(100 * $Usage.AgentActiveCount / $Usage.Total, 1)
-    if ($percent -lt 5) {
-        New-Finding "Copilot adoption" "Copilot agent adoption" "Low" "$AgentCount agent(s) in the catalog, but only $($Usage.AgentActiveCount) of $($Usage.Total) licensed Microsoft 365 Copilot users ($percent%) used an agent in the last 90 days (Copilot usage report)" "Check that agents are pinned and discoverable, and that people know they exist; recheck after any awareness push"
     }
 }
 
@@ -848,7 +829,8 @@ function Test-DefenderAgent($Agents, $RegistryKeys, [bool]$HaveRegistry, $Column
         $vendorStore = $_.Platform -eq "Other" -and -not ($_.OwnerCount -gt 0) -and -not $_.SourceAgentId
         $inRegistry = [bool](@($_.AgentId, $_.SourceAgentId, $_.EntraAgentId) | Where-Object { $_ -and $RegistryKeys["$_"] })
         if ($matchRegistry -and -not $inRegistry) {
-            New-Finding "Discovered agents" $name "Medium" "Found by Defender, but not in the Agent 365 registry" "Add it to the registry (registry sync) with an owner, or remove it"
+            # Store agents are often in the catalog under an ID that doesn't match, so they're counted once below.
+            if (-not $vendorStore) { New-Finding "Discovered agents" $name "Medium" "Found by Defender, but not in the Agent 365 registry" "Add it to the registry (registry sync) with an owner, or remove it" }
             if ("$($_.Availability)" -match "all") { New-Finding "Discovered agents" $name "High" "Not in the registry, and available to all users" "Limit it to a group, then register it" }
             if ($noOwner) { New-Finding "Discovered agents" $name "Medium" "Not in the registry, and no owner" "Find who built it and make them the owner, or remove it" }
         }
@@ -866,6 +848,9 @@ function Test-DefenderAgent($Agents, $RegistryKeys, [bool]$HaveRegistry, $Column
         if ($_.PublishedStatus -eq "Published" -and $_.McpAlwaysAllow) { New-Finding "Discovered agents" $name "Medium" "Published, and an MCP server runs its tools without asking the user: $($_.McpAlwaysAllow)" "In Copilot Studio, open the agent's Tools, require confirmation before the server's tools run, then republish" }
         if (-not $vendorStore) { Test-DefenderRisk $name $_.RiskIndicators }
     }
+    $unmatchedStore = @($cloud | Where-Object { $matchRegistry -and $_.Platform -eq "Other" -and -not ($_.OwnerCount -gt 0) -and -not $_.SourceAgentId -and
+        -not (@($_.AgentId, $_.EntraAgentId) | Where-Object { $_ -and $RegistryKeys["$_"] }) }).Count
+    if ($unmatchedStore) { New-Finding "Discovered agents" "Defender inventory" "Info" "$unmatchedStore Microsoft 365 agent store agent(s) couldn't be matched to the registry by ID" "Compare DefenderAgents.csv with Packages.csv if you need to confirm they're in the registry" }
     # Local AI agents (coding assistants and the like) seen on devices: one finding per agent name.
     # Each AgentsInfo row for a local agent is one installation (one agent, device and account).
     $Agents | Where-Object { $_.Platform -eq "LocalAgents" -and $_.LifecycleStatus -ne "Uninstalled" } | Group-Object AgentName | ForEach-Object {
@@ -963,7 +948,7 @@ New-Item -ItemType Directory -Path $OutputFolder -Force | Out-Null
 $packages = @()
 if (-not $SkipPackages) {
     Write-Host "Reading the Agent 365 catalog (one detail call per package)..."
-    try { $packages = @(Get-GraphAll "$graph/copilot/admin/catalog/packages" | Get-PackageRow) }
+    try { $packages = @(Get-CatalogPackage | Get-PackageRow) }
     catch { Write-Warning "Couldn't read the Agent 365 catalog. It needs an Agent 365 license and the AI Administrator role. Run with -SkipPackages to skip it. $($_.Exception.Message)" }
     $packages | Export-Csv (Join-Path $OutputFolder "Packages.csv") -NoTypeInformation -Encoding UTF8
 }
@@ -996,13 +981,6 @@ if ($PackagesOnly) {
     Write-Host "Saved $($saved -join ', ') to $OutputFolder. Attach them in Copilot Cowork with the prompt in the Cowork folder of this repo."
     return
 }
-$copilotUsage = $null
-if (-not $SkipCopilotUsage) {
-    Write-Host "Reading the Microsoft 365 Copilot usage report (last 90 days)..."
-    try { $copilotUsage = Get-CopilotAgentUsage }
-    catch { Write-Warning "Couldn't read the Copilot usage report. It needs Reports.Read.All and the Reports Reader role. Run with -SkipCopilotUsage to skip it. $($_.Exception.Message)" }
-}
-
 Write-Host "Reading agent identities, blueprints and sign-in activity..."
 $signIns = @{}
 Get-GraphAllOptional "$graph/reports/servicePrincipalSignInActivities" | Where-Object appId | ForEach-Object { $signIns[$_.appId] = $_.lastSignInActivity.lastSignInDateTime }
@@ -1057,7 +1035,6 @@ $findings = @(
     Test-Tenant
     $aiRoleFindings
     $webSearchFindings
-    if ($copilotUsage) { Test-CopilotAgentUsage $copilotUsage @($packages | Where-Object kind -eq "Agent").Count }
     if ($haveDefender) { Test-DefenderAgent $defenderAgents (Get-RegistryKey $packages) ([bool]$packages) $defenderColumns }
     $classicAgents | ForEach-Object { Test-ClassicAgent $_ $signIns }
     $tenantId = (Get-MgContext).TenantId
@@ -1092,7 +1069,6 @@ $areas = @(
     "Agent identities" | Select-Object @{ n = "Name"; e = { $_ } }, @{ n = "Items"; e = { @($identities | ForEach-Object displayName) } }
     "Blueprints"       | Select-Object @{ n = "Name"; e = { $_ } }, @{ n = "Items"; e = { @($blueprints | ForEach-Object displayName) + @($findings | Where-Object { $_.Area -eq "Blueprints" -and $_.Item -like "* (other publisher)" } | ForEach-Object Item | Sort-Object -Unique) } }
     "Tenant"           | Select-Object @{ n = "Name"; e = { $_ } }, @{ n = "Items"; e = { @("Conditional Access"; if ($haveAiRoles) { $aiAdminRoles.Values }; if ($haveWebSearch) { "Copilot web search" }) } }
-    "Copilot adoption" | Select-Object @{ n = "Name"; e = { $_ } }, @{ n = "Items"; e = { @(if ($copilotUsage) { "Copilot agent adoption" }) } }
     if ($haveDefender) {
         "Discovered agents" | Select-Object @{ n = "Name"; e = { $_ } }, @{ n = "Items"; e = { @(
             $defenderAgents | Where-Object { $_.Platform -ne "LocalAgents" -and $_.LifecycleStatus -ne "Uninstalled" } | ForEach-Object { if ($_.AgentName) { "$($_.AgentName) ($($_.Platform))" } else { "$($_.AgentId) ($($_.Platform))" } }
@@ -1118,7 +1094,7 @@ Use the attached Packages.csv for agents and tools (including the mcpServers, mc
 This is read-only. Don't change anything in the tenant, and don't send any email or Teams message.
 
 Apply the agent-tools-health rules and give me:
-1. A scorecard: one row per area (Agents, Tools, Agent identities, Blueprints, Tenant, Copilot adoption, Discovered agents, Agents without Agent ID, Connectors) with a score out of 100 and Green 80+, Amber 50-79, Red under 50.
+1. A scorecard: one row per area (Agents, Tools, Agent identities, Blueprints, Tenant, Discovered agents, Agents without Agent ID, Connectors) with a score out of 100 and Green 80+, Amber 50-79, Red under 50.
 2. A findings table sorted High, Medium, Low, with the item, what's wrong and the fix.
 3. The top 3 fixes to do first.
 4. The well-governed funnel for agent identities: with an active sponsor, a clear name, least privilege, in use.
@@ -1158,13 +1134,15 @@ function New-HtmlReport([string]$Template, [string]$Path) {
         manualChecks = @(
                           "Entra > Entra ID > Users > User settings: Users can register agent identity blueprints (docs: Users can create agent blueprints) is No."
                           "Entra > ID Governance > Lifecycle Workflows > Lifecycle Policies > Agent ID (Preview): the default inactivity policy is on."
-                          "Microsoft 365 admin center > Agents > Settings > Agent and plugin access: Allow agents and plugins built by external publishers is off, or reviewed."
+                          "Microsoft 365 admin center > Agents > Settings > Agent and plugin access: Allow agents and plugins built by external publishers is off, or reviewed. Allow agents and plugins built by Microsoft is a decision too: Microsoft-built federated connectors (for example HubSpot or Confluence) are on by default and reach outside services. (Not in Graph.)"
+                          "Microsoft 365 admin center > Agents > Settings > User access: Specific users or groups (your Copilot users), not All users. It's the ceiling for every agent, plugin and connector. (Not in Graph.)"
+                          "Copilot > Connectors > Your connections: each federated connector you don't need is disabled, and the rest are staged to the groups that need them. (Not in Graph.)"
                           "Microsoft 365 admin center > Agents > Settings > Sharing: Specific users, not All users (applies to Agent Builder agents only)."
-                          "Agents > Tools > Registry: standalone MCP servers and skills (no API) have clear names, owners and group-scoped availability."
+                          "Agents > Tools > Registry: high-risk tools (write, delete, payments) are turned off on MCP servers that support per-tool control."
                           "Copilot > Connectors > Your connections: each synced connector is rolled out to the right people, and none is set so every user sees all content (rollout audience and item access aren't in Graph)."
                           "Sponsors attested each agent in the last 12 months (access review or attestation).")
         graphCalls   = @(
-                          "GET /beta/copilot/admin/catalog/packages (+ /{id} for each, including elementDetails for MCP servers)"
+                          "GET /beta/copilot/admin/catalog/packages, and again filtered on AgentConnectors or AgentSkills for standalone tools (+ /{id} for each, including elementDetails for MCP servers)"
                           "GET /beta/external/connections (+ GET /beta/servicePrincipals?`$filter=appId eq '{id}' for each authorized app)"
                           "GET /beta/servicePrincipals/microsoft.graph.agentIdentity?`$expand=sponsors (+ owners, appRoleAssignments)"
                           "GET /beta/oauth2PermissionGrants?`$filter=clientId eq '{id}' (consentType Principal = a person consented for themselves)"
@@ -1177,7 +1155,6 @@ function New-HtmlReport([string]$Template, [string]$Path) {
                           "GET /beta/identity/conditionalAccess/policies"
                           "GET /beta/roleManagement/directory/roleAssignmentScheduleInstances?`$filter=roleDefinitionId eq '{AI role}'&`$expand=principal"
                           "GET /beta/copilot/admin/policySettings/microsoft.copilot.allowwebsearch"
-                          "GET /beta/copilot/reports/getMicrosoft365CopilotUsageUserDetail(period='D90') (Copilot agent adoption)"
                           "GET /beta/servicePrincipals?`$filter=tags/any(t:t eq 'AgentCreatedBy:CopilotStudio') (and AgenticApp, AIAgentBuilder, AgenticInstance, power-virtual-agents-*)"
                           "POST /beta/security/runHuntingQuery: AgentsInfo | summarize arg_max(Timestamp, *) by AgentId (MCP servers, skills, tools)"
                           "POST /beta/security/runHuntingQuery: CloudAppEvents | where ActionType in (InvokeAgent, ExecuteTool...) | summarize max(Timestamp) by agent appId (TargetAgentId or AgentId)")
@@ -1187,11 +1164,11 @@ function New-HtmlReport([string]$Template, [string]$Path) {
                           "Agents and tools from Microsoft or a third-party publisher, and blueprints from other publishers, aren't checked for names, descriptions or Agent ID. Usage and skill checks only cover packages people can reach."
                           if ($SkipPackages -or -not $packages) { "Agents and tools weren't checked: the Agent 365 catalog wasn't read." }
                           if (-not $haveDefender) { "Discovered agents weren't checked: the Defender hunting query didn't run (needs ThreatHunting.Read.All and Security Reader)." }
-                          if ($SkipCopilotUsage -or -not $copilotUsage) { "Copilot agent adoption wasn't checked: the Copilot usage report wasn't read, or didn't have an agent activity column." }
                           if (-not $haveRiskyAgents) { "Risky agents weren't checked: -SkipRiskyAgents, or Identity Protection for agents couldn't be read (needs IdentityRiskyAgent.Read.All and Security Reader)." }
                           if (-not $haveAiRoles) { "AI administration roles weren't checked: -SkipAiAdminRoles, or role assignments couldn't be read (needs RoleAssignmentSchedule.Read.Directory and Security Reader)." }
                           if (-not $haveWebSearch) { "Copilot web search wasn't checked: -SkipCopilotSettings, or the setting couldn't be read (needs CopilotPolicySettings.Read)." }
                           if (-not $haveConnectors) { "Synced Copilot connectors weren't checked: -SkipConnectors, or external connections couldn't be read (needs ExternalConnection.Read.All)." }
+                          if ($packages | Where-Object { "$($_.activeUsers30d)" -eq "" -and -not $_.lastUsedDateTime }) { "Some packages return no usage data (no active users or last-used date), so they're only called unused when Defender shows when they were last used." }
                           "Access and MCP checks skip packages users can't reach: blocked, or available to no one."
                           if ($haveDefender -and -not $packages) { "The Agent 365 registry wasn't read, so Defender's AgentsInfo inventory was used as the agent list." }
                           if (-not $signIns.Count) { "Sign-in activity wasn't available, so stale checks on identities and blueprints are incomplete." })
