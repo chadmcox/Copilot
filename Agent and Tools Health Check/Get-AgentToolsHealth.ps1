@@ -829,7 +829,8 @@ function Test-DefenderAgent($Agents, $RegistryKeys, [bool]$HaveRegistry, $Column
         $vendorStore = $_.Platform -eq "Other" -and -not ($_.OwnerCount -gt 0) -and -not $_.SourceAgentId
         $inRegistry = [bool](@($_.AgentId, $_.SourceAgentId, $_.EntraAgentId) | Where-Object { $_ -and $RegistryKeys["$_"] })
         if ($matchRegistry -and -not $inRegistry) {
-            New-Finding "Discovered agents" $name "Medium" "Found by Defender, but not in the Agent 365 registry" "Add it to the registry (registry sync) with an owner, or remove it"
+            # Store agents are often in the catalog under an ID that doesn't match, so they're counted once below.
+            if (-not $vendorStore) { New-Finding "Discovered agents" $name "Medium" "Found by Defender, but not in the Agent 365 registry" "Add it to the registry (registry sync) with an owner, or remove it" }
             if ("$($_.Availability)" -match "all") { New-Finding "Discovered agents" $name "High" "Not in the registry, and available to all users" "Limit it to a group, then register it" }
             if ($noOwner) { New-Finding "Discovered agents" $name "Medium" "Not in the registry, and no owner" "Find who built it and make them the owner, or remove it" }
         }
@@ -847,6 +848,9 @@ function Test-DefenderAgent($Agents, $RegistryKeys, [bool]$HaveRegistry, $Column
         if ($_.PublishedStatus -eq "Published" -and $_.McpAlwaysAllow) { New-Finding "Discovered agents" $name "Medium" "Published, and an MCP server runs its tools without asking the user: $($_.McpAlwaysAllow)" "In Copilot Studio, open the agent's Tools, require confirmation before the server's tools run, then republish" }
         if (-not $vendorStore) { Test-DefenderRisk $name $_.RiskIndicators }
     }
+    $unmatchedStore = @($cloud | Where-Object { $matchRegistry -and $_.Platform -eq "Other" -and -not ($_.OwnerCount -gt 0) -and -not $_.SourceAgentId -and
+        -not (@($_.AgentId, $_.EntraAgentId) | Where-Object { $_ -and $RegistryKeys["$_"] }) }).Count
+    if ($unmatchedStore) { New-Finding "Discovered agents" "Defender inventory" "Info" "$unmatchedStore Microsoft 365 agent store agent(s) couldn't be matched to the registry by ID" "Compare DefenderAgents.csv with Packages.csv if you need to confirm they're in the registry" }
     # Local AI agents (coding assistants and the like) seen on devices: one finding per agent name.
     # Each AgentsInfo row for a local agent is one installation (one agent, device and account).
     $Agents | Where-Object { $_.Platform -eq "LocalAgents" -and $_.LifecycleStatus -ne "Uninstalled" } | Group-Object AgentName | ForEach-Object {

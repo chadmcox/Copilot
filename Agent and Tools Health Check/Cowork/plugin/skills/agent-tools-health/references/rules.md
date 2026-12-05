@@ -107,7 +107,8 @@ Not every tenant's `AgentsInfo` has every documented column yet. A field that's 
 
 | Check | Severity | Category | Fix | Maester |
 | --- | --- | --- | --- | --- |
-| Cloud agent (Platform isn't `LocalAgents`) not in the registry | Medium | Inventory | Add it to the registry (registry sync) with an owner, or remove it | — |
+| Cloud agent (Platform isn't `LocalAgents`) not in the registry. Skip Microsoft 365 agent store agents (`Platform` is `Other`, no owners, blank `SourceAgentId`) | Medium | Inventory | Add it to the registry (registry sync) with an owner, or remove it | — |
+| Agent store agents (as above) that match no registry ID: one finding with the count, not one per agent. They're often in the catalog under a different ID | Info | Inventory | Compare DefenderAgents.csv with Packages.csv if you need to confirm they're in the registry | — |
 | Not in the registry, and `Availability` is all users | High | Inventory | Limit it to a group, then register it | — |
 | Not in the registry, and `OwnerCount` is 0 | Medium | Ownership | Find who built it and make them the owner, or remove it | — |
 | Cloud agent with no `EntraAgentId`. Skip vendor agents from the Microsoft 365 agent store: `Platform` is `Other`, `OwnerCount` is 0 and `SourceAgentId` is blank. They run inside Copilot and are governed in the catalog, and in one test tenant all 421 agents this check used to flag were of this kind | Medium | Identity | Find who owns it and whether its platform supports Agent ID; an agent identity adds a sponsor, Conditional Access and lifecycle controls | MP.AIGOV.1037 |
