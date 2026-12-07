@@ -1,6 +1,6 @@
 # Copilot Access Governance Guide
 
-Updated Dec 1, 2026 · @Chad Cox
+Updated Dec 7, 2026 · @Chad Cox
 
 This guide shows where to use each Copilot group. The scripts in this folder create the groups. You add each group to its admin center setting one time. After that, you add or remove people with access packages, not in the admin centers.
 
@@ -149,14 +149,14 @@ Copilot Platform Admin is made by `New-CopilotGroups.ps1`, gets its roles from `
 
 ## Do these first
 
-**At a glance, as of Nov 30, 2026:**
+**At a glance, as of Dec 7, 2026:**
 
-- **Overdue:** [1. Agent and plugin access](#1-check-agent-and-plugin-access-date-passed-do-it-now), [2. Advanced package uploads](#2-limit-who-can-upload-advanced-agent-and-plugin-packages), [3. Agent blueprints](#3-stop-every-user-from-creating-agent-blueprints-in-entra), [8. SharePoint](#8-sharepoint), [9. Agents that create their own identities](#9-find-agents-that-create-their-own-entra-agent-identities-date-passed-do-it-now), [10. App Builder retires today (Nov 30)](#10-tell-makers-to-move-apps-off-app-builder-by-nov-30-2026), [12. Work IQ transcript access (Nov 14, only if apps need it)](#12-turn-on-work-iq-transcript-access-if-apps-need-it-date-passed), [15. Opal spending policy](#15-give-opal-users-a-spending-policy-from-nov-9-2026), [16. Intelligent call delegation](#16-keep-intelligent-call-delegation-working-as-early-as-nov-17-2026), [17. Power Platform connectors for Cowork](#17-review-power-platform-connectors-for-cowork-by-mid-november)
-- **This week:** [21. In-app browsing: the device policies are out now (new)](#21-decide-on-in-app-browsing-in-the-copilot-desktop-app-by-jan-3-2027), [19. Autopilot (Frontier)](#19-turn-on-autopilot-for-a-small-group-frontier-from-nov-17-2026), [7. Copilot Code: Sandbox turns on by itself in late November](#7-set-the-copilot-code-controls-frontier), [6. Who can ask for Cowork, Code and Autopilot](#6-choose-who-can-ask-for-usage-based-billing-experiences-new-setting-mid-november), [11. Frontier members and the new Release preferences panel](#11-check-who-is-in-frontier-do-it-this-week), [20. Create Copilot Usage-Based Models Access before early December](#20-choose-who-can-keep-using-a-model-after-the-license-limit-december)
+- **Overdue:** [1. Agent and plugin access](#1-check-agent-and-plugin-access-date-passed-do-it-now), [2. Advanced package uploads](#2-limit-who-can-upload-advanced-agent-and-plugin-packages), [3. Agent blueprints](#3-stop-every-user-from-creating-agent-blueprints-in-entra), [8. SharePoint](#8-sharepoint), [9. Agents that create their own identities](#9-find-agents-that-create-their-own-entra-agent-identities-date-passed-do-it-now), [12. Work IQ transcript access (Nov 14, only if apps need it)](#12-turn-on-work-iq-transcript-access-if-apps-need-it-date-passed), [15. Opal spending policy](#15-give-opal-users-a-spending-policy-from-nov-9-2026), [16. Intelligent call delegation](#16-keep-intelligent-call-delegation-working-as-early-as-nov-17-2026), [17. Power Platform connectors for Cowork](#17-review-power-platform-connectors-for-cowork-by-mid-november)
+- **This week:** [Plugins now show in Copilot in Word and Excel (new)](#cowork-plugins): check **Available to** on each plugin (MC1578590), [21. In-app browsing: decide before January](#21-decide-on-in-app-browsing-in-the-copilot-desktop-app-by-jan-3-2027), [19. Autopilot (Frontier)](#19-turn-on-autopilot-for-a-small-group-frontier-from-nov-17-2026), [7. Copilot Code: Sandbox is now on and locked](#7-set-the-copilot-code-controls-frontier), [6. Who can ask for Cowork, Code and Autopilot](#6-choose-who-can-ask-for-usage-based-billing-experiences-new-setting-mid-november), [11. Frontier members and the new Release preferences panel](#11-check-who-is-in-frontier-do-it-this-week), [20. Create Copilot Usage-Based Models Access now (Frontier tenants get the service in early December)](#20-choose-who-can-keep-using-a-model-after-the-license-limit-december)
 - **Before mid-December:** [14. Copilot Studio spending (from Nov 20)](#14-decide-if-copilot-studio-spending-moves-to-cost-management-from-nov-20-2026), [18. Managed Runtime is GA: let shared apps run, and choose who builds apps](#18-decide-who-can-run-shared-apps-managed-runtime)
-- **No date, do once:** [4. Auto-apply new services](#4-turn-off-automatic-new-services-in-your-spending-policies), [5. Spending minimums](#5-check-your-spending-limits-meet-microsofts-new-minimums)
+- **No date, do once:** [4. Auto-apply new services](#4-turn-off-automatic-new-services-in-your-spending-policies), [5. Spending minimums](#5-check-your-spending-limits-meet-microsofts-new-minimums), [Brand kits: choose who can create and publish them (new, optional)](#brand-kits-optional-not-in-the-scripts)
 - **December:** [20. Usage-based models in Chat and Office (Frontier early Dec, everyone mid-Dec)](#20-choose-who-can-keep-using-a-model-after-the-license-limit-december), [13. Teams AI meeting policies](#13-get-ready-for-the-new-teams-ai-meeting-policies-december), [6. Custom "Learn more" link (mid-Dec)](#6-choose-who-can-ask-for-usage-based-billing-experiences-new-setting-mid-november), Copilot Studio agents on **GPT Chat Latest (October)** move to the November version on **Dec 23** (MC1566261, see the [Agent Delegation Guide](../Agents/readme.md)), scheduled prompts move to **Tasks → Scheduled**, old ones retire Dec 31 (MC1550533, see the [Agent Delegation Guide](../Agents/readme.md))
-- **January 2027:** [21. In-app browsing in the Copilot desktop app (decide by Jan 3)](#21-decide-on-in-app-browsing-in-the-copilot-desktop-app-by-jan-3-2027). At the end of January, Cowork, Code and Autopilot show for every Copilot user, and the old discovery setting retires. Step 6 must be done by then (MC1546354)
+- **January 2027:** [21. In-app browsing in the Copilot desktop app (decide by Jan 3)](#21-decide-on-in-app-browsing-in-the-copilot-desktop-app-by-jan-3-2027). Early January: you can no longer turn off the Copilot welcome emails when you assign licenses, so tell your help desk (MC1575964). By **Jan 15**: decide who can use the Power BI MCP server, or it turns on for everyone (MC1579699, see the [Agent Delegation Guide](../Agents/readme.md)). By **Jan 31**: keep Power Platform environments with agents from being cleaned up (MC1575771, see the [Agent Delegation Guide](../Agents/readme.md)). At the end of January, Cowork, Code and Autopilot show for every Copilot user, and the old discovery setting retires. Step 6 must be done by then (MC1546354)
 
 ### 1. Check Agent and plugin access (date passed, do it now)
 
@@ -256,7 +256,7 @@ Copilot Code started rolling out to Frontier tenants in late October 2026 (MC151
 
 **New on Nov 17, 2026 (MC1519871, updated):**
 
-- **Local Sandbox on Windows.** It limits the files and network that Code can reach on a person's PC. Today it's off and people can turn it on. **From late November 2026, it's on and people can't turn it off**, unless you set your own Sandbox policy. Leave it on. Only set a policy if you need it off for a few developers.
+- **Local Sandbox on Windows.** It limits the files and network that Code can reach on a person's PC. Today it's off and people can turn it on. **Since late November 2026, it's on and people can't turn it off**, unless you set your own Sandbox policy. Leave it on. Only set a policy if you need it off for a few developers.
 - **GitHub Copilot CLI with a Microsoft 365 account (Frontier).** People can sign in to GitHub Copilot CLI with their work account and pay with Copilot Credits. It's **off by default**. You turn it on in **Copilot** → **Settings**. It needs a spending policy that includes Code. Leave it off until you decide.
 - **Mac and mobile.** Code now runs in the Copilot app on Mac, iOS and Android. Mobile only runs cloud sessions.
 
@@ -289,11 +289,9 @@ Since Nov 4, 2026, Entra no longer gives agents this permission on its own. Agen
 
 See [Grant agents access to Microsoft 365 resources](https://learn.microsoft.com/entra/agent-id/grant-agent-access-microsoft-365).
 
-### 10. Tell makers to move apps off App Builder (by Nov 30, 2026)
+### 10. (Done) App Builder retired on Nov 30, 2026
 
-*Not checked.* Tell people who built apps with the **App Builder agent** or **vibe.powerapps.com** to move them to Cowork or Copilot Studio. New apps there are already blocked. Both retire on Nov 30, 2026, and apps not moved by then can't be opened (MC1505609).
-
-**Nov 30, 2026: today is the last day.** If a maker missed it, they rebuild the app in Cowork or Copilot Studio. Tell your help desk. This step drops off the list next week.
+App Builder and vibe.powerapps.com retired on Nov 30, 2026 (MC1505609). Apps that weren't moved must be rebuilt in Cowork or Copilot Studio. Nothing left to do here. The step numbers below stay the same so links keep working.
 
 ### 11. Check who is in Frontier (do it this week)
 
@@ -337,8 +335,8 @@ This is optional. You can now set a spending policy on an agent or an environmen
 
 1. Find the Copilot Studio environments you want to move. Skip any that use AI Builder: these policies don't cover it.
 2. Go to **Copilot** → **Cost management** → **Configuration** → **Add spending policy**.
-3. Enter a name. Set the scope to **Resources**.
-4. Select **Specific environments** and pick one environment. Don't start with **All environments**: it moves every environment.
+3. Enter a name. Under **Policy scope**, select **Resources**.
+4. Select **Resource collection**, then **Specific environments**, and pick one environment. Don't start with **All environments**: it moves every environment. (To cover one agent, pick **Specific resource** instead. Apps and workflows can't be picked one by one; cover them with their environment.)
 5. Set the limits and alerts, then finish the wizard. Allow up to 12 minutes.
 
 - **Order of rules:** a Microsoft 365 admin center policy beats a Power Platform policy. A policy on an agent or environment beats a policy on a person.
@@ -450,6 +448,8 @@ People still need the AI provider group for the model they want, like **Copilot 
 From early January 2027, links in Copilot chat can open inside the Copilot desktop app on Windows and Mac, next to the chat (MC1560922). This isn't Cowork browser use, so **Copilot + Cowork Browser Access** doesn't control it. It's a device policy, not a group setting.
 
 **New on Nov 30, 2026 (MC1568702):** the device policies for the built-in browser are out now. They cover allowed and blocked sites, downloads, cookies, pop-ups, sign-in and network.
+
+**New on Dec 7, 2026 (MC1574669):** from mid-December to early January, the built-in browser gets a **New tab** button. People can type any web address or search, not only open links from Copilot. This only shows where the built-in browser is on. If you allow it, your site block and allow lists matter more.
 
 **Microsoft's posts and docs don't agree on the default.** MC1560922 says it turns on by default in January. MC1568702 and Microsoft docs say it's off for work accounts unless you turn on `BrowsingEnabled`. So set the policy yourself. Then the default doesn't matter.
 
@@ -904,7 +904,25 @@ The page says this affects agents built with Agent Builder, and people who can't
 
 **New: plugins in PowerPoint (late November 2026).** Copilot in PowerPoint can use plugins too (MC1556104). It uses the same plugin settings above, so check **Available to** on each plugin before the rollout.
 
+**New: plugins in Copilot in Word and Excel (early December 2026).** The plugin registry now reaches Copilot in Word and Excel, so people can use plugins there too (MC1578590). It uses the same **Available to** setting. A plugin you limited to the Cowork spend groups won't show in Word or Excel for anyone else. That's fine for most plugins. If a plugin is useful in Word or Excel for all Copilot users, add **Copilot Access** to its **Available to** list. Not every plugin works in every app. *From Microsoft docs ([Manage plugins, skills, and MCP servers](https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers)):* **Agents** → **Tools** → **Plugins** → \[plugin\] → **Users**, then **All users**, **No users** or **Specific users and groups**.
+
 **New: Sales plugin (late November 2026).** Sales skills in PowerPoint become a **Sales** plugin that people turn on from **Choose plugins** in Copilot or **Plugins** in Cowork (MC1558023). Go to **Agents** → **Tools** → **Plugins**, select **Sales**, and set **Available to** to your sellers group, not all users.
+
+### Brand kits (optional, not in the scripts)
+
+**New on Dec 7, 2026 (MC1579701):** Cowork can now make documents and decks with a brand kit. People name the kit in the prompt or pick it with **+**. Cowork only uses kits a person can already see. There's no Cowork admin switch for it.
+
+Who can **make** and **publish** brand kits is set with two Cloud Policy settings. Each one points at a **mail-enabled** security group. The scripts don't make these groups, because Microsoft Graph can't create mail-enabled security groups. Make them by hand if you want to limit brand kits. Suggested names: **Copilot Brand Kit Creators** and **Copilot Brand Managers**.
+
+*From Microsoft docs ([Configure brand kit governance and organizational assets](https://learn.microsoft.com/microsoft-365/copilot/copilot-restrict-brand-kit-creation)):*
+
+1. Go to M365 admin center → **Teams and groups** → **Active teams and groups** → **Security groups**. Select **Add a mail-enabled security group**. Make **Copilot Brand Kit Creators**, then **Copilot Brand Managers**. Give each an email address.
+2. Go to config.office.com → **Customization** → **Policy Management**. Open your policy that applies to **all users**.
+3. Search for **Restrict brand kit creation**. Set it to **Enabled**. Enter the email address of **Copilot Brand Kit Creators**. Select **Apply**.
+4. Search for **Elevated role for Brand Managers**. Set it to **Enabled**. Enter the email address of **Copilot Brand Managers**. Select **Apply**.
+5. Finish the wizard. Check the policy scope is **Tenant** and its priority is **0**. It can take up to 24 hours.
+
+Brand managers must be in **both** groups to publish an official kit. People in neither group can still use official kits and kits shared with them.
 
 ### Copilot Teams Policy Exceptions
 
@@ -1068,7 +1086,16 @@ What changed in the admin centers on Oct 23, 2026, and every Message Center post
 
 ## Sources
 
-Microsoft docs I read for this version (Nov 30, 2026):
+Microsoft docs I read for this version (Dec 7, 2026):
+
+- [Manage plugins, skills, and MCP servers](https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers)
+- [Configure brand kit governance and organizational assets](https://learn.microsoft.com/microsoft-365/copilot/copilot-restrict-brand-kit-creation)
+- [Configure access and governance for Brand Kits](https://support.microsoft.com/microsoft-365-copilot/configure-brand-kit-access-and-governance)
+- [Manage Copilot Studio costs: choose what the policy covers](https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-studio-costs#choose-what-the-policy-covers)
+- [Manage Copilot Code for your organization (Frontier)](https://learn.microsoft.com/copilot/code/code-admin)
+- Message Center, Dec 7: MC1578590, MC1579701, MC1574669, MC1575964, MC1579699, MC1575771, MC1480873 (updated Dec 3), MC1538999 (updated Dec 3), MC1520901 (updated Nov 30), MC1577171, MC1575196
+
+From Nov 30, 2026:
 
 - [Configure Microsoft Copilot policies (BrowsingEnabled and in-app browsing policies)](https://learn.microsoft.com/windows/client-management/configure-microsoft-copilot-policies)
 - [Manage Copilot Code for your organization: device policy](https://learn.microsoft.com/copilot/code/code-admin#device-policy)

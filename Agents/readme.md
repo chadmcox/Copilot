@@ -1,6 +1,6 @@
 # Copilot Agent Delegation Guide
 
-Updated Nov 30, 2026 · @Chad Cox
+Updated Dec 7, 2026 · @Chad Cox
 
 > **Do the [Access Governance Guide](../Access%20Governance%20Guide/readme.md) first.** This guide is step 2 and uses the groups and admin roles its scripts create.
 
@@ -34,7 +34,7 @@ Docs call the blueprint switch **Users can create agent blueprints**. It's the s
 | Where | What to do | Why |
 | --- | --- | --- |
 | M365 admin center → **Agents → Settings → Sharing** | **Specific users** → add **Copilot Agent Sharing Access**. **Save** | Stops everyone from sharing Agent Builder agents with the whole organization |
-| M365 admin center → **Agents → Settings → Agent feedback sharing** | Pick **No agents** (default), **All agents** or **Selected agents**. **Save** | Decides whether agent owners see users' ratings and comments (MC1520901) |
+| M365 admin center → **Agents → Settings → Agent feedback sharing** | Pick **No agents** (default), **All agents** or **Selected agents**. **Save** | Decides whether agent owners see users' ratings and comments. Insights Agent usage analytics and feedback are now GA, and the Insights Agent V2 (Frontier) preview is retired. Owners add **Insights Agent** from the agent picker (MC1520901, updated Nov 30) |
 | M365 admin center → **Agents → All agents → [agent] → Connected agents** | Check this tab before you approve an agent | Agents can now call Agent 365 agents over Agent2Agent. Only admins can install those (MC1478975) |
 | M365 admin center → **Agents → Settings → Activity classification** and **AI value** (Frontier) | Leave on, or turn off if your privacy rules say so. To stop Cowork classification for some people, use a Feature access management policy | New and on by default for Frontier tenants from mid-November. It sorts agent sessions and Cowork work into use cases for reports. Users can opt out in their profile (MC1557759) |
 
@@ -49,8 +49,11 @@ Docs call the blueprint switch **Users can create agent blueprints**. It's the s
 | **Nov 18 (passed)** | Microsoft 365 Organizational Data Service (MODS) | Only if you send custom data to the Workforce Insights endpoint: switch to the **Microsoft 365 profile** endpoint. For non-public data, join the private preview first | That endpoint is retiring and your old selection doesn't carry over (MC1542066) |
 | **Before Dec 23** | Power Platform admin center → **Manage → Copilot Studio** | Sort agents by harness and model. Find the ones on **GPT Chat Latest (October)** and tell their owners to test on **GPT Chat Latest (November)**. Owners who need more time can switch to **GPT-6 Luna** | On Dec 23, agents on the October version move to the November version by themselves. GPT Chat Latest now updates often, with only 30 days to test each time. GPT-6 Luna gives 30 days' notice, or 60 with **Continue using retired models** (MC1566261) |
 | **Late Nov** | M365 admin center → **Agents → Tools → Plugins → Sales** | **Available to** → **Specific users and groups** → your sellers group. **Save** | Sales skills in PowerPoint become a Sales plugin for PowerPoint and Cowork (MC1558023) |
+| **Early Dec (new)** | M365 admin center → **Agents → Tools → Plugins** → [plugin] → **Users** | Check **Available to** on each plugin. If a plugin should work in Word or Excel for every Copilot user, add **Copilot Access** | Plugins now also show in Copilot in Word and Excel, using the same setting. A plugin limited to the Cowork spend groups won't show there for anyone else (MC1578590) |
 | **Early Dec** | M365 admin center → **Agents → Tools → Registry → Work IQ MCP → Policies** | Turn the memory read policy off if agents shouldn't read a person's memory | On by default (MC1539004) |
 | **January 2027** | Agent 365 Business Analytics (was Copilot Analytics) → **Access management** | If you changed the Viva feature access settings for identifiable output, report publishing, dashboard export, report customization or agent metrics export, make matching access policies within 30 days | Access moves into the product. Global, AI and Viva Insights admins manage it. Managers see team cost insights by default (MC1557764) |
+| **By Jan 15, 2027 (new)** | Fabric admin portal → **Tenant settings** → **Users can use the Power BI Model Context Protocol server endpoint** | Turn it off, or limit it to a security group, such as **Copilot Studio Access**. **Apply** | If you never set it, it turns on for everyone in early to mid-January. Then any AI client, such as GitHub Copilot, can create and edit Power BI semantic models through MCP. If you already set it, your choice stays (MC1579699) |
+| **By Jan 31, 2027 (new)** | Power Platform admin center → **Manage → Environments** | Check the **Last activity** column. Open **Environment retention policies**. Exclude environments that hold Copilot Studio agents, flows or apps you need, even if they're quiet | Inactive sandbox environments are deleted from Feb 1, 2027 (after 180 days by default), production no earlier. The agents in them go too (MC1575771) |
 | **Before end of Jan 2027** | M365 admin center → **Copilot → Settings → All settings → Access requests to usage-based billing experiences** | **Specific users and groups** → add **Copilot Access**. **Save**. From mid-December, add a link to your own guidance | From the end of January, Cowork, Code and Autopilot show for every Copilot user. This decides who can ask for them. See step 6 in the Access Governance Guide (MC1546354) |
 
 ### Tell people
@@ -61,6 +64,8 @@ Docs call the blueprint switch **Users can create agent blueprints**. It's the s
 | Mid-Nov 2026 | Agent Builder makers | Scheduled prompts are on by default and run for the person who made them, on published agents only. There's no admin switch yet (MC1302906) |
 | Mid-Nov to late Dec 2026 | Everyone | The standalone Word, Excel and PowerPoint agents are leaving. Ask Chat instead. Old chats stay readable but can't continue (MC1536062) |
 | Nov 30 to Dec 31, 2026 | People who use scheduled prompts in Copilot Chat | Schedules move to **Tasks → Scheduled** in the Copilot app. Check your schedules there. Make again any that didn't move before Dec 31, when the old Power Platform scheduled prompts stop. Limit: 10 active and 50 total per person (MC1550533) |
+| By Dec 18, 2026 | Copilot Studio makers | You can share a workflow with co-owners who can edit and run it. Check the connections it uses before you share. There's no admin switch (MC1575196) |
+| December 2026 | Cowork users | Cowork can make documents and decks with a brand kit. Name the kit in your prompt, or pick it with **+**. You can only use kits you can already see. To limit who makes and publishes kits, see Brand kits in the Access Governance Guide (MC1579701) |
 | December 2026 (Frontier) | Workspaces users | Workspaces (was Notebooks) no longer let you pick Researcher, Analyst or Designer. Just ask in the chat. The agents are still in the Copilot app (MC1550540) |
 | Nov 30, 2026 and Feb 15, 2027 | Copilot Studio makers | Some models retire on the Microsoft Copilot harness: Mistral Medium 3.5 on Nov 30; Claude Opus 4.8 and 5, Claude Sonnet 4.6 and 5, and Chat GPT Sol 6 on Feb 15, 2027. Agents move to the newer model by themselves. Test them first. Find them in the Power Platform admin center → **Manage → Copilot Studio** (MC1559394) |
 | Mid-Nov 2026 to Mar 2027 | SharePoint page authors | The new **Agent Chat** web part puts an agent on a SharePoint page. Adding it doesn't give people access to the agent, and the agent doesn't read the page (MC1559633) |
@@ -136,7 +141,7 @@ Rules of thumb:
 - **Pin sparingly.** Pin only agents that are deployed. Pins can take up to 6 hours to show up.
 - **Need a group just for one agent?** Name it `Copilot <Agent name> Agent Access`, like the other groups in this repo. Give it through an access package so it gets reviewed.
 
-**Cowork plugins are assigned elsewhere:** go to **Agents → Tools → [plugin] → Installed for**. Pick the Cowork spend groups (Limited, Unlimited and Temp), because those are the people who can use Cowork. No single tenant setting turns off plugin sharing. New Microsoft plugins are assigned the same way: Planner (MC1540339), Engage (GA Nov 16, off by default, MC1530609) and Workforce Intelligence (Frontier, from Nov 16, MC1552389). Give Workforce Intelligence only to **Copilot Workforce Insights Agent Access**, not to every Cowork user.
+**Cowork plugins are assigned elsewhere:** go to **Agents → Tools → [plugin] → Installed for**. Pick the Cowork spend groups (Limited, Unlimited and Temp), because those are the people who can use Cowork. No single tenant setting turns off plugin sharing. **New in early December:** plugins also show in Copilot in Word and Excel and use the same **Available to** setting (MC1578590). If a plugin should work there for every Copilot user, add **Copilot Access** too. New Microsoft plugins are assigned the same way: Planner (MC1540339), Engage (GA Nov 16, off by default, MC1530609) and Workforce Intelligence (Frontier, from Nov 16, MC1552389). Give Workforce Intelligence only to **Copilot Workforce Insights Agent Access**, not to every Cowork user.
 
 **One place for installs.** Microsoft made unified app and agent installation GA on Nov 18, 2026 (MC796790). If your tenant's availability is unified, installs you set in the Microsoft 365 admin center and the Teams admin center stay in sync. Teams app setup policies no longer install apps, and installs made through them aren't carried over. Check your important installs in **Agents → All agents → [agent] → Users → Installed for**.
 
@@ -198,6 +203,8 @@ Do these every month:
 3. **Review who can share and publish.** Include the Copilot Agent Sharing Access, Copilot Advanced Package Upload Access and Copilot Agent ID Developers groups in your access reviews.
 4. **Check the logs.** Copilot Studio and agent admin actions are logged in Microsoft Purview audit.
 5. **For Entra agent identities:** every blueprint and agent needs a sponsor, which is the person accountable for it. Turning off a blueprint stops every agent made from it.
+6. **See where agents read SharePoint (new).** SharePoint admin center → **Agent access heatmap** shows which sites and OneDrive accounts agents use most, and odd spikes. From there you can turn on Restricted Site Access or Restricted Content Discovery. Preview now, GA late December. It needs Microsoft 365 E7 or Agent 365 (MC1577171).
+7. **Agents from other clouds (optional).** If you sync agents from Amazon Bedrock, Google Vertex AI or Anthropic into Agent 365 (**Connected platforms**), a new **Collect agent observability data** setting shows their runs and tool calls on the agent's **Activity** tab. It's off for existing connections and on for new ones. The other provider may charge for logging. Preview early December, GA March 2027 (MC1480873).
 
 ## SharePoint agents are changing
 
@@ -244,6 +251,9 @@ All of these groups use PIM, so people turn the role on only when they need it. 
 
 ## Sources
 
+- [Manage plugins, skills, and MCP servers (Agent 365)](https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers)
+- [Agent access heatmap overview (preview)](https://learn.microsoft.com/sharepoint/agent-access-heatmap-overview)
+- [Configure brand kit governance and organizational assets](https://learn.microsoft.com/microsoft-365/copilot/copilot-restrict-brand-kit-creation)
 - [Agent settings in the Microsoft 365 admin center](https://learn.microsoft.com/microsoft-365/admin/manage/agent-settings)
 - [Understand agent details: availability and installation](https://learn.microsoft.com/microsoft-365/admin/manage/agent-details)
 - [Manage the agent registry and pinned agents](https://learn.microsoft.com/microsoft-365/admin/manage/agent-registry)
@@ -277,6 +287,7 @@ All of these groups use PIM, so people turn the role on only when they need it. 
 - [Understand business use cases for agents (Frontier)](https://learn.microsoft.com/microsoft-agent-365/admin/business-use-case-for-agents)
 - [Copilot Studio: model retirement dates and extension availability](https://learn.microsoft.com/microsoft-copilot-studio/authoring-select-agent-model#model-retirement-dates-and-extension-availability)
 - [Copilot Studio model lifecycle guidance](https://learn.microsoft.com/microsoft-copilot-studio/guidance/plan-agent-model-lifecycle)
+- Message Center, new Dec 7, 2026: MC1578590 (plugins in Word and Excel), MC1579699 (Power BI MCP server on by default in January), MC1575771 (Power Platform environment cleanup), MC1480873 (Agent 365 observability for other clouds, updated Dec 3), MC1577171 (SharePoint agent access heatmap), MC1575196 (Copilot Studio workflow co-owners), MC1579701 (brand kits in Cowork), MC1520901 (Insights Agent GA, updated Nov 30), MC1538999 (connectors in Work IQ APIs, now January)
 - Message Center, new Nov 30, 2026: MC1566261 (GPT Chat Latest update on Dec 23, GPT-6 Luna), MC1558023 (Sales plugin for PowerPoint and Cowork), MC1568702 (in-app browsing policies in the Copilot desktop app)
 - Message Center, new Nov 23, 2026: MC1557730 (Autopilot in Frontier), MC1558033 (Managed Runtime GA), MC1557759 (activity classification and AI value), MC796790 (unified installs GA), MC1557764 (Agent 365 Business Analytics access management), MC1559394 (Copilot Studio model retirements), MC1559633 (Agent Chat web part), MC1556104 (PowerPoint plugins), MC1560996 (Dataverse agent users with Entra agent identity)
 - Message Center, new Nov 16, 2026: MC1546354 (usage-based experiences shown to everyone from end of January), MC1550533 (scheduled prompts move to Tasks), MC1550540 (Workspaces agent picker removed), MC1548034 (Copilot Studio connections in chat), MC1552389 (Workforce Intelligence plugin), MC1479277 (Researcher and Analyst no longer pinned), MC1478975 (connected agents, rollout ends late December)

@@ -31,6 +31,24 @@ I checked each step against the admin centers. These are the differences from th
 
 Every Copilot post that changes this guide. The newest ones are at the top. Rows above the line were checked on Oct 26, 2026; the rest come from earlier versions of this guide.
 
+**New on Dec 7, 2026:**
+
+| Change | Post | What it means for you |
+| --- | --- | --- |
+| The plugin registry reaches Copilot in Word and Excel, early December. People can use plugins there too | MC1578590 | Check **Available to** on each plugin. A plugin limited to the Cowork spend groups won't show in Word or Excel for others. See Cowork plugins |
+| Cowork can make documents and decks with a brand kit. No Cowork admin switch | MC1579701 | Optional: limit who makes and publishes brand kits with two Cloud Policy settings and two mail-enabled groups. See Brand kits |
+| The Copilot desktop app's built-in browser gets a **New tab** button, mid-December to early January | MC1574669 | Only where the built-in browser is on. See Do these first, step 21 |
+| You can't turn off the Copilot welcome emails when you assign licenses in the admin center, early January | MC1575964 | Tell your help desk. Up to two emails per person. No group change |
+| Power BI MCP server endpoint turns on by default if you never set it, early to mid-January | MC1579699 | Decide by Jan 15. See the Agent Delegation Guide |
+| Power Platform starts cleaning up inactive environments: sandboxes from Feb 1, 2027. Review by Jan 31 | MC1575771 | Exclude environments that hold agents you need. See the Agent Delegation Guide |
+| Agent 365 can collect activity from Amazon Bedrock, Google Vertex AI and Anthropic agents. Preview early December, GA March 2027 | MC1480873 (updated Dec 3) | Optional. Off for existing connections. See the Agent Delegation Guide |
+| Copilot connectors in Work IQ APIs moved to early to end of January 2027 | MC1538999 (updated Dec 3) | No action. Existing connector controls still apply |
+| Insights Agent usage analytics and feedback are GA. The Insights Agent V2 (Frontier) preview is retired | MC1520901 (updated Nov 30) | Agent feedback sharing still decides if owners see feedback. See the Agent Delegation Guide |
+| SharePoint agent access heatmap in the SharePoint admin center, preview now, GA late December. Needs Microsoft 365 E7 or Agent 365 | MC1577171 | Copilot SharePoint Admin members can use it. No group change |
+| Copilot Studio makers can share workflows with co-owners, GA by Dec 18 | MC1575196 | No admin switch. See the Agent Delegation Guide |
+| Microsoft docs: Copilot Studio policies now pick **Specific resource** (one agent) or **Resource collection** (environments) | Microsoft docs | See Do these first, step 14 |
+| Step 10 (App Builder retirement) is done | MC1505609 | Removed from the list |
+
 **New on Nov 30, 2026:**
 
 | Change | Post | What it means for you |
