@@ -18,7 +18,7 @@ The Microsoft MCP Server for IT Admins (`https://mcp.svc.cloud.microsoft/admin`)
 You need **Cloud Application Administrator** or **Application Administrator**. The script is Graph only. It never removes a permission or a consent grant.
 
 ```powershell
-# VS Code, for the Entra ID reports
+# VS Code, for the Entra ID Checkup (both parts)
 .\New-McpAdminApp.ps1 -Client VSCode -Solution EntraOperations, EntraSecurity
 
 # Cowork: one app for every solution (see Cowork/readme.md for the rest of the setup)

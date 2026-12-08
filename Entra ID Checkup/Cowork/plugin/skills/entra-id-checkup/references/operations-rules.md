@@ -1,4 +1,4 @@
-# Rules
+# Operations rules
 
 Every check below comes from Microsoft's [Microsoft Entra operations reference guide](https://learn.microsoft.com/entra/architecture/ops-guide-intro) and its four sections: [identity and access management](https://learn.microsoft.com/entra/architecture/ops-guide-iam), [authentication management](https://learn.microsoft.com/entra/architecture/ops-guide-auth), [governance](https://learn.microsoft.com/entra/architecture/ops-guide-govern) and [operations](https://learn.microsoft.com/entra/architecture/ops-guide-ops). The **Guide** column names the heading in the guide the check comes from. Put it in each finding's Reference, like "Ops guide: Authentication > Consent grants".
 

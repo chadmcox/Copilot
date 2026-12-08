@@ -1,5 +1,5 @@
 <#PSScriptInfo
-.VERSION 2026.11
+.VERSION 2026.12
 .GUID c3e624bd-42dd-423f-b57b-86d80ed63d11
 .AUTHOR Chad Cox
     https://blogs.technet.microsoft.com/chadcox/
@@ -152,7 +152,7 @@ $groups = @(
     @{ Name = "Copilot Studio Environment Admin";   RoleAssignable = $true; Desc = "PPAC data policies and Copilot Studio governance." }
     @{ Name = "Copilot Plugin Approvers";           RoleAssignable = $true; Desc = "Notification/ticket queue for org-wide agent and plugin publish requests. No Entra role or approver setting exists." }
     @{ Name = "Copilot Health Check Users";         RoleAssignable = $true; Desc = "People who run the Copilot Billing and Agent and Tools health checks (read-only). Holds AI Reader, Security Reader and Reports Reader through PIM. Scope of the health check Cowork plugins." }
-    @{ Name = "Copilot Entra ID Operations Reader"; RoleAssignable = $true; Desc = "People who run the Entra ID Operations Report and Entra ID Security Review (read-only). Holds Global Reader through PIM. Scope of their Cowork plugins." }
+    @{ Name = "Copilot Entra ID Operations Reader"; RoleAssignable = $true; Desc = "People who run the Entra ID Checkup (read-only). Holds Global Reader through PIM. Scope of the Cowork plugin." }
 )
 
 # Groups this design no longer uses. Reported every run; deleted only with -RemoveRetiredGroups.

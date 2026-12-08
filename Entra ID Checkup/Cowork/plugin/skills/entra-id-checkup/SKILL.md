@@ -1,30 +1,36 @@
 ---
-name: entra-id-security-review
+name: entra-id-checkup
 description: |
-  Read-only Microsoft Entra ID security review against the CISA SCuBA Entra ID baseline, the
-  CIS Microsoft 365 Foundations Benchmark (Entra sections), the Attack and Defense Playbook for
-  Microsoft Entra, and Microsoft, NSA and Mandiant incident guidance (Solorigate, DEV-0537, APT29,
-  consent phishing, on-premises compromise). Checks privileged access, authentication methods,
-  Conditional Access and risk, app consent and credentials, hybrid and federation, guests and
-  cross-tenant settings, tenant and device settings, and recent risky changes in the audit log.
-  Reads the tenant through the Microsoft MCP Server for IT Admins, scores each area, maps every
-  finding to the attack it helps stop, and builds an HTML report. Use when the user asks to "run
-  the Entra ID security review", "check Entra against CISA SCuBA or CIS", "how exposed is my
-  Entra tenant to Solorigate, consent phishing or AiTM", "Entra attack and defense review", or
-  attaches the findings CSV exported from an earlier review.
+  Read-only Microsoft Entra ID checkup with two parts. Security: CISA SCuBA Entra ID baseline, CIS
+  Microsoft 365 Foundations Benchmark (Entra sections), the Attack and Defense Playbook for
+  Microsoft Entra and Microsoft, NSA and Mandiant incident guidance. Operations: Microsoft's Entra
+  operations reference guide (sync, licensing, authentication, governance, recommendations, health
+  alerts). Reads the tenant through the Microsoft MCP Server for IT Admins, scores each area and
+  builds one HTML report. Use when the user asks to "run the Entra ID checkup", "run the Entra ID
+  security review", "check Entra against CISA SCuBA or CIS", "run the Entra ID operations report",
+  "check Entra against the operations guide", "how healthy or exposed is my Entra tenant", or
+  attaches the findings CSV exported from an earlier checkup or report.
 license: MIT
 metadata:
   author: Chad Cox
-  version: "1.0"
+  version: "2.0"
 ---
 
-# Entra ID security review
+# Entra ID checkup
 
-Check a Microsoft Entra tenant against the CISA SCuBA Entra ID baseline, the CIS Microsoft 365
-Foundations Benchmark, the Attack and Defense Playbook for Microsoft Entra and Microsoft's incident
-guidance, then say how to fix each finding and which attack it helps stop. **Read-only.** Never
-create, change, disable or delete anything in the tenant. Never send an email or Teams message
-unless the user asks and approves it.
+Check a Microsoft Entra tenant for security gaps and day-to-day operations problems, then say how to
+fix each finding. **Read-only.** Never create, change, disable or delete anything in the tenant.
+Never send an email or Teams message unless the user asks and approves it.
+
+## Choose the parts
+
+| The user asks for | Run | Rules |
+| --- | --- | --- |
+| The checkup, or nothing specific | Both parts | Both rules files |
+| Security review, CISA, CIS, attacks | Security only | references/security-rules.md |
+| Operations report, operations guide, health | Operations only | references/operations-rules.md |
+
+Read each thing from the tenant once, even when both parts use it.
 
 ## If you're running in GitHub Copilot (VS Code or Copilot CLI)
 
@@ -36,7 +42,7 @@ Everything below works the same, with these differences:
   writing a Graph script.
 - In the Copilot CLI, the IT Admins MCP works only if the user added it to `~/.copilot/mcp-config.json`
   with their app's client ID (see the GitHub Copilot readme). If its tools are missing, you can only
-  explain a findings CSV the user exported from an earlier review (Step 6, way B).
+  explain a findings CSV the user exported from an earlier checkup (Step 6, way B).
 - There's no OneDrive output folder. Save the report in the folder the user names, or the open
   workspace folder, and remind the user not to commit it: it describes the tenant's weak spots.
 - VS Code's browser tools stand in for the Cowork browser for the manual checks.
@@ -55,18 +61,18 @@ Start with `GET /beta/organization?$select=id,onPremisesSyncEnabled,onPremisesLa
 If it fails, stop and tell the user the connector can't read the tenant, with the error.
 
 Then read the licenses once: `GET /beta/subscribedSkus?$select=skuPartNumber,capabilityStatus,servicePlans`.
-rules.md says which checks need P1, P2 or ID Governance.
+The rules files say which checks need P1, P2 or ID Governance.
 
 Ask the user which accounts are the **emergency access (break glass) accounts**, unless they already
 said, and whether any recent changes (federation, new apps, role changes) were planned. If they
-don't know or don't answer, carry on and use the guess in rules.md.
+don't know or don't answer, carry on and use the guess in the rules files.
 
 ## Step 2: Read the tenant
 
 Use `$select`, and follow every `@odata.nextLink` with another `microsoft_graph_get` call. Only one
 `$expand` is allowed per call. The server allows about 100 calls a minute, so read collections
-rather than one object at a time where you can. Calls with `$count=true` need the header
-`ConsistencyLevel: eventual`. Use literal ISO 8601 dates for the lookback (today minus 30 days).
+rather than one object at a time where you can. Calls with `$count=true`, or `$filter` on
+`onPremisesProvisioningErrors`, need the header `ConsistencyLevel: eventual`. Use literal ISO 8601 dates for the lookback (today minus 30 days).
 
 | What | Graph call |
 | --- | --- |
@@ -103,20 +109,29 @@ rather than one object at a time where you can. Calls with `$count=true` need th
 | Exchange application permissions | The same two calls for `appId='00000002-0000-0ff1-ce00-000000000000'` (look for `full_access_as_app`) |
 | Guests | `GET /beta/users?$filter=userType eq 'Guest'&$select=id,createdDateTime,signInActivity&$top=999`. No `signInActivity` means no sign-in recorded |
 | Access reviews (P2 or ID Governance) | `GET /beta/identityGovernance/accessReviews/definitions?$select=id,displayName,status,scope,instanceEnumerationScope` |
-| Dynamic groups (only if sync is on) | `GET /beta/groups?$filter=groupTypes/any(g:g eq 'DynamicMembership')&$select=id,displayName,membershipRule,isAssignableToRole&$top=999` |
+| Dynamic groups | `GET /beta/groups?$filter=groupTypes/any(g:g eq 'DynamicMembership')&$select=id,displayName,membershipRule,isAssignableToRole&$top=999` |
 | Recent changes (audit log) | `GET /beta/auditLogs/directoryAudits?$filter=activityDateTime ge {30 days ago} and (activityDisplayName eq 'Set domain authentication' or activityDisplayName eq 'Set federation settings on domain' or activityDisplayName eq 'Add service principal credentials' or activityDisplayName eq 'Add app role assignment to service principal' or activityDisplayName eq 'Add owner to application' or activityDisplayName eq 'Add owner to service principal' or activityDisplayName eq 'Set DirSync feature')&$select=activityDateTime,activityDisplayName,loggedByService,initiatedBy,targetResources&$top=999` |
 | Direct role assignments (audit log) | `GET /beta/auditLogs/directoryAudits?$filter=activityDateTime ge {30 days ago} and activityDisplayName eq 'Add member to role' and loggedByService eq 'Core Directory'&$select=activityDateTime,initiatedBy,targetResources&$top=999` |
 | App credential changes (audit log) | `GET /beta/auditLogs/directoryAudits?$filter=activityDateTime ge {30 days ago} and activityDisplayName eq 'Update application – Certificates and secrets management '&$select=activityDateTime,initiatedBy,targetResources&$top=999` (the activity name has an en dash and a trailing space; keep both) |
 | Conditional Access changes (audit log) | `GET /beta/auditLogs/directoryAudits?$filter=activityDateTime ge {30 days ago} and (activityDisplayName eq 'Update conditional access policy' or activityDisplayName eq 'Delete conditional access policy')&$select=activityDateTime,targetResources&$top=999` |
 | TAPs and password resets (audit log) | `GET /beta/auditLogs/directoryAudits?$filter=activityDateTime ge {30 days ago} and (activityDisplayName eq 'Reset user password' or activityDisplayName eq 'Admin registered security info')&$select=activityDateTime,activityDisplayName,resultReason,targetResources&$top=999`, then keep only targets that are admins or sync accounts (a TAP shows as `Admin registered security info` with `resultReason` "Admin registered temporary access pass method for user") |
+| Sync status and notification addresses (operations) | `GET /beta/organization?$select=onPremisesSyncEnabled,onPremisesLastSyncDateTime,technicalNotificationMails` (count the addresses; don't report them) |
+| Sync errors (operations) | `GET /beta/users?$filter=onPremisesProvisioningErrors/any(e:e/category eq 'PropertyConflict')&$count=true&$select=id,onPremisesProvisioningErrors` with `ConsistencyLevel: eventual`. Use `occurredDateTime` for the 100-day rule |
+| License errors (operations) | `GET /beta/groups?$filter=hasMembersWithLicenseErrors eq true&$select=id,displayName` |
+| Direct license assignments (operations) | `GET /beta/users?$filter=assignedLicenses/$count ne 0&$count=true&$select=id,licenseAssignmentStates&$top=999` with `ConsistencyLevel: eventual`. Stop after 20 pages in a large tenant and say the count is from a sample |
+| Access packages (operations) | `GET /beta/identityGovernance/entitlementManagement/accessPackages?$select=id&$top=1` |
+| Entra recommendations (operations) | `GET /beta/directory/recommendations?$filter=status eq 'active'&$select=displayName,priority,featureAreas,impactType,currentScore,maxScore,actionSteps` |
+| Entra Health alerts (operations) | `GET /beta/reports/healthMonitoring/alerts?$filter=state eq 'active'&$select=alertType,scenario,state,createdDateTime` |
 
 **Not readable through the IT Admins MCP** (tested on the Enterprise MCP: it returned 403 "not authorized by the
 available scopes". Not re-tested on the IT Admins MCP, where a 403 can also mean the app lacks the Graph permission): domain federation configuration (`/domains/{id}/federationConfiguration`),
 Entra Connect sync features (`/directory/onPremisesSynchronization`), partner relationships
 (`/tenantRelationships/delegatedAdminRelationships`) and risky agents
-(`/identityProtection/riskyAgents`). They go on the manual checklist.
+(`/identityProtection/riskyAgents`), Secure Score (`/security/secureScores`; use recommendations
+instead) and pass-through authentication agents and private network connectors
+(`/onPremisesPublishingProfiles/...`). They go on the manual checklist.
 
-If a call returns 403, say which part was skipped and carry on. The person running the review
+If a call returns 403, say which part was skipped and carry on. The person running the checkup
 should be an activated member of **Copilot Entra ID Operations Reader** (Global Reader, through
 PIM). If many calls return 403, ask whether they activated the group in PIM (My roles > Groups)
 before going on. A 403 that mentions a license (for example on sign-in logs or risky users) means
@@ -128,22 +143,32 @@ roles can be named.
 
 ## Step 3: Apply the rules
 
-Use **references/rules.md**. Each finding has an Area, Item, Topic (the attack scenario),
-Severity (High, Medium, Low, Info), Check (what's wrong), Fix and Sources. Put the sources in
-brackets at the end of the fix, like "[CISA MS.AAD.1.1v1 · CIS 5.2.2.3 · Playbook: Password spray]".
-**references/guidance.md** has the full name and link for every source.
+Use the rules file for each part you're running. Each finding has an Area, Item, Topic, Severity
+(High, Medium, Low, Info), Check (what's wrong), Fix and source.
+
+- Security findings: the topic is the attack scenario. Put the sources in brackets at the end of the
+  fix, like "[CISA MS.AAD.1.1v1 · CIS 5.2.2.3 · Playbook: Password spray]". **references/guidance.md**
+  has the full name and link for every source.
+- Operations findings: the topic is the guide heading. Put the reference in brackets, like
+  "[Ops guide: Authentication > Consent grants]".
+- When both parts raise the same problem, report it **once**: use the security area, the higher
+  severity and both sources. Count that check once in the scores.
 
 ## Step 4: Score, BOD 25-01 and funnel
 
-Score each area the way rules.md says (each check is an item; passing checks score 100). Count the
-CISA BOD 25-01 policies met out of those you could check. Build the phishing-resistant admins
-funnel from rules.md.
+Score each area the way the rules files say (each check is an item; passing checks score 100). Both
+parts have an **Authentication** area: score it once, from the checks of both. For the security part,
+count the CISA BOD 25-01 policies met out of those you could check.
+
+Build one funnel: the phishing-resistant admins funnel from security-rules.md, or, for an
+operations-only run, the well-protected admins funnel from operations-rules.md.
 
 ## Step 5: Manual checks
 
-List the manual checks from rules.md, grouped by area. If the browser is available and the user
-allows it, open each admin center page, read the setting and say what it's set to. Read only:
-never select Save, Delete or any button that changes a setting.
+List the manual checks from the rules files you used, grouped by area, without repeats. Operations
+includes **Assign owners to key tasks**. If the browser is available and the user allows it, open
+each admin center page, read the setting and say what it's set to. Read only: never select Save,
+Delete or any button that changes a setting.
 
 ## Step 6: Report
 
@@ -151,51 +176,53 @@ The main result is an **HTML report** built from **assets/report-template.html**
 of this skill. **Always use that template. Never write your own report layout, Markdown report or
 document instead**, even a short one. If you can't read the template, say so and stop.
 
-1. Copy assets/report-template.html to the output folder as **Entra ID Security Review.html**.
+1. Copy assets/report-template.html to the output folder as **Entra ID Checkup.html**.
 2. Replace only the JSON inside `<script id="report-data" type="application/json">` with this run's
    data. Don't change anything else in the file. Fill it like this:
-   - `title`: "Entra ID Security Review"; `generated`: the date and time; `source`: "Copilot
-     Cowork" (or "GitHub Copilot"); `subjectLabel`: "Area"; `areaLabel`: "Attack"; `sample`: false.
-   - `tiles`: `[ { "value": "16 of 22", "label": "CISA BOD 25-01 policies met" } ]` with this run's numbers.
-   - `funnelTitle`: "Phishing-resistant admins: {percent}%", and `funnel`: the five steps, each
-     `{ "label", "count", "note" }`.
-   - `scorecard`: one entry per area (Privileged access, Authentication, Conditional Access and
-     risk, Applications and consent, Hybrid and federation, External identities, Tenant and
-     devices, Recent changes): `name`, `score`, `rating`, `high`, `medium`, `low`, `info`, and
-     `detail` ("14 checks run, 2 skipped").
-   - `findings`: one entry per finding: `subject` (the area), `area` (the topic, which is the
-     attack), `severity`, `target` (the item), `check`, and `fix` with the sources in brackets at
-     the end.
-   - `fixFirst`: the three changes that close the most attack paths, in plain words. Order them
-     the way Microsoft's security roadmap does: MFA and legacy authentication first, then
-     privileged access, then apps and consent.
-   - `manualChecks`: the manual checks from rules.md, with what you saw if you read them in the browser.
+   - `title`: "Entra ID Checkup"; `generated`: the date and time; `source`: "Copilot Cowork" (or
+     "GitHub Copilot"); `subjectLabel`: "Area"; `areaLabel`: "Topic"; `sample`: false.
+   - `tiles`: for a run with the security part,
+     `[ { "value": "16 of 22", "label": "CISA BOD 25-01 policies met" } ]` with this run's numbers;
+     otherwise leave it out.
+   - `funnelTitle`: "Phishing-resistant admins: {percent}%" or "Well-protected admins: {percent}%",
+     and `funnel`: its steps, each `{ "label", "count", "note" }`.
+   - `scorecard`: one entry per area run. Security: Privileged access, Authentication, Conditional
+     Access and risk, Applications and consent, Hybrid and federation, External identities, Tenant
+     and devices, Recent changes. Operations: Identity and access, Authentication, Governance,
+     Operations. Each has `name`, `score`, `rating`, `high`, `medium`, `low`, `info`, and `detail`
+     ("14 checks run, 2 skipped").
+   - `findings`: one entry per finding: `subject` (the area), `area` (the topic), `severity`,
+     `target` (the item), `check`, and `fix` with the source in brackets at the end.
+   - `fixFirst`: the three changes that lower the most risk, in plain words: MFA and legacy
+     authentication first, then privileged access, then apps and consent.
+   - `manualChecks`: the manual checks, with what you saw if you read them in the browser.
    - `graphCalls`: every Graph call you ran, without object IDs.
-   - `notes`: start with "Based on the CISA SCuBA Entra ID baseline, CIS Microsoft 365 Foundations
-     Benchmark v7.0.0, the Attack and Defense Playbook for Microsoft Entra and Microsoft, NSA and
-     Mandiant guidance. Severities, scores and the mapping of checks to sources are the Copilot
-     repo's choices." Then the BOD 25-01 policies not met, the checks skipped and why (403, no
-     license), and anything else the user should know.
+   - `notes`: start with which parts ran and what they're based on, and "Severities, scores and the
+     mapping of checks to sources are the Copilot repo's choices." Then the BOD 25-01 policies not
+     met, the checks skipped and why (403, no license), and anything else the user should know.
    - `prompt`: the prompt the user ran, so they can run it again.
    It must stay valid JSON: escape quotes and backslashes in names.
 3. Use a script to write the file if that's easiest. Only Graph calls must not come from scripts.
 4. Open the report in the session so the user sees it, and give a short summary in chat: the score
-   per area, the BOD 25-01 count, the phishing-resistant admins %, how many High and Medium
-   findings, the attacks with the most High findings, and the three fixes.
+   per area, the BOD 25-01 count, the funnel %, how many High and Medium findings, and the three fixes.
 
-If the user attached a findings CSV exported from an earlier review instead (way B), and the
-IT Admins MCP connector isn't available, skip Steps 1 to 5: explain the findings, give the top 3
-fixes, and rebuild the report from them (score each area from its findings as in rules.md, and say
-the scores only count the checks that raised findings).
+If the user attached a findings CSV exported from an earlier checkup or report instead (way B), and
+the IT Admins MCP connector isn't available, skip Steps 1 to 5: explain the findings, give the top 3
+fixes, and rebuild the report from them (score each area from its findings, and say the scores only
+count the checks that raised findings).
 
 Use plain, short sentences. Treat the results as sensitive: they describe the tenant's weak spots.
 Keep them in the user's session and output folder only.
 
 ## Follow-ups the user may ask for
 
+- "How do I fix this finding?" Give the steps, the least-privileged role, what could break and how to
+  roll back, with the Microsoft Learn link. Don't make the change.
+- "I fixed it, check again." Re-read only what that check needs and say whether it passes now.
 - "Show only what CISA requires" or "only BOD 25-01." Filter to findings whose sources include a BOD 25-01 policy (guidance.md lists them).
-- "Which attacks am I most exposed to?" Group the High and Medium findings by topic and explain each attack in two sentences, using the Playbook chapter.
+- "Which attacks am I most exposed to?" Group the High and Medium security findings by attack and explain each in two sentences.
+- "Which Conditional Access gaps should I close first?" List the Conditional Access, legacy authentication and risk findings, High first.
+- "Who owns each task?" Turn the Assign owners to key tasks list into a table with an Owner column.
 - "Draft a note to the app owners about their secrets or permissions." Draft it; don't send it until the user approves.
 - "Make me a spreadsheet." Build an Excel workbook with Scorecard, Findings and CISA sheets from the same data.
 - "Compare with last month's findings CSV." List new, fixed and unchanged findings.
-- "What would an attacker do first?" Walk through the most likely path in this tenant from the High findings (for example, consent phishing to an app with Mail.Read, or a synced admin from a fallen AD), and the fix that breaks it.

@@ -61,7 +61,7 @@ This writes **AdminConnectors-Cowork.zip**. In the **Microsoft 365 admin center 
 
 1. In Copilot Cowork, open **Plugins**, turn on **Microsoft Admin Connectors** and sign in.
 2. Start a task and ask: *"List the 3 newest message center posts."*
-3. Then set up the solution you want: [Agent and Tools Health Check](../../Agent%20and%20Tools%20Health%20Check/Cowork/readme.md), [Agent and Tools Cleanup](../../Agent%20and%20Tools%20Cleanup/Cowork/readme.md), [Billing Health Check](../../Billing%20Health%20Check/Cowork/readme.md), [Entra ID Operations Report](../../Entra%20ID%20Operations%20Report/Cowork/readme.md), [Entra ID Security Review](../../Entra%20ID%20Security%20Review/Cowork/readme.md) or [Roadmap and Message Center](../../Roadmap%20and%20Message%20Center/Set%20up%20for%20Copilot%20Cowork/readme.md).
+3. Then set up the solution you want: [Agent and Tools Health Check](../../Agent%20and%20Tools%20Health%20Check/Cowork/readme.md), [Agent and Tools Cleanup](../../Agent%20and%20Tools%20Cleanup/Cowork/readme.md), [Billing Health Check](../../Billing%20Health%20Check/Cowork/readme.md), [Entra ID Checkup](../../Entra%20ID%20Checkup/Cowork/readme.md) or [Roadmap and Message Center](../../Roadmap%20and%20Message%20Center/Set%20up%20for%20Copilot%20Cowork/readme.md).
 
 | If sign-in or tool calls fail with | Check |
 | --- | --- |

@@ -1,4 +1,4 @@
-# Rules
+# Security rules
 
 Every check below comes from at least one of these sources. The **Sources** column says which, using the short names in [guidance.md](guidance.md), where each source is listed with its link.
 

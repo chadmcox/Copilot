@@ -3,21 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Entra ID Operations Report</title>
+<title>Entra ID Checkup</title>
 <!--
-  Entra ID Operations Report template.
+  Entra ID Checkup template.
   To make a report, replace ONLY the JSON inside <script id="report-data"> with the run's data.
   Everything else stays as is. No external files or libraries, so it opens anywhere, offline.
   Data shape:
   {
-    "title": "Entra ID Operations Report", "generated": "2026-11-01 09:00", "source": "Copilot Cowork",
-    "subjectLabel": "Area",                        // Identity and access, Authentication, Governance, Operations
-    "areaLabel": "Category",                       // optional: header for the area column (default "Area")
+    "title": "Entra ID Checkup", "generated": "2026-11-02 09:00", "source": "Copilot Cowork",
+    "subjectLabel": "Area",                        // Privileged access, Authentication, ... Recent changes
+    "areaLabel": "Attack",                         // optional: header for the topic column (default "Area")
     "sample": false,                               // true shows a "sample data" banner
     "scorecard": [ { "name": "", "score": 0, "rating": "Green|Amber|Red", "high": 0, "medium": 0, "low": 0, "info": 0, "detail": "" } ],
     "findings":  [ { "subject": "", "area": "", "severity": "High|Medium|Low|Info", "target": "", "check": "", "fix": "" } ],
     "fixFirst": [ "" ], "manualChecks": [ "" ], "graphCalls": [ "" ], "notes": [ "" ], "prompt": "",
     "dial":   { "value": 0, "label": "" },        // optional: replaces the average score in the big dial
+    "tiles":  [ { "value": "", "label": "" } ],   // optional: extra tiles after the severity counts
     "funnelTitle": "",                              // optional: heading for the funnel
     "funnel": [ { "label": "", "count": 0, "note": "" } ]   // optional: shows a funnel chart
   }
@@ -135,177 +136,239 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12px; }
 
 <script id="report-data" type="application/json">
 {
-  "title": "Entra ID Operations Report",
+  "title": "Entra ID Checkup",
   "generated": "Sample",
   "source": "Template preview",
   "subjectLabel": "Area",
-  "areaLabel": "Topic",
+  "areaLabel": "Attack",
   "sample": true,
-  "funnelTitle": "Well-protected admins: 25%",
+  "tiles": [
+    {
+      "value": "15 of 22",
+      "label": "CISA BOD 25-01 policies met"
+    }
+  ],
+  "funnelTitle": "Phishing-resistant admins: 17%",
   "funnel": [
     {
-      "label": "Privileged users",
+      "label": "Highly privileged users",
       "count": 12,
-      "note": "Users with an active or eligible privileged role"
-    },
-    {
-      "label": "MFA registered",
-      "count": 10,
-      "note": "Registered for multifactor authentication"
+      "note": "Active or eligible in a highly privileged role"
     },
     {
       "label": "Cloud-only",
-      "count": 8,
-      "note": "Not synced from on-premises"
+      "count": 9,
+      "note": "Not synced, no on-premises ImmutableID"
     },
     {
       "label": "Just in time",
-      "count": 5,
-      "note": "No permanent active privileged assignment (emergency access accounts pass)"
+      "count": 6,
+      "note": "No permanent active assignment (emergency access accounts pass)"
     },
     {
-      "label": "Passwordless capable",
+      "label": "Phishing-resistant method",
       "count": 3,
-      "note": "Can sign in with a passkey, Windows Hello or Authenticator"
+      "note": "Passkey, FIDO2 key or Windows Hello for Business registered"
+    },
+    {
+      "label": "Phishing-resistant required",
+      "count": 2,
+      "note": "A Conditional Access policy requires it for their role"
     }
   ],
   "scorecard": [
     {
+      "name": "Privileged access",
+      "score": 50,
+      "rating": "Amber",
+      "high": 2,
+      "medium": 0,
+      "low": 0,
+      "info": 0,
+      "detail": "20 checks run, 6 skipped (no P2)"
+    },
+    {
+      "name": "Applications and consent",
+      "score": 58,
+      "rating": "Amber",
+      "high": 3,
+      "medium": 0,
+      "low": 0,
+      "info": 0,
+      "detail": "22 checks run"
+    },
+    {
+      "name": "Conditional Access and risk",
+      "score": 65,
+      "rating": "Amber",
+      "high": 1,
+      "medium": 1,
+      "low": 0,
+      "info": 0,
+      "detail": "19 checks run"
+    },
+    {
       "name": "Authentication",
-      "score": 62,
+      "score": 75,
       "rating": "Amber",
-      "high": 2,
-      "medium": 2,
+      "high": 1,
+      "medium": 0,
       "low": 0,
       "info": 0,
-      "detail": "30 checks run, 1 skipped"
+      "detail": "17 checks run"
     },
     {
-      "name": "Governance",
-      "score": 68,
+      "name": "Hybrid and federation",
+      "score": 75,
       "rating": "Amber",
-      "high": 2,
-      "medium": 1,
+      "high": 1,
+      "medium": 0,
       "low": 0,
-      "info": 0,
-      "detail": "16 checks run"
-    },
-    {
-      "name": "Operations",
-      "score": 78,
-      "rating": "Amber",
-      "high": 0,
-      "medium": 1,
-      "low": 1,
       "info": 0,
       "detail": "5 checks run"
     },
     {
-      "name": "Identity and access",
+      "name": "Tenant and devices",
       "score": 90,
       "rating": "Green",
       "high": 0,
       "medium": 1,
       "low": 0,
       "info": 0,
-      "detail": "7 checks run"
+      "detail": "10 checks run"
+    },
+    {
+      "name": "External identities",
+      "score": 90,
+      "rating": "Green",
+      "high": 0,
+      "medium": 1,
+      "low": 0,
+      "info": 0,
+      "detail": "8 checks run"
+    },
+    {
+      "name": "Recent changes",
+      "score": 100,
+      "rating": "Green",
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "info": 1,
+      "detail": "7 checks run, 30-day lookback"
     }
   ],
   "findings": [
     {
-      "subject": "Authentication",
-      "area": "Legacy authentication",
+      "subject": "Applications and consent",
+      "area": "Consent phishing",
       "severity": "High",
+      "target": "User consent",
+      "check": "Users can consent to any app (microsoft-user-default-legacy)",
+      "fix": "Allow only verified publishers and low-impact permissions, and turn on the admin consent workflow [CISA MS.AAD.5.2v1 · CIS 5.1.5.1 · Playbook: Consent grant]"
+    },
+    {
+      "subject": "Applications and consent",
+      "area": "Privilege escalation",
+      "severity": "High",
+      "target": "Contoso Reporting",
+      "check": "Holds the Graph application permission RoleManagement.ReadWrite.Directory",
+      "fix": "Replace it with a narrower permission or remove it [IR recovery · Solorigate IOCs · Playbook: Consent grant]"
+    },
+    {
+      "subject": "Applications and consent",
+      "area": "App credential abuse",
+      "severity": "High",
+      "target": "Fabrikam Sync",
+      "check": "The service principal has its own client secret (not the app registration)",
+      "fix": "Find out who added it, and remove it if unknown [Solorigate IOCs · NSA · Mandiant APT29]"
+    },
+    {
+      "subject": "Privileged access",
+      "area": "Lateral movement from on-premises",
+      "severity": "High",
+      "target": "3 admins",
+      "check": "Hold a highly privileged role on an account synced from on-premises",
+      "fix": "Use separate cloud-only admin accounts [CISA MS.AAD.7.3v1 · CIS 1.1.1 · Protect M365 from on-premises]"
+    },
+    {
+      "subject": "Privileged access",
+      "area": "Token theft and AiTM",
+      "severity": "High",
+      "target": "Highly privileged roles",
+      "check": "No Conditional Access policy requires phishing-resistant MFA for admins",
+      "fix": "Require the Phishing-resistant MFA strength for admin roles [CISA MS.AAD.3.6v1 · CIS 5.2.2.5 · Playbook: Adversary-in-the-Middle]"
+    },
+    {
+      "subject": "Authentication",
+      "area": "MFA fatigue and phone fraud",
+      "severity": "High",
+      "target": "SMS",
+      "check": "SMS is enabled as an authentication method",
+      "fix": "Turn off SMS and voice call [CISA MS.AAD.3.5v2 · CIS 5.2.3.5 · DEV-0537]"
+    },
+    {
+      "subject": "Conditional Access and risk",
+      "area": "MFA fatigue and phone fraud",
+      "severity": "High",
+      "target": "Register security information",
+      "check": "No policy protects MFA registration",
+      "fix": "Require a managed device or trusted location to register MFA [CISA MS.AAD.3.8v1 · CIS 5.2.2.10 · DEV-0537]"
+    },
+    {
+      "subject": "Hybrid and federation",
+      "area": "Federation trust abuse",
+      "severity": "High",
+      "target": "contoso.com",
+      "check": "The domain is federated",
+      "fix": "Move to cloud authentication [Protect M365 from on-premises · NSA · IR recovery]"
+    },
+    {
+      "subject": "Conditional Access and risk",
+      "area": "Token theft and AiTM",
+      "severity": "Medium",
+      "target": "Device code flow",
+      "check": "No policy blocks the device code flow",
+      "fix": "Block device code flow for all users [CISA MS.AAD.3.9v1 · CIS 5.2.2.12]"
+    },
+    {
+      "subject": "Tenant and devices",
+      "area": "Device registration abuse",
+      "severity": "Medium",
+      "target": "Device join",
+      "check": "The registering user becomes a local admin",
+      "fix": "Don't make registering users local admins [CIS 5.1.4.4 · Playbook: Replay of PRT]"
+    },
+    {
+      "subject": "External identities",
+      "area": "Guest and cross-tenant abuse",
+      "severity": "Medium",
+      "target": "Cross-tenant default",
+      "check": "MFA from every other tenant is trusted",
+      "fix": "Trust MFA only from named partner tenants [Securing identity with Zero Trust]"
+    },
+    {
+      "subject": "Recent changes",
+      "area": "Lockout and resilience",
+      "severity": "Info",
       "target": "Conditional Access",
-      "check": "No enabled policy blocks legacy authentication",
-      "fix": "Block legacy authentication with Conditional Access, starting in report-only [Ops guide: Authentication > Legacy authentication]"
-    },
-    {
-      "subject": "Authentication",
-      "area": "Strong credentials",
-      "severity": "High",
-      "target": "2 admins",
-      "check": "Not registered for MFA",
-      "fix": "Every privileged account must have MFA. Register them now [Ops guide: Authentication > Strong credential management]"
-    },
-    {
-      "subject": "Governance",
-      "area": "Privileged account usage",
-      "severity": "High",
-      "target": "Global Administrator",
-      "check": "4 users hold it permanently (not counting emergency access accounts)",
-      "fix": "Make them eligible in PIM, so the role is activated just in time [Ops guide: Governance > Privileged account usage]"
-    },
-    {
-      "subject": "Governance",
-      "area": "Emergency access accounts",
-      "severity": "High",
-      "target": "Global Administrator",
-      "check": "Only one cloud-only account holds it permanently",
-      "fix": "Create two cloud-only emergency access accounts [Ops guide: Governance > Emergency access accounts]"
-    },
-    {
-      "subject": "Authentication",
-      "area": "Consent grants",
-      "severity": "Medium",
-      "target": "Admin consent workflow",
-      "check": "Turned off",
-      "fix": "Turn it on so people can ask for apps they can't consent to [Ops guide: Authentication > Consent grants]"
-    },
-    {
-      "subject": "Authentication",
-      "area": "Programmatic credentials",
-      "severity": "Medium",
-      "target": "Contoso Payroll Sync",
-      "check": "Uses a client secret",
-      "fix": "Use a certificate, managed identity or federated credential instead [Ops guide: Authentication > Programmatic usage of credentials]"
-    },
-    {
-      "subject": "Identity and access",
-      "area": "Licensing",
-      "severity": "Medium",
-      "target": "38 users",
-      "check": "Licenses assigned directly, not through groups",
-      "fix": "Move to group-based licensing [Ops guide: IAM > Group-based licensing]"
-    },
-    {
-      "subject": "Governance",
-      "area": "Access reviews",
-      "severity": "Medium",
-      "target": "Guests",
-      "check": "No access review covers guest accounts",
-      "fix": "Set up a recurring review of guest access [Ops guide: Governance > Access reviews to external identities]"
-    },
-    {
-      "subject": "Operations",
-      "area": "Notifications",
-      "severity": "Medium",
-      "target": "Technical contact",
-      "check": "Only one notification address",
-      "fix": "Send notifications to a distribution list with at least two recipients [Ops guide: Operations > Notifications]"
-    },
-    {
-      "subject": "Operations",
-      "area": "conditionalAccess",
-      "severity": "Low",
-      "target": "Protect your tenant with Insider Risk condition in Conditional Access policy",
-      "check": "Active Microsoft Entra recommendation (low priority)",
-      "fix": "Plan it [Ops guide: Operations > Identity secure score]"
+      "check": "4 policy changes in the last 30 days",
+      "fix": "Check each went through your change process [DEV-0537]"
     }
   ],
   "fixFirst": [
-    "Block legacy authentication with a Conditional Access policy.",
-    "Register the two admins without MFA, and make standing Global Administrators eligible in PIM.",
-    "Create a second cloud-only emergency access account."
+    "Turn off SMS and voice, and protect MFA registration with a managed-device or trusted-location policy.",
+    "Move the three synced admins to cloud-only accounts and require phishing-resistant MFA for admin roles.",
+    "Restrict user consent and remove RoleManagement.ReadWrite.Directory from Contoso Reporting."
   ],
   "manualChecks": [
-    "Assign owners to key tasks: each task in the guide has a named owner.",
-    "Microsoft Entra Connect is less than six months behind, with automatic upgrade on.",
-    "Sign-in, audit and risk logs are sent to a SIEM or Log Analytics."
+    "Entra Connect: BlockSoftMatch and BlockCloudObjectTakeoverThroughHardMatch are on.",
+    "AD FS: federatedIdpMfaBehavior isn't acceptIfMfaDoneByFederatedIdp, and the signing certificate matches your servers.",
+    "Entra sign-in, audit and risk logs go to your SIEM."
   ],
   "graphCalls": [
-    "GET /beta/identity/conditionalAccess/policies?$select=id,displayName,state,conditions,grantControls",
-    "GET /beta/reports/authenticationMethods/userRegistrationDetails?$filter=isAdmin eq true"
+    "GET /beta/policies/authorizationPolicy?$select=...",
+    "GET /beta/identity/conditionalAccess/policies?$select=id,displayName,state,conditions,grantControls,sessionControls"
   ],
   "notes": [
     "This is sample data with made-up names."
@@ -363,14 +426,15 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12px; }
     el("div", { class: "num" }, [el("div", {}, [el("b", { text: String(overall) }), el("span", { text: dialLabel }), el("i", { style: "color:" + ratingColor(overallRating), text: overallRating })])])]);
   app.appendChild(el("header", { class: "top" }, [dial, el("div", { class: "headline" }, [
     el("div", { class: "eyebrow", text: "Microsoft Entra ID" }),
-    el("h1", { text: data.title || "Entra ID Operations Report" }),
+    el("h1", { text: data.title || "Entra ID Checkup" }),
     el("div", { class: "meta", text: [data.generated, data.source].filter(Boolean).join(" · ") })]), document.getElementById("theme")]));
 
   function tile(v, k, c) { return el("div", { class: "tile", style: c ? "--c:" + c : "" }, [el("div", { class: "v", text: String(v) }), el("div", { class: "k", text: k })]); }
   app.appendChild(el("div", { class: "tiles" }, [
     tile(cards.length, subject === "Group" ? "Groups checked" : subject === "Area" ? "Areas checked" : "Policies checked"),
     tile(countBy("High"), "High", "var(--high)"), tile(countBy("Medium"), "Medium", "var(--medium)"),
-    tile(countBy("Low"), "Low", "var(--low)"), tile(countBy("Info"), "Info", "var(--info)")]));
+    tile(countBy("Low"), "Low", "var(--low)"), tile(countBy("Info"), "Info", "var(--info)")]
+    .concat((data.tiles || []).map(function (x) { return tile(x.value, x.label); }))));
 
   if ((data.funnel || []).length) {
     app.appendChild(el("h2", { text: data.funnelTitle || "Funnel" }));
@@ -409,7 +473,7 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12px; }
     toolbar.appendChild(el("button", { class: "chip", type: "button", "aria-pressed": String(s === "All"), "data-sev": s, text: s,
       onclick: function () { state.sev = s; render(); } }));
   });
-  toolbar.appendChild(el("input", { class: "search", type: "search", placeholder: "Search people, groups, checks…", "aria-label": "Search findings",
+  toolbar.appendChild(el("input", { class: "search", type: "search", placeholder: "Search apps, roles, attacks, CISA or CIS IDs…", "aria-label": "Search findings",
     oninput: function (e) { state.q = e.target.value.toLowerCase(); render(); } }));
   toolbar.appendChild(el("button", { class: "btn", type: "button", text: "Export CSV", onclick: exportCsv }));
   toolbar.appendChild(el("button", { class: "btn ghost", type: "button", text: "Print", onclick: function () { window.print(); } }));
@@ -468,7 +532,7 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12px; }
     var q = function (v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; };
     var lines = [["Severity", subject, data.areaLabel || "Area", "Target", "Check", "Fix"].map(q).join(",")].concat(
       visible().map(function (f) { return [f.severity, f.subject, f.area, f.target, f.check, f.fix].map(q).join(","); }));
-    var a = el("a", { href: URL.createObjectURL(new Blob([lines.join("\r\n")], { type: "text/csv" })), download: "EntraIdOperations-Findings.csv" });
+    var a = el("a", { href: URL.createObjectURL(new Blob([lines.join("\r\n")], { type: "text/csv" })), download: "EntraIdCheckup-Findings.csv" });
     document.body.appendChild(a); a.click(); a.remove();
   }
 
@@ -483,7 +547,7 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12px; }
   }
   if (data.prompt) {
     app.appendChild(el("details", {}, [el("summary", { text: "Run this check in Copilot Cowork" }),
-      el("p", { class: "notes", text: "Paste this prompt in Copilot Cowork or GitHub Copilot. The Entra ID Operations skill reads the tenant live through the Microsoft MCP Server for IT Admins." }),
+      el("p", { class: "notes", text: "Paste this prompt in Copilot Cowork or GitHub Copilot. The Entra ID Checkup skill reads the tenant live through the Microsoft MCP Server for IT Admins." }),
       el("pre", { text: data.prompt })]));
   }
   if ((data.notes || []).length) {
