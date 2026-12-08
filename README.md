@@ -39,6 +39,7 @@ Do these in order.
 | --- | --- | --- |
 | [Daily Summary](Daily%20Summary/readme.md) | Cowork prompts you schedule to run every day, a few minutes apart, each emailing you its result | Daily summary emails that arrive in a predictable order |
 | [Second Brain Project](Second%20Brain%20Project/readme.md) | Scheduled Cowork prompts that read your meetings, Teams, email and public sources | A personal "second brain" of Markdown notes in OneDrive that Copilot can search |
+| [Cowork Everyday Library](Cowork%20Everyday%20Library/README.md) | 50 example prompts and 50 example skills for Copilot Cowork that fit almost any role, ordered from first email jobs to research and reporting | Prompts to paste into Cowork and `SKILL.md` files you can upload |
 
 ## Connect Copilot to business apps
 
