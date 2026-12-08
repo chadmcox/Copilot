@@ -1,6 +1,6 @@
 <#PSScriptInfo
-.VERSION 2026.11
-.GUID fb39b1cc-22fb-4a8f-9caf-59be935ae574
+.VERSION 2026.12
+.GUID ad235369-a0ab-4bd4-a7c8-925d6d6efed1
 .AUTHOR Chad Cox
     https://blogs.technet.microsoft.com/chadcox/
     https://github.com/chadmcox
@@ -19,13 +19,13 @@ and (iii) to indemnify, hold harmless, and defend Us and Our suppliers from and
 against any claims or lawsuits, including attorneys` fees, that arise or result
 from the use or distribution of the Sample Code..
 .description
-Installs the Entra ID Operations skill for GitHub Copilot in VS Code and the Copilot CLI.
+Installs the Entra ID Checkup skill for GitHub Copilot in VS Code and the Copilot CLI.
 url: Use Agent Skills in VS Code - https://code.visualstudio.com/docs/agent-customization/agent-skills
 #>
 
 <#
 .SYNOPSIS
-    Installs the Entra ID Operations skill for GitHub Copilot in VS Code and the Copilot CLI.
+    Installs the Entra ID Checkup skill for GitHub Copilot in VS Code and the Copilot CLI.
 
 .DESCRIPTION
     Copies the skill (the same one Copilot Cowork uses) into a folder GitHub Copilot reads. The skill
@@ -41,7 +41,7 @@ url: Use Agent Skills in VS Code - https://code.visualstudio.com/docs/agent-cust
 
 .EXAMPLE
     .\Install-GitHubCopilotSkill.ps1
-    .\Install-GitHubCopilotSkill.ps1 -Scope Workspace -WorkspacePath "C:\Entra Operations"
+    .\Install-GitHubCopilotSkill.ps1 -Scope Workspace -WorkspacePath "C:\Entra Checkup"
 #>
 [CmdletBinding()]
 param(
@@ -49,20 +49,22 @@ param(
     [string]$WorkspacePath = (Get-Location).Path,
     [switch]$NoMcpConfig,
     [string]$McpClientId = "<REGISTERED_APP_CLIENT_ID>",
-    [string]$GitHubBaseUrl = "https://raw.githubusercontent.com/chadmcox/Copilot/main/Entra%20ID%20Operations%20Report"
+    [string]$GitHubBaseUrl = "https://raw.githubusercontent.com/chadmcox/Copilot/main/Entra%20ID%20Checkup"
 )
 
 # Stop at the first error, so a failed download never leaves a half-installed skill.
 $ErrorActionPreference = "Stop"
 
-$skillNames = @("entra-id-operations")
+$skillNames = @("entra-id-checkup")
 $mcpUrl = "https://mcp.svc.cloud.microsoft/admin"
 
 # Every file to install: where it is in this solution folder, and where it goes under the skills folder.
 $files = @(
-    @{ Source = "Cowork/plugin/skills/entra-id-operations/SKILL.md"; Target = "entra-id-operations/SKILL.md" },
-    @{ Source = "Cowork/plugin/skills/entra-id-operations/references/rules.md"; Target = "entra-id-operations/references/rules.md" },
-    @{ Source = "Cowork/plugin/skills/entra-id-operations/assets/report-template.html"; Target = "entra-id-operations/assets/report-template.html" }
+    @{ Source = "Cowork/plugin/skills/entra-id-checkup/SKILL.md"; Target = "entra-id-checkup/SKILL.md" },
+    @{ Source = "Cowork/plugin/skills/entra-id-checkup/references/security-rules.md"; Target = "entra-id-checkup/references/security-rules.md" },
+    @{ Source = "Cowork/plugin/skills/entra-id-checkup/references/operations-rules.md"; Target = "entra-id-checkup/references/operations-rules.md" },
+    @{ Source = "Cowork/plugin/skills/entra-id-checkup/references/guidance.md"; Target = "entra-id-checkup/references/guidance.md" },
+    @{ Source = "Cowork/plugin/skills/entra-id-checkup/assets/report-template.html"; Target = "entra-id-checkup/assets/report-template.html" }
 )
 
 function Get-SkillsFolder {
@@ -133,4 +135,4 @@ Write-Host "Installed the skill in $skillsFolder."
 if ($Scope -eq "User") {
     Write-Host "The skill needs the IT Admins MCP in VS Code. Add it once: run MCP: Open User Configuration and add 'mcp-admin' with url $mcpUrl and oauth clientId set to your app's Application (client) ID (see the readme)"
 }
-Write-Host "In VS Code, open Copilot Chat in Agent mode and type /$($skillNames[0]), or ask: Run the Entra ID operations report."
+Write-Host "In VS Code, open Copilot Chat in Agent mode and type /$($skillNames[0]), or ask: Run the Entra ID checkup."

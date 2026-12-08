@@ -1,0 +1,28 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.29/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.29",
+  "version": "3.0.0",
+  "id": "00000000-0000-0000-0000-000000000000",
+  "developer": {
+    "name": "Entra ID Checkup",
+    "websiteUrl": "https://github.com/chadmcox/Copilot/tree/main/Entra%20ID%20Checkup",
+    "privacyUrl": "https://github.com/chadmcox/Copilot/blob/main/Entra%20ID%20Checkup/Cowork/readme.md#privacy",
+    "termsOfUseUrl": "https://github.com/chadmcox/Copilot/blob/main/Entra%20ID%20Checkup/Cowork/readme.md#terms"
+  },
+  "name": {
+    "short": "Entra ID Checkup",
+    "full": "Entra ID Checkup for Copilot Cowork"
+  },
+  "description": {
+    "short": "Read-only Entra ID security and operations checkup",
+    "full": "Checks a Microsoft Entra tenant for security gaps (CISA SCuBA, CIS, the Entra Attack and Defense Playbook and Microsoft, NSA and Mandiant incident guidance) and operations problems (Microsoft Entra operations reference guide). Scores each area and explains each fix. Reads Entra through the Microsoft MCP Server for IT Admins. Read-only. Needs the Microsoft Admin Connectors plugin for live reads."
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "accentColor": "#0078D4",
+  "agentSkills": [
+    { "folder": "./skills/entra-id-checkup" }
+  ]
+}

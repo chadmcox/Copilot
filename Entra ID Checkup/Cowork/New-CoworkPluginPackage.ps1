@@ -19,13 +19,13 @@ and (iii) to indemnify, hold harmless, and defend Us and Our suppliers from and
 against any claims or lawsuits, including attorneys` fees, that arise or result
 from the use or distribution of the Sample Code..
 .description
-Builds the Entra ID Security Review plugin .zip, or the skill-only .zip, for Copilot Cowork.
+Builds the Entra ID Checkup plugin .zip, or the skill-only .zip, for Copilot Cowork.
 url: Build plugins for Copilot Cowork - https://learn.microsoft.com/copilot/cowork/cowork-plugin-development
 #>
 
 <#
 .SYNOPSIS
-    Builds the Entra ID Security Review plugin .zip, or the skill-only .zip, for Copilot Cowork.
+    Builds the Entra ID Checkup plugin .zip, or the skill-only .zip, for Copilot Cowork.
 
 .DESCRIPTION
     Copies the plugin folder, puts a new app ID into manifest.json, and zips it. The plugin has
@@ -50,8 +50,8 @@ url: Build plugins for Copilot Cowork - https://learn.microsoft.com/copilot/cowo
 param(
     [Parameter(Mandatory, ParameterSetName = "Skill")][switch]$SkillOnly,
     [string]$AppId = [guid]::NewGuid().ToString(),
-    [string]$OutputFile = $(if ($SkillOnly) { ".\entra-id-security-review.zip" } else { ".\EntraIdSecurityReview-Cowork.zip" }),
-    [string]$GitHubBaseUrl = "https://raw.githubusercontent.com/chadmcox/Copilot/main/Entra%20ID%20Security%20Review/Cowork/plugin"
+    [string]$OutputFile = $(if ($SkillOnly) { ".\entra-id-checkup.zip" } else { ".\EntraIdCheckup-Cowork.zip" }),
+    [string]$GitHubBaseUrl = "https://raw.githubusercontent.com/chadmcox/Copilot/main/Entra%20ID%20Checkup/Cowork/plugin"
 )
 
 # Stop at the first error, so a failed download never produces a broken zip.
@@ -62,10 +62,11 @@ $pluginFiles = @(
     "manifest.json",
     "color.png",
     "outline.png",
-    "skills/entra-id-security-review/SKILL.md",
-    "skills/entra-id-security-review/references/rules.md",
-    "skills/entra-id-security-review/references/guidance.md",
-    "skills/entra-id-security-review/assets/report-template.html"
+    "skills/entra-id-checkup/SKILL.md",
+    "skills/entra-id-checkup/references/security-rules.md",
+    "skills/entra-id-checkup/references/operations-rules.md",
+    "skills/entra-id-checkup/references/guidance.md",
+    "skills/entra-id-checkup/assets/report-template.html"
 )
 
 function Copy-PluginFolder([string]$Destination) {
@@ -114,7 +115,7 @@ function New-ZipFile([string]$Source, [string]$Destination, [string]$Prefix = ""
     finally { $zip.Dispose() }
 }
 
-$work = Join-Path ([System.IO.Path]::GetTempPath()) "EntraIdSecurityReview-Cowork"
+$work = Join-Path ([System.IO.Path]::GetTempPath()) "EntraIdCheckup-Cowork"
 Remove-Item $work -Recurse -Force -ErrorAction SilentlyContinue
 
 if (Test-PluginFolder) {
@@ -127,7 +128,7 @@ else {
 
 if ($SkillOnly) {
     # The skill upload wants one folder holding SKILL.md and its references, and nothing else.
-    New-ZipFile (Join-Path $work "skills/entra-id-security-review") $OutputFile "entra-id-security-review/"
+    New-ZipFile (Join-Path $work "skills/entra-id-checkup") $OutputFile "entra-id-checkup/"
     Write-Host "Saved $OutputFile. In Copilot Cowork, open Customize > Skills > Add > Upload skill and choose it."
 }
 else {
