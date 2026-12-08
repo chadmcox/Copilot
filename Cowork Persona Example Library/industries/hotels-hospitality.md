@@ -12,7 +12,7 @@ Start a workshop with these.
 
 ## How to read this page
 
-Each persona has a **quick win**, a **hand-off** and a **recurring** ask. Systems marked *(confirm)* vary by company. Anything that sends, posts or schedules is a draft. Details: [How to use](../README.md#how-to-use).
+Each persona has a **quick win**, a **hand-off** and a **recurring** ask. Quick wins and recurring asks are written as scheduled tasks; hand-offs run on demand. Systems marked *(confirm)* vary by company. Anything that sends, posts or schedules is a draft. Details: [How to use](../README.md#how-to-use).
 
 **Why the two industry personas:** Revenue Management and Events & Catering are core hotel profit drivers with distinct workflows.
 
@@ -44,7 +44,7 @@ Each persona has a **quick win**, a **hand-off** and a **recurring** ask. System
 **Duty:** Manage hotel accounting, forecasting, payroll and P&L reporting.  
 **Systems:** Power BI, ERP/Accounting (confirm; e.g., Sun Systems), PMS (confirm; e.g., Opera)
 
-- **Quick win:** "Which city-ledger AR items are over 60 days?" → Excel workbook
+- **Quick win:** "On the first business day of each month at 7 AM, list which city-ledger AR items are over 60 days" → Excel workbook
 - **Hand-off:** "Analyze RevPAR, GOP and labor cost vs. budget and departmental cost per occupied room across the portfolio, and prepare the monthly P&L review for ownership" → PowerPoint deck
 - **Recurring:** "Every morning, summarize yesterday's flash report for [property]" → scheduled digest
 
@@ -54,7 +54,7 @@ Each persona has a **quick win**, a **hand-off** and a **recurring** ask. System
 **Duty:** Lead hotel recruitment, onboarding, training and associate relations.  
 **Systems:** HRIS (confirm; e.g., Workday), Scheduling system (confirm)
 
-- **Quick win:** "Who starts this week at [property] and which reqs are still open?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list who starts this week at [property] and which reqs are still open" → Excel workbook
 - **Hand-off:** "Analyze turnover by department and tenure, add engagement survey comments, and prepare the associate engagement update for the executive committee" → Word doc
 - **Recurring:** "On the 1st of each month, list food handler and alcohol service certifications expiring and draft reminders" → email drafts
 
@@ -64,7 +64,7 @@ Each persona has a **quick win**, a **hand-off** and a **recurring** ask. System
 **Duty:** Clean and prepare guest rooms to brand standards.  
 **Systems:** Housekeeping app (confirm; e.g., HotSOS), PMS (confirm)
 
-- **Quick win:** "What are my room assignments, checkouts and guest requests today?" → Word doc (one page)
+- **Quick win:** "Every day at 6 AM, list my room assignments, checkouts and guest requests today" → Word doc (one page)
 - **Hand-off:** "Pull this week's brand-standard updates and guest comments on my rooms into one page" → Word doc (one page)
 - **Recurring:** "At the start of each shift, list rush rooms and early check-ins on my floor" → scheduled digest
 
@@ -74,7 +74,7 @@ Each persona has a **quick win**, a **hand-off** and a **recurring** ask. System
 **Duty:** Inspect rooms, assign boards and lead room attendants.  
 **Systems:** Housekeeping app (confirm), PMS (confirm)
 
-- **Quick win:** "Which attendants are nearing overtime this week?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which attendants are nearing overtime this week" → Excel workbook
 - **Hand-off:** "Analyze minutes per room vs. standard and cleanliness scores by floor, add guest feedback, and prepare the pre-shift huddle" → Word doc (one page)
 - **Recurring:** "Every morning, summarize room status, inspections and out-of-order rooms" → scheduled digest
 
@@ -84,7 +84,7 @@ Each persona has a **quick win**, a **hand-off** and a **recurring** ask. System
 **Duty:** Run brand audits, guest feedback programs and corrective actions.  
 **Systems:** Guest survey platform (confirm; e.g., Medallia), Reputation tool (confirm)
 
-- **Quick win:** "What new reviews and survey alerts came in for [property]?" → Word doc (one page)
+- **Quick win:** "Every Monday at 7 AM, tell me what new reviews and survey alerts came in for [property]" → Word doc (one page)
 - **Hand-off:** "Analyze guest satisfaction drivers for the quarter, compare review scores across the portfolio, and prepare the brand audit readiness deck" → PowerPoint deck
 - **Recurring:** "Every day, draft responses to new online reviews for approval" → email drafts
 
@@ -94,7 +94,7 @@ Each persona has a **quick win**, a **hand-off** and a **recurring** ask. System
 **Duty:** Source F&B, amenities and operating supplies within budget.  
 **Systems:** Procurement system (confirm; e.g., Birchstreet), Inventory system (confirm)
 
-- **Quick win:** "Which POs are open and which deliveries are late for [property]?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which POs are open and which deliveries are late for [property]" → Excel workbook
 - **Hand-off:** "Compare contract pricing to invoices and F&B cost variances by supplier, and prepare the supplier review deck" → PowerPoint deck
 - **Recurring:** "Every Monday, summarize par-level shortages reported by departments" → scheduled digest
 
@@ -106,7 +106,7 @@ Related example skill: [supplier-risk-tracker](../skills/supplier-risk-tracker.m
 **Duty:** Oversee guest and associate safety, incidents and emergency readiness.  
 **Systems:** Incident reporting system (confirm), Life-safety system (confirm)
 
-- **Quick win:** "Which fire drills and life-safety inspections are overdue?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which fire drills and life-safety inspections are overdue" → Excel workbook
 - **Hand-off:** "Analyze associate injury trends by department and incident rates across the portfolio, and prepare the emergency preparedness briefing" → Word doc
 - **Recurring:** "Every morning, summarize last night's security incidents" → scheduled digest
 
@@ -118,7 +118,7 @@ Related example skill: [safety-incident-brief](../skills/safety-incident-brief.m
 **Duty:** Repair and maintain rooms, HVAC, plumbing and building systems.  
 **Systems:** Work order system (confirm; e.g., HotSOS), Building management system (confirm)
 
-- **Quick win:** "Which work orders and out-of-order rooms are on my list?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which work orders and out-of-order rooms are on my list" → Excel workbook
 - **Hand-off:** "Analyze recurring room defects by type and energy use vs. occupancy, and prepare the preventive maintenance status brief" → Word doc
 - **Recurring:** "At the end of each shift, draft my handover from open work orders and notes" → Word doc (one page)
 
@@ -130,7 +130,7 @@ Related example skill: [shift-handover-digest](../skills/shift-handover-digest.m
 **Duty:** Drive group, corporate and leisure revenue through sales and campaigns.  
 **Systems:** Dynamics 365, Sales & catering system (confirm; e.g., Delphi), Revenue management system (confirm)
 
-- **Quick win:** "Which accounts have RFPs due this month?" → Excel workbook
+- **Quick win:** "On the first business day of each month at 7 AM, list which accounts have RFPs due this month" → Excel workbook
 - **Hand-off:** "Analyze group pace vs. last year and channel mix and acquisition cost, and prepare the sales strategy deck for the revenue meeting" → PowerPoint deck
 - **Recurring:** "Every Monday, summarize group leads and tentative bookings" → scheduled digest
 
@@ -140,7 +140,7 @@ Related example skill: [shift-handover-digest](../skills/shift-handover-digest.m
 **Duty:** Lead front desk, guest relations and service recovery.  
 **Systems:** Dynamics 365, PMS (confirm), Guest messaging platform (confirm)
 
-- **Quick win:** "Which VIPs arrive today and what did they request?" → Word doc (one page)
+- **Quick win:** "Every day at 6 AM, list which VIPs arrive today and what did they request" → Word doc (one page)
 - **Hand-off:** "For [guest]'s complaint, gather the folio, case notes, messages and compensation already given, and draft the apology letter" → Word doc + email draft
 - **Recurring:** "Every morning, list open guest cases and compensation given" → scheduled digest
 
@@ -152,7 +152,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Lead hotel operations, guest experience and financial results.  
 **Systems:** PMS (confirm), Revenue management system (confirm)
 
-- **Quick win:** "What are the open action items from executive committee meetings?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list the open action items from executive committee meetings" → Excel workbook
 - **Hand-off:** "Analyze RevPAR index vs. comp set and departmental KPIs vs. budget, and prepare the owner's quarterly review" → PowerPoint deck
 - **Recurring:** "Every morning, summarize the flash report, arrivals, open guest issues and overnight incidents" → scheduled digest
 
@@ -162,7 +162,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Support hotel systems, networks and guest technology.  
 **Systems:** IT service management (confirm), Network management (confirm)
 
-- **Quick win:** "Which IT tickets and outages are open?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which IT tickets and outages are open" → Excel workbook
 - **Hand-off:** "Analyze guest Wi-Fi complaints, vendor patch notices and technology spend vs. budget, and prepare the PMS upgrade readiness deck" → PowerPoint deck
 - **Recurring:** "Before planned downtime, draft the associate notice" → Teams post draft
 
@@ -172,7 +172,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Lead regional portfolio performance, owners and brand standards.  
 **Systems:** Power BI, ERP (confirm), Business intelligence (confirm)
 
-- **Quick win:** "What did GMs escalate this week?" → Word doc (one page)
+- **Quick win:** "Every Friday at 3 PM, tell me what GMs escalated this week" → Word doc (one page)
 - **Hand-off:** "Analyze GOP margin trends and guest satisfaction across the portfolio, and build the owner relations deck" → PowerPoint deck
 - **Recurring:** "Every Monday, send the portfolio scorecard" → scheduled digest
 
@@ -182,7 +182,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Optimize pricing, inventory and distribution to maximize RevPAR.  
 **Systems:** Revenue management system (confirm; e.g., IDeaS), Rate shopping tool (confirm)
 
-- **Quick win:** "Which dates have displacement risk from groups?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which dates have displacement risk from groups" → Excel workbook
 - **Hand-off:** "Pull pickup and pace for the next 30 days, rate positioning vs. comp set and OTA vs. direct performance, and prepare the weekly revenue meeting deck" → PowerPoint deck
 - **Recurring:** "Each week, draft the pricing recommendation to the GM" → email draft
 
@@ -192,7 +192,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Sell and execute banquets, meetings and weddings.  
 **Systems:** Sales & catering system (confirm), Event management (confirm)
 
-- **Quick win:** "What BEOs changed this week?" → Excel workbook
+- **Quick win:** "Every Friday at 3 PM, tell me what BEOs changed this week" → Excel workbook
 - **Hand-off:** "Gather client requests for [event] from email, the BEOs and the floor plan, and prepare the pre-con brief" → Word doc + meeting invite draft
 - **Recurring:** "Every Monday, compare event margins by type for last week's events" → scheduled digest
 

@@ -12,7 +12,7 @@ Start a workshop with these.
 
 ## How to read this page
 
-Each persona has a **quick win**, a **hand-off** and a **recurring** ask. Systems marked *(confirm)* vary by company. Anything that sends, posts or schedules is a draft. Details: [How to use](../README.md#how-to-use).
+Each persona has a **quick win**, a **hand-off** and a **recurring** ask. Quick wins and recurring asks are written as scheduled tasks; hand-offs run on demand. Systems marked *(confirm)* vary by company. Anything that sends, posts or schedules is a draft. Details: [How to use](../README.md#how-to-use).
 
 **Why the two industry personas:** Regulatory Affairs Specialist chosen because FDA/EU MDR submissions gate market access; Clinical Specialist chosen because case coverage and surgeon support drive adoption and feedback.
 
@@ -44,7 +44,7 @@ Each persona has a **quick win**, a **hand-off** and a **recurring** ask. System
 **Duty:** Manage plant costing, inventory reserves, and monthly close.  
 **Systems:** ERP (confirm; e.g., SAP or Oracle)
 
-- **Quick win:** "What close tasks are open in Teams, by owner?" → Excel workbook
+- **Quick win:** "Every weekday during close at 7 AM, list close tasks open in Teams, by owner" → Excel workbook
 - **Hand-off:** "Analyze standard vs. actual cost on top catheter and implant SKUs, add scrap and reserve items, and prepare the plant month-end results deck" → PowerPoint deck
 - **Recurring:** "Before each close, gather scrap and inventory reserve items into the close tracker" → Excel workbook
 
@@ -54,7 +54,7 @@ Each persona has a **quick win**, a **hand-off** and a **recurring** ask. System
 **Duty:** Support plant staffing, training compliance, and retention.  
 **Systems:** HCM (confirm), LMS (confirm)
 
-- **Quick win:** "Which cleanroom operator reqs are open and aging?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which cleanroom operator reqs are open and aging" → Excel workbook
 - **Hand-off:** "Analyze turnover by shift and site and training-to-floor time across sites, and prepare the workforce update for plant leadership" → Word doc
 - **Recurring:** "Every Friday, report onboarding and GMP training status for new hires" → scheduled digest
 
@@ -64,7 +64,7 @@ Each persona has a **quick win**, a **hand-off** and a **recurring** ask. System
 **Duty:** Assemble devices in cleanroom per work instructions and DHR.  
 **Systems:** MES/eDHR (confirm), eQMS (confirm; e.g., MasterControl)
 
-- **Quick win:** "Which DCOs since my last shift affect my job?" → Word doc (one page)
+- **Quick win:** "Every weekday at 6 AM, list which DCOs since my last shift affect my job" → Word doc (one page)
 - **Hand-off:** "Pull today's work orders, WI revisions and recent nonconformances on my line into one page with the common causes" → Word doc (one page)
 - **Recurring:** "At the end of each shift, draft my handoff with lots in progress and missing components" → Word doc (one page)
 
@@ -76,7 +76,7 @@ Related example skill: [shift-handover-digest](../skills/shift-handover-digest.m
 **Duty:** Lead cleanroom production to meet quality, compliance, and output targets.  
 **Systems:** MES/eDHR (confirm), ERP (confirm; e.g., SAP or Oracle)
 
-- **Quick win:** "Who's trained and available to cover second shift?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, tell me who's trained and available to cover second shift" → Excel workbook
 - **Hand-off:** "Analyze two weeks of yield losses by line and DHR exceptions, and summarize output vs. plan for the operations manager" → Word doc
 - **Recurring:** "At the start of each shift, build my huddle from yesterday's yield, DHR exceptions and safety notes" → Word doc (one page)
 
@@ -88,7 +88,7 @@ Related example skill: [shift-handover-digest](../skills/shift-handover-digest.m
 **Duty:** Drive CAPA, nonconformance, and ISO 13485/FDA QMSR compliance.  
 **Systems:** eQMS (confirm; e.g., MasterControl)
 
-- **Quick win:** "Summarize today's MRB meeting into decisions and owners" → Word doc (one page)
+- **Quick win:** "Every weekday at 5 PM, summarize today's MRB meeting into decisions and owners" → Word doc (one page)
 - **Hand-off:** "Analyze complaint trends on [device] with a Pareto of failure modes, add open CAPAs, and prepare the CAPA effectiveness summary for management review" → PowerPoint deck
 - **Recurring:** "Every Monday, update the NCR and CAPA aging tracker" → Excel workbook
 
@@ -100,7 +100,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Source components and sterilization services; manage supplier quality.  
 **Systems:** ERP (confirm; e.g., SAP or Oracle), supplier portal (confirm)
 
-- **Quick win:** "Which components are at shortage risk from supplier emails and MRP?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which components are at shortage risk from supplier emails and MRP" → Excel workbook
 - **Hand-off:** "Analyze supplier lead times and price trends for resins and electronics, compare sterilization service quotes, and draft the supplier escalation for late deliveries" → Word doc + email draft
 - **Recurring:** "Every Friday, summarize planner expedite requests" → scheduled digest
 
@@ -112,7 +112,7 @@ Related example skill: [supplier-risk-tracker](../skills/supplier-risk-tracker.m
 **Duty:** Lead site safety, EtO/chemical handling, and environmental compliance.  
 **Systems:** EHS system (confirm)
 
-- **Quick win:** "Which corrective actions from the last inspection are still open?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which corrective actions from the last inspection are still open" → Excel workbook
 - **Hand-off:** "Analyze ergonomic injury trends in assembly and training completion by department, and draft the chemical handling safety alert" → Word doc + Teams post draft
 - **Recurring:** "Every Friday, update the near-miss trend tracker" → Excel workbook
 
@@ -124,7 +124,7 @@ Related example skill: [safety-incident-brief](../skills/safety-incident-brief.m
 **Duty:** Install, maintain, and repair imaging or surgical systems at hospitals.  
 **Systems:** Field service mgmt (confirm), eQMS (confirm; e.g., MasterControl)
 
-- **Quick win:** "Which service cases are open and what parts are on order?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which service cases are open and what parts are on order" → Excel workbook
 - **Hand-off:** "For tomorrow's PM at [hospital], gather emails, service history and software versions into a job pack" → Word doc
 - **Recurring:** "After each visit, draft the service report summary to the biomed team" → email draft
 
@@ -134,7 +134,7 @@ Related example skill: [safety-incident-brief](../skills/safety-incident-brief.m
 **Duty:** Grow device sales with hospitals, IDNs, and surgeons in territory.  
 **Systems:** Dynamics 365, GPO contract data (confirm)
 
-- **Quick win:** "Which contracts expire this quarter?" → Excel workbook
+- **Quick win:** "On the first business day of each month at 7 AM, list which contracts expire this quarter" → Excel workbook
 - **Hand-off:** "Analyze territory sales by account vs. quota and competitive conversions, and prepare for the [hospital] value analysis committee" → PowerPoint deck
 - **Recurring:** "After each case, draft the follow-up to the surgeon" → email draft
 
@@ -144,7 +144,7 @@ Related example skill: [safety-incident-brief](../skills/safety-incident-brief.m
 **Duty:** Manage orders, backorders, and returns for hospitals and distributors.  
 **Systems:** Dynamics 365, ERP (confirm; e.g., SAP or Oracle)
 
-- **Quick win:** "Which open backorders have promised dates this week?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which open backorders have promised dates this week" → Excel workbook
 - **Hand-off:** "Analyze return reasons by product family and fill rates by key account, and draft the backorder notice to customers for [product]" → Word doc + email drafts
 - **Recurring:** "Every morning, summarize order inquiries and draft replies with ship dates" → email drafts
 
@@ -156,7 +156,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Run site production, cleanroom facilities, and validation readiness.  
 **Systems:** MES/eDHR (confirm), CMMS (confirm)
 
-- **Quick win:** "Which calibrations and PMs are overdue?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which calibrations and PMs are overdue" → Excel workbook
 - **Hand-off:** "Analyze capacity vs. demand by line next quarter and cleanroom environmental monitoring results, and prepare the site operations review" → PowerPoint deck
 - **Recurring:** "Every morning, build my brief from overnight production, quality and facility alarms" → Word doc (one page)
 
@@ -166,7 +166,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Design devices under design controls; maintain DHF and risk files.  
 **Systems:** PLM (confirm; e.g., Windchill), eQMS (confirm; e.g., MasterControl)
 
-- **Quick win:** "Which design change orders are open and where are they?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which design change orders are open and where are they" → Excel workbook
 - **Hand-off:** "Analyze verification results and gaps against design inputs, find the ISO 14971 risk file updates needed, and draft the design review agenda and invite" → Word doc + meeting invite draft
 - **Recurring:** "Every Friday, pull action items from this week's project meetings" → Excel workbook
 
@@ -176,7 +176,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Own business P&L, compliance posture, and growth.  
 **Systems:** ERP (confirm; e.g., SAP or Oracle)
 
-- **Quick win:** "What are today's top issues across sites?" → Word doc (one page)
+- **Quick win:** "Every weekday at 5 PM, list today's top issues across sites" → Word doc (one page)
 - **Hand-off:** "Analyze margin and backorders vs. plan and site KPIs (yield, OTD, complaints), and prepare the quarterly business review" → PowerPoint deck
 - **Recurring:** "Every Friday, summarize regulatory and quality escalations" → scheduled digest
 
@@ -186,7 +186,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Prepare 510(k)/EU MDR submissions and manage regulatory changes.  
 **Systems:** eQMS (confirm; e.g., MasterControl), RIM system (confirm)
 
-- **Quick win:** "Which design changes need a regulatory filing?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which design changes need a regulatory filing" → Excel workbook
 - **Hand-off:** "Gather the FDA additional information request, the relevant design history and test data, and draft the response outline" → Word doc
 - **Recurring:** "Every month, list upcoming registration renewals by country" → scheduled digest
 
@@ -196,7 +196,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Support surgeons and clinical staff during device procedures.  
 **Systems:** Dynamics 365, case-coverage scheduling (confirm)
 
-- **Quick win:** "Which in-service trainings are coming up?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which in-service trainings are coming up" → Excel workbook
 - **Hand-off:** "Analyze case volume and device usage by account and surgeon feedback themes, and write the product feedback summary for marketing" → Word doc
 - **Recurring:** "Every afternoon, build tomorrow's case coverage brief" → Word doc (one page)
 

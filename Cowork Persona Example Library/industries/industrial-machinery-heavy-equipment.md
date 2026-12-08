@@ -12,7 +12,7 @@ Start a workshop with these.
 
 ## How to read this page
 
-Each persona has a **quick win**, a **hand-off** and a **recurring** ask. Systems marked *(confirm)* vary by company. Anything that sends, posts or schedules is a draft. Details: [How to use](../README.md#how-to-use).
+Each persona has a **quick win**, a **hand-off** and a **recurring** ask. Quick wins and recurring asks are written as scheduled tasks; hand-offs run on demand. Systems marked *(confirm)* vary by company. Anything that sends, posts or schedules is a draft. Details: [How to use](../README.md#how-to-use).
 
 **Why the two industry personas:** Applications/Sales Engineer chosen because engineer-to-order configuration drives wins and margin; Project Manager chosen because custom equipment orders need milestone and change-order control through commissioning.
 
@@ -44,7 +44,7 @@ Each persona has a **quick win**, a **hand-off** and a **recurring** ask. System
 **Duty:** Manage job costing, WIP, and project margins for equipment builds.  
 **Systems:** Power BI, ERP (confirm; e.g., SAP or Infor)
 
-- **Quick win:** "Which open machine builds have cost overruns from close emails?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which open machine builds have cost overruns from close emails" → Excel workbook
 - **Hand-off:** "Analyze project margin erosion by product line and steel and component cost changes, and draft the month-end WIP narrative for the CFO" → Word doc
 - **Recurring:** "Before each close, list open warranty accrual questions" → scheduled digest
 
@@ -54,7 +54,7 @@ Each persona has a **quick win**, a **hand-off** and a **recurring** ask. System
 **Duty:** Recruit and retain welders, machinists, and assemblers.  
 **Systems:** HRIS (confirm)
 
-- **Quick win:** "Which welder and machinist reqs are open and how long?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which welder and machinist reqs are open and how long" → Excel workbook
 - **Hand-off:** "Analyze turnover by trade and tenure and certification coverage by shift, and draft the apprenticeship program update for leadership" → Word doc
 - **Recurring:** "Each month, build the onboarding checklist for new assemblers starting" → Word doc
 
@@ -64,7 +64,7 @@ Each persona has a **quick win**, a **hand-off** and a **recurring** ask. System
 **Duty:** Fabricate, weld, machine, and assemble components per drawings.  
 **Systems:** MES (confirm)
 
-- **Quick win:** "Which parts are missing for today's assembly?" → Excel workbook
+- **Quick win:** "Every weekday at 6 AM, list which parts are missing for today's assembly" → Excel workbook
 - **Hand-off:** "Pull today's jobs, drawing revisions from pass-downs and repeat fit-up issues on my station into one page" → Word doc (one page)
 - **Recurring:** "At the end of each shift, draft my pass-down with jobs in progress and fixture issues" → Word doc (one page)
 
@@ -76,7 +76,7 @@ Related example skill: [shift-handover-digest](../skills/shift-handover-digest.m
 **Duty:** Lead assembly bays to meet schedule, quality, and safety.  
 **Systems:** MES (confirm)
 
-- **Quick win:** "Which crew certifications expire this month?" → Excel workbook
+- **Quick win:** "On the first business day of each month at 7 AM, list which crew certifications expire this month" → Excel workbook
 - **Hand-off:** "Analyze schedule adherence, labor hours per unit and rework hours across bays, and prepare my weekly bay review" → PowerPoint deck
 - **Recurring:** "At the start of each shift, build my brief from shortages, holds and pass-downs" → Word doc (one page)
 
@@ -88,7 +88,7 @@ Related example skill: [shift-handover-digest](../skills/shift-handover-digest.m
 **Duty:** Manage inspections, NCRs, CAPAs, and ISO 9001 audits.  
 **Systems:** QMS (confirm)
 
-- **Quick win:** "What NCRs and holds came in yesterday?" → Excel workbook
+- **Quick win:** "Every weekday at 6 AM, tell me what NCRs and holds came in yesterday" → Excel workbook
 - **Hand-off:** "Analyze weld and machining defects by supplier and cell, compare warranty failure modes with factory test results, and draft the CAPA update for the [customer] warranty claim" → Word doc
 - **Recurring:** "Every Monday, list past-due CAPAs and audit findings" → scheduled digest
 
@@ -100,7 +100,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Source castings, steel, hydraulics, and engines; manage supplier risk.  
 **Systems:** ERP (confirm)
 
-- **Quick win:** "Which shortages put machine ship dates at risk?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which shortages put machine ship dates at risk" → Excel workbook
 - **Hand-off:** "Analyze lead-time trends for castings and hydraulics and supplier scorecards, and draft the escalation to [supplier] on late [part]" → Word doc + email draft
 - **Recurring:** "Every Monday, summarize late supplier shipments for this week's builds" → scheduled digest
 
@@ -112,7 +112,7 @@ Related example skill: [supplier-risk-tracker](../skills/supplier-risk-tracker.m
 **Duty:** Manage machine guarding, lockout/tagout, and OSHA compliance.  
 **Systems:** EHS system (confirm)
 
-- **Quick win:** "Which safety training and inspections are overdue?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which safety training and inspections are overdue" → Excel workbook
 - **Hand-off:** "Analyze injury trends by area and task and recordable rates vs. targets by plant, and prepare the quarterly EHS review" → PowerPoint deck
 - **Recurring:** "Every morning, summarize yesterday's incidents and near misses" → scheduled digest
 
@@ -124,7 +124,7 @@ Related example skill: [safety-incident-brief](../skills/safety-incident-brief.m
 **Duty:** Install, commission, and repair equipment at customer sites.  
 **Systems:** Field service system (confirm)
 
-- **Quick win:** "What jobs do I have today and are the parts available?" → Excel workbook
+- **Quick win:** "Every weekday at 6 AM, list my jobs for today and whether the parts are available" → Excel workbook
 - **Hand-off:** "Gather my job notes, test results and punch list from [customer]'s install, and draft the commissioning report" → Word doc
 - **Recurring:** "Every Thursday, list parts to stage for next week's jobs" → Excel workbook
 
@@ -134,7 +134,7 @@ Related example skill: [safety-incident-brief](../skills/safety-incident-brief.m
 **Duty:** Sell equipment through dealers and direct accounts in territory.  
 **Systems:** Dynamics 365, Dealer management system (confirm)
 
-- **Quick win:** "Summarize recent activity with [dealer] before my visit" → Word doc (one page)
+- **Quick win:** "Every weekday at 7 AM, check my calendar for visits with [dealer] today and summarize recent activity for each" → Word doc (one page)
 - **Hand-off:** "Analyze pipeline and win rates by product and territory and dealer inventory vs. retail sales, and prepare the dealer review" → PowerPoint deck
 - **Recurring:** "After each equipment demo, draft the follow-up to the customer" → email draft
 
@@ -144,7 +144,7 @@ Related example skill: [safety-incident-brief](../skills/safety-incident-brief.m
 **Duty:** Handle parts orders, warranty claims, and customer inquiries.  
 **Systems:** Dynamics 365, ERP (confirm)
 
-- **Quick win:** "Which machine-down parts requests are urgent today?" → Excel workbook
+- **Quick win:** "Every weekday at 6 AM, list which machine-down parts requests are urgent today" → Excel workbook
 - **Hand-off:** "Analyze warranty claim volume and cost by model and parts fill rate by DC, and draft the parts delay update to [customer]" → Word doc + email draft
 - **Recurring:** "Every Monday, list open warranty claims needing documentation" → scheduled digest
 
@@ -156,7 +156,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Run plant uptime, maintenance, and facility capacity.  
 **Systems:** CMMS (confirm)
 
-- **Quick win:** "What equipment downtime happened overnight?" → Word doc (one page)
+- **Quick win:** "Every weekday at 6 AM, tell me what equipment downtime happened overnight" → Word doc (one page)
 - **Hand-off:** "Analyze machine tool availability, PM compliance and energy cost per unit, and prepare the plant capacity review" → PowerPoint deck
 - **Recurring:** "Before a planned crane shutdown, draft the notice to production" → email draft
 
@@ -166,7 +166,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Design machines and components; manage ECOs and testing.  
 **Systems:** PLM (confirm), CAD (confirm)
 
-- **Quick win:** "What actions came out of the design review?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, tell me what actions came out of the design review" → Excel workbook
 - **Hand-off:** "Analyze field failure data and prototype test results vs. spec, and prepare the design improvement proposal" → Word doc
 - **Recurring:** "When an ECO is released, draft the change summary for production" → Word doc (one page)
 
@@ -176,7 +176,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Lead growth, profitability, and operational performance.  
 **Systems:** Power BI, ERP (confirm)
 
-- **Quick win:** "Give me a brief on shipments, backlog and escalations" → Word doc (one page)
+- **Quick win:** "Every Monday at 7 AM, give me a brief on shipments, backlog and escalations" → Word doc (one page)
 - **Hand-off:** "Analyze backlog, margin and on-time delivery trends and plant KPIs vs. plan, and draft my all-hands message on quarterly results" → Word doc
 - **Recurring:** "Every Friday, list top customer and dealer escalations" → scheduled digest
 
@@ -186,7 +186,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Configure custom machines and quotes to customer requirements.  
 **Systems:** CPQ (confirm)
 
-- **Quick win:** "Which configuration questions are still open with customers?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which configuration questions are still open with customers" → Excel workbook
 - **Hand-off:** "Turn the RFQ emails for [customer] into requirements, compare lead times of standard vs. custom options, and draft the technical proposal" → Word doc
 - **Recurring:** "Every month, analyze quote win/loss by configuration" → scheduled digest
 
@@ -196,7 +196,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Manage custom equipment orders from booking to commissioning.  
 **Systems:** ERP (confirm), Project tool (confirm)
 
-- **Quick win:** "Which risks and change orders are open on my projects?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which risks and change orders are open on my projects" → Excel workbook
 - **Hand-off:** "Analyze milestone slips and their causes and planned vs. actual engineering hours, and prepare the project review for [customer]" → PowerPoint deck
 - **Recurring:** "Every Friday, draft the customer project update from milestones, change orders and hours" → email draft
 

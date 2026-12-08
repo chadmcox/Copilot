@@ -12,7 +12,7 @@ Start a workshop with these.
 
 ## How to read this page
 
-Each persona has a **quick win**, a **hand-off** and a **recurring** ask. Systems marked *(confirm)* vary by company. Anything that sends, posts or schedules is a draft. Details: [How to use](../README.md#how-to-use).
+Each persona has a **quick win**, a **hand-off** and a **recurring** ask. Quick wins and recurring asks are written as scheduled tasks; hand-offs run on demand. Systems marked *(confirm)* vary by company. Anything that sends, posts or schedules is a draft. Details: [How to use](../README.md#how-to-use).
 
 **Why the two industry personas:** Sanitation Supervisor: sanitation drives food safety and downtime in F&B plants. Demand & S&OP Planner: short shelf life and promotions make planning critical.
 
@@ -44,7 +44,7 @@ Each persona has a **quick win**, a **hand-off** and a **recurring** ask. System
 **Duty:** Manage plant cost accounting, variances, and month-end close.  
 **Systems:** Power BI, ERP (confirm; e.g., SAP S/4HANA)
 
-- **Quick win:** "Which lines at [plant] had yield or giveaway over standard yesterday?" → Excel workbook
+- **Quick win:** "Every weekday at 6 AM, list which lines at [plant] had yield or giveaway over standard yesterday" → Excel workbook
 - **Hand-off:** "Compare standard vs. actual cost per case by SKU, find the top five drivers including commodity and labor, and build the month-end variance review for the GM" → PowerPoint deck
 - **Recurring:** "Before close each month, summarize open AP holds and accrual questions" → scheduled digest
 
@@ -54,7 +54,7 @@ Each persona has a **quick win**, a **hand-off** and a **recurring** ask. System
 **Duty:** Support plant workforce, staffing, labor relations, and retention.  
 **Systems:** HRIS (confirm; e.g., Workday), timekeeping (confirm; e.g., Kronos/UKG)
 
-- **Quick win:** "Which seasonal hires starting next week are missing GMP or allergen training?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which seasonal hires starting next week are missing GMP or allergen training" → Excel workbook
 - **Hand-off:** "Analyze 12 months of line-operator turnover by shift and tenure, add open grievances, and prepare the peak-season staffing-readiness brief" → Word doc
 - **Recurring:** "Every Friday, summarize open grievances and ER cases" → scheduled digest
 
@@ -76,7 +76,7 @@ Related example skill: [shift-handover-digest](../skills/shift-handover-digest.m
 **Duty:** Lead shift crew to hit OEE, safety, and food safety targets.  
 **Systems:** MES (confirm), ERP (confirm; e.g., SAP S/4HANA)
 
-- **Quick win:** "Which maintenance work orders are affecting my lines?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which maintenance work orders are affecting my lines" → Excel workbook
 - **Hand-off:** "Analyze this week's OEE losses by line (availability, performance, quality) and find the top three fixes" → Excel workbook + Word doc
 - **Recurring:** "Before each shift, build my huddle with yesterday's OEE, holds, staffing gaps and safety notes" → Word doc (one page)
 
@@ -88,7 +88,7 @@ Related example skill: [shift-handover-digest](../skills/shift-handover-digest.m
 **Duty:** Own HACCP, SQF/BRCGS compliance, holds, and audits.  
 **Systems:** QMS/LIMS (confirm)
 
-- **Quick win:** "What's on hold at [plant], with root cause and disposition owner?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list what's on hold at [plant], with root cause and disposition owner" → Excel workbook
 - **Hand-off:** "Trend 90 days of Listeria swab positives by zone, add holds and this week's consumer complaints, and build the SQF audit-readiness deck" → PowerPoint deck
 - **Recurring:** "Every Monday, summarize consumer complaints by SKU and defect" → scheduled digest
 
@@ -98,7 +98,7 @@ Related example skill: [shift-handover-digest](../skills/shift-handover-digest.m
 **Duty:** Source ingredients and packaging, manage suppliers and contracts.  
 **Systems:** ERP (confirm; e.g., SAP S/4HANA), supplier portal (confirm)
 
-- **Quick win:** "Which ingredients fall below safety stock in 10 days given the plan?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which ingredients fall below safety stock in 10 days given the plan" → Excel workbook
 - **Hand-off:** "Compare supplier OTIF and COA nonconformances for [cocoa] suppliers, and prepare the business review deck for our top packaging vendor" → PowerPoint deck
 - **Recurring:** "Every Friday, summarize supplier delay emails with expected dates" → scheduled digest
 
@@ -110,7 +110,7 @@ Related example skill: [supplier-risk-tracker](../skills/supplier-risk-tracker.m
 **Duty:** Drive worker safety, environmental permits, and OSHA compliance.  
 **Systems:** EHS system (confirm; e.g., Intelex, Enablon)
 
-- **Quick win:** "List open safety corrective actions past due, with owners" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list open safety corrective actions past due, with owners" → Excel workbook
 - **Hand-off:** "Trend recordables, near misses and lockout/tagout findings by department, and build the monthly safety review for plant leadership" → PowerPoint deck
 - **Recurring:** "Every Friday, summarize ammonia refrigeration inspection notes and follow-ups" → scheduled digest
 
@@ -122,7 +122,7 @@ Related example skill: [safety-incident-brief](../skills/safety-incident-brief.m
 **Duty:** Maintain and repair processing and packaging equipment.  
 **Systems:** CMMS (confirm; e.g., SAP PM, Maximo)
 
-- **Quick win:** "Show my open work orders ranked by line impact" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, show my open work orders ranked by line impact" → Excel workbook
 - **Hand-off:** "Find past fixes for the [filler] seal failure across all plants and the MTBF on Line 2, and pull them into a troubleshooting guide" → Word doc
 - **Recurring:** "At the end of each shift, draft my handover on unresolved equipment issues" → Word doc (one page)
 
@@ -134,7 +134,7 @@ Related example skill: [shift-handover-digest](../skills/shift-handover-digest.m
 **Duty:** Manage retail and foodservice accounts, promotions, and volume.  
 **Systems:** Dynamics 365, Retail POS/syndicated data (confirm; e.g., Nielsen, Circana), TPM (confirm)
 
-- **Quick win:** "What were this week's orders and fill rate for [retailer], and any shorts?" → Word doc (one page)
+- **Quick win:** "Every Monday at 7 AM, give me this week's orders and fill rate for [retailer], and any shorts" → Word doc (one page)
 - **Hand-off:** "Analyze the last promotion's lift and ROI with POS data, compare new SKU velocity, and build the joint business plan deck for [retailer]" → PowerPoint deck
 - **Recurring:** "Every Monday, list open customer deductions and status" → scheduled digest
 
@@ -144,7 +144,7 @@ Related example skill: [shift-handover-digest](../skills/shift-handover-digest.m
 **Duty:** Process orders, resolve shortages, deductions, and customer inquiries.  
 **Systems:** Dynamics 365, ERP (confirm; e.g., SAP S/4HANA)
 
-- **Quick win:** "Summarize the case history for [customer] before my call" → Word doc (one page)
+- **Quick win:** "Every weekday at 7 AM, check my calendar for calls with [customer] today and summarize the case history for each" → Word doc (one page)
 - **Hand-off:** "Find this month's top case reasons in Dynamics 365, and draft allocation notices for customers affected by [SKU] shortages" → Word doc + email drafts
 - **Recurring:** "Every morning, list orders at risk of short-ship with suggested substitutions" → scheduled digest
 
@@ -156,7 +156,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Run plant operations, output, cost, safety, and food safety.  
 **Systems:** MES (confirm), ERP (confirm; e.g., SAP S/4HANA)
 
-- **Quick win:** "Give me a morning plant brief: output vs. plan, holds, safety, staffing" → Word doc (one page)
+- **Quick win:** "Every weekday at 6 AM, give me a morning plant brief: output vs. plan, holds, safety, staffing" → Word doc (one page)
 - **Hand-off:** "Analyze OEE, waste and labor by line vs. last quarter and utility cost per ton, and build the monthly plant operations review for the COO" → PowerPoint deck
 - **Recurring:** "After each production meeting, summarize decisions and actions" → Word doc (one page)
 
@@ -166,7 +166,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Develop formulations, run pilot trials, and scale to plant.  
 **Systems:** PLM/specification system (confirm; e.g., Trace One, Infor Optiva)
 
-- **Quick win:** "Which spec changes are waiting on regulatory or label review?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which spec changes are waiting on regulatory or label review" → Excel workbook
 - **Hand-off:** "Compare sensory scores, cost per kg and shelf-life data across three formula versions, and build the stage-gate deck for the new SKU" → PowerPoint deck
 - **Recurring:** "After each pilot trial, summarize results against targets" → Word doc (one page)
 
@@ -176,7 +176,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Lead network manufacturing performance, capital, and strategy.  
 **Systems:** Power BI, ERP (confirm; e.g., SAP S/4HANA)
 
-- **Quick win:** "What did plant managers escalate this week?" → Word doc (one page)
+- **Quick win:** "Every Friday at 3 PM, tell me what plant managers escalated this week" → Word doc (one page)
 - **Hand-off:** "Analyze cost per case and OEE across plants, rank the gaps, and build the capital-investment board deck for the new line at [plant]" → PowerPoint deck
 - **Recurring:** "Every Friday, send the network digest: output, service, safety, quality incidents" → scheduled digest
 
@@ -186,7 +186,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Lead sanitation crews, master sanitation schedule, pre-op inspection.  
 **Systems:** QMS/LIMS (confirm)
 
-- **Quick win:** "Which zone 1 swab follow-ups are still open?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which zone 1 swab follow-ups are still open" → Excel workbook
 - **Hand-off:** "Trend pre-op inspection failures and ATP results by area, compare sanitation duration to downtime, and draft the crew briefing on where to save time" → Word doc
 - **Recurring:** "Before each night shift, send the master sanitation schedule with assignments and open follow-ups" → scheduled digest
 
@@ -196,7 +196,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Forecast demand, run S&OP, and balance production plans.  
 **Systems:** APS/demand planning (confirm; e.g., SAP IBP, Kinaxis)
 
-- **Quick win:** "Which SKUs had forecast error over 30% last week?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which SKUs had forecast error over 30% last week" → Excel workbook
 - **Hand-off:** "Analyze promo impact on forecast bias by category, add sales input on upcoming promotions, and build the monthly S&OP deck" → PowerPoint deck
 - **Recurring:** "Every Monday, flag slow-moving inventory at shelf-life risk" → scheduled digest
 
