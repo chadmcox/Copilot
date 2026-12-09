@@ -60,7 +60,7 @@ Agents and tools published by Microsoft (`type` microsoft or firstParty) or by a
 | Unclear name | Medium | Naming | Rename the agent so people can tell what it does and who owns it | MP.AIGOV.1023 |
 | Enabled, last sign-in older than 90 days | Medium | Usage | Ask the sponsor if it's still needed, or run Agent and Tools Cleanup | — |
 | Enabled, no sign-in recorded, created more than 90 days ago | Low | Usage | Ask the sponsor if it's still needed | — |
-| Has an agent user account | Low | Permissions | Keep it only if the agent needs a mailbox or Teams presence | — |
+| Has an agent user account | Low | Permissions | Keep it only if the agent needs a mailbox or Teams presence | MP.AIGOV.1081 |
 
 ## Blueprints (registered in this tenant)
 
