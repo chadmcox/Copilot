@@ -31,3 +31,10 @@ MP.AIGOV.1070  # not built yet: Graph can read it, but it needs the new scope Ac
 MP.AIGOV.1071  # not built yet: blocked packages and disabled identities that keep access; Graph can read it
 MP.AIGOV.1072  # not built yet: admin consent requests for every app, not only agents; needs a new scope
 MP.AIGOV.1073  # needs an approved package baseline kept between runs; the health check is a point-in-time read
+MP.AIGOV.1074  # not built yet: the health check flags disabled blueprint owners, not guest owners or owners without a phishing-resistant method
+MP.AIGOV.1075  # needs an approved list of blueprint federated credentials kept in the Maester config
+MP.AIGOV.1076  # not built yet: agent identities per blueprint over a limit; Graph can read it
+MP.AIGOV.1077  # not built yet: high-impact scopes listed as inheritable; the health check only flags All allowed
+MP.AIGOV.1078  # needs an approved list of grants; the health check only flags high-privilege Graph permissions (MP.AIGOV.1022)
+MP.AIGOV.1079  # not built yet: agent identity group memberships; Graph can read it
+MP.AIGOV.1080  # Azure role assignments (Resource Graph and Resource Manager); the health checks cover Microsoft 365 and Entra only
