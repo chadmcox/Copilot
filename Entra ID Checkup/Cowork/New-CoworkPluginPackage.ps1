@@ -66,6 +66,7 @@ $pluginFiles = @(
     "skills/entra-id-checkup/references/security-rules.md",
     "skills/entra-id-checkup/references/operations-rules.md",
     "skills/entra-id-checkup/references/guidance.md",
+    "skills/entra-id-checkup/references/finding-text.csv",
     "skills/entra-id-checkup/assets/report-template.html"
 )
 
