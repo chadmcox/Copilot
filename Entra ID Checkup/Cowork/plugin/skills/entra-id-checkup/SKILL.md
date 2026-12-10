@@ -151,6 +151,12 @@ Use the rules file for each part you're running. Each finding has an Area, Item,
   has the full name and link for every source.
 - Operations findings: the topic is the guide heading. Put the reference in brackets, like
   "[Ops guide: Authentication > Consent grants]".
+- **Wording.** **references/finding-text.csv** has plain-language wording for 274 checks (the same
+  checks as the Entra ID Checkup PowerShell module and Maester pack): Title, Description, Action,
+  Reference (a Microsoft Learn link) and Baselines. When a finding matches a row, use that row's Title
+  as the Check, its Description to say why it matters, its Action as the Fix, and its Reference as the
+  link. The rules files still decide what to test and the severity. When no row matches, write the
+  wording yourself in the same plain style, and don't invent a link.
 - When both parts raise the same problem, report it **once**: use the security area, the higher
   severity and both sources. Count that check once in the scores.
 

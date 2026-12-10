@@ -64,6 +64,7 @@ $files = @(
     @{ Source = "Cowork/plugin/skills/entra-id-checkup/references/security-rules.md"; Target = "entra-id-checkup/references/security-rules.md" },
     @{ Source = "Cowork/plugin/skills/entra-id-checkup/references/operations-rules.md"; Target = "entra-id-checkup/references/operations-rules.md" },
     @{ Source = "Cowork/plugin/skills/entra-id-checkup/references/guidance.md"; Target = "entra-id-checkup/references/guidance.md" },
+    @{ Source = "Cowork/plugin/skills/entra-id-checkup/references/finding-text.csv"; Target = "entra-id-checkup/references/finding-text.csv" },
     @{ Source = "Cowork/plugin/skills/entra-id-checkup/assets/report-template.html"; Target = "entra-id-checkup/assets/report-template.html" }
 )
 

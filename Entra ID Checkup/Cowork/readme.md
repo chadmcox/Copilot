@@ -173,6 +173,7 @@ A skill brings no connection of its own. Without the **Microsoft Admin Connector
 | [security-rules.md](plugin/skills/entra-id-checkup/references/security-rules.md) | Security rules, severities, scoring and manual checks |
 | [operations-rules.md](plugin/skills/entra-id-checkup/references/operations-rules.md) | Operations rules, severities, scoring and manual checks |
 | [plugin/skills/entra-id-checkup/references/guidance.md](plugin/skills/entra-id-checkup/references/guidance.md) | Every source with its link, and the CISA and CIS coverage tables |
+| [finding-text.csv](plugin/skills/entra-id-checkup/references/finding-text.csv) | Plain-language title, description, action and Learn link for 274 checks, copied from the Entra ID Checkup module |
 | [plugin/skills/entra-id-checkup/assets/report-template.html](plugin/skills/entra-id-checkup/assets/report-template.html) | The HTML report template. Cowork fills in its data block |
 | [New-CoworkPluginPackage.ps1](New-CoworkPluginPackage.ps1) | Builds the zip |
 
