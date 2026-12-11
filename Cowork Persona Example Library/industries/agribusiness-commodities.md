@@ -12,7 +12,7 @@ Start a workshop with these.
 
 ## How to read this page
 
-Each persona has a **quick win**, a **hand-off** and a **recurring** ask. Systems marked *(confirm)* vary by company. Anything that sends, posts or schedules is a draft. Details: [How to use](../README.md#how-to-use).
+Each persona has a **quick win**, a **hand-off** and a **recurring** ask. Quick wins and recurring asks are written as scheduled tasks; hand-offs run on demand. Systems marked *(confirm)* vary by company. Anything that sends, posts or schedules is a draft. Details: [How to use](../README.md#how-to-use).
 
 **Why the two industry personas:** Commodity Trader: price risk is core to the business. Grower Relations Manager: supply depends on grower loyalty.
 
@@ -44,7 +44,7 @@ Each persona has a **quick win**, a **hand-off** and a **recurring** ask. System
 **Duty:** Manage inventory valuation, mark-to-market, and hedge accounting.  
 **Systems:** Power BI, CTRM (confirm; e.g., ION/Openlink, Eka)
 
-- **Quick win:** "Which commodities had mark-to-market moves over threshold today?" → Excel workbook
+- **Quick win:** "Every weekday at 6 AM, list which commodities had mark-to-market moves over threshold today" → Excel workbook
 - **Hand-off:** "Pull basis gains and losses by elevator from the CTRM, compare storage and drying costs by site, and build the month-end close deck on hedge effectiveness and inventory" → PowerPoint deck
 - **Recurring:** "Every Monday, list unsettled grower contracts and payment holds with age" → scheduled digest
 
@@ -54,7 +54,7 @@ Each persona has a **quick win**, a **hand-off** and a **recurring** ask. System
 **Duty:** Support seasonal hiring, safety training, and site workforce.  
 **Systems:** HRIS (confirm; e.g., Workday)
 
-- **Quick win:** "Which harvest seasonal hires are missing grain-bin entry training?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which harvest seasonal hires are missing grain-bin entry training" → Excel workbook
 - **Hand-off:** "Gather turnover, overtime and staffing data by site from last harvest, read the site managers' notes, and write the harvest staffing plan for region leadership" → Word doc
 - **Recurring:** "Each week during harvest, check onboarding tasks still open and draft reminders to site managers" → email drafts
 
@@ -76,7 +76,7 @@ Related example skill: [shift-handover-digest](../skills/shift-handover-digest.m
 **Duty:** Run location operations, grower service, storage, and shipping.  
 **Systems:** Grain accounting/elevator system (confirm; e.g., AGRIS)
 
-- **Quick win:** "Brief me on today's inbound appointments, rail cars and staffing" → Word doc (one page)
+- **Quick win:** "Every weekday at 6 AM, brief me on today's inbound appointments, rail cars and staffing" → Word doc (one page)
 - **Hand-off:** "Pull this month's grade and shrink data by bin, the dryer logs and the grading disputes, find where we're losing value, and write the location review" → Word doc + Excel workbook
 - **Recurring:** "Every Monday during harvest, draft a safety huddle post on engulfment hazards with last week's near misses" → Teams post draft
 
@@ -86,7 +86,7 @@ Related example skill: [shift-handover-digest](../skills/shift-handover-digest.m
 **Duty:** Ensure grade standards, mycotoxin testing, and FSMA compliance.  
 **Systems:** LIMS (confirm)
 
-- **Quick win:** "Which loads this week had aflatoxin or vomitoxin results above limits?" → Excel workbook
+- **Quick win:** "Every Friday at 3 PM, list which loads this week had aflatoxin or vomitoxin results above limits" → Excel workbook
 - **Hand-off:** "Gather lab results, customer quality complaints in Dynamics 365 and the blending logs, find the patterns by origin, and build the FSMA audit-readiness deck" → PowerPoint deck
 - **Recurring:** "Every Friday, trend grading disputes by site and grader" → scheduled digest
 
@@ -96,7 +96,7 @@ Related example skill: [shift-handover-digest](../skills/shift-handover-digest.m
 **Duty:** Coordinate rail, truck, barge logistics and origination.  
 **Systems:** CTRM (confirm; e.g., ION/Openlink, Eka), TMS (confirm)
 
-- **Quick win:** "Which sales contracts ship this week without assigned freight?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which sales contracts ship this week without assigned freight" → Excel workbook
 - **Hand-off:** "Pull freight cost per bushel by mode and lane, carrier delay and demurrage emails, and next month's barge vs. rail spreads, and build the logistics review" → PowerPoint deck
 - **Recurring:** "Every morning, summarize carrier emails about delays and demurrage" → scheduled digest
 
@@ -108,7 +108,7 @@ Related example skill: [supplier-risk-tracker](../skills/supplier-risk-tracker.m
 **Duty:** Drive OSHA grain-handling compliance, dust control, and training.  
 **Systems:** EHS system (confirm)
 
-- **Quick win:** "List overdue bin-entry and lockout audits by site" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list overdue bin-entry and lockout audits by site" → Excel workbook
 - **Hand-off:** "Pull near misses, incidents and training completion by site and season, find the sites with the biggest gaps, and build the pre-harvest safety readiness deck" → PowerPoint deck
 - **Recurring:** "Every Friday, summarize the week's dust housekeeping inspections" → scheduled digest
 
@@ -120,7 +120,7 @@ Related example skill: [safety-incident-brief](../skills/safety-incident-brief.m
 **Duty:** Maintain dryers, conveyors, legs, and scales.  
 **Systems:** CMMS (confirm)
 
-- **Quick win:** "Show my open work orders ranked by harvest impact" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, show my open work orders ranked by harvest impact" → Excel workbook
 - **Hand-off:** "Find past fixes for bucket elevator belt misalignment in work orders, emails and vendor manuals, and pull them into one troubleshooting guide" → Word doc
 - **Recurring:** "Each month before harvest, list preventive maintenance due and parts I need to order" → scheduled digest
 
@@ -130,7 +130,7 @@ Related example skill: [safety-incident-brief](../skills/safety-incident-brief.m
 **Duty:** Buy grain from growers and sell to end users.  
 **Systems:** Dynamics 365, CTRM (confirm; e.g., ION/Openlink, Eka)
 
-- **Quick win:** "Summarize today's bids, basis and open grower offers" → Word doc (one page)
+- **Quick win:** "Every weekday at 5 PM, summarize today's bids, basis and open grower offers" → Word doc (one page)
 - **Hand-off:** "Compare grower contracting pace to last year and our basis to nearby competitors, and build the deck for the next grower meeting" → PowerPoint deck
 - **Recurring:** "Every Monday, list grower contracts expiring in the next 30 days" → scheduled digest
 
@@ -140,7 +140,7 @@ Related example skill: [safety-incident-brief](../skills/safety-incident-brief.m
 **Duty:** Handle grower settlements, contracts, and account questions.  
 **Systems:** Dynamics 365, Grain accounting/elevator system (confirm; e.g., AGRIS)
 
-- **Quick win:** "Which settlements are pending and what documents are missing?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which settlements are pending and what documents are missing" → Excel workbook
 - **Hand-off:** "Before my call with [grower], gather their contracts, settlements, past emails and call notes into one account brief" → Word doc (one page)
 - **Recurring:** "Every Friday, summarize common grower inquiries for the merchandisers" → scheduled digest
 
@@ -152,7 +152,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Oversee locations, storage capacity, and throughput.  
 **Systems:** Grain accounting/elevator system (confirm; e.g., AGRIS), ERP (confirm; e.g., SAP, Microsoft Dynamics 365 F&O)
 
-- **Quick win:** "What were today's receipts, shipments and incidents by location?" → Word doc (one page)
+- **Quick win:** "Every weekday at 5 PM, give me today's receipts, shipments and incidents by location" → Word doc (one page)
 - **Hand-off:** "Pull storage utilization, drying energy cost and throughput by site, compare to last year, and build the quarterly operations review" → PowerPoint deck
 - **Recurring:** "Every morning during harvest, send a digest of receipts, shipments, storage and incidents by location" → scheduled digest
 
@@ -162,7 +162,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Advise growers on crops and run precision ag programs.  
 **Systems:** Farm management platform (confirm; e.g., Climate FieldView, John Deere Operations Center)
 
-- **Quick win:** "Which of my growers are due for soil sampling?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which of my growers are due for soil sampling" → Excel workbook
 - **Hand-off:** "Gather yield trial results by hybrid and soil type, my scouting notes and last season's input recommendations, and build the winter grower meeting deck" → PowerPoint deck
 - **Recurring:** "Every Friday during the season, summarize my crop scouting notes by grower" → scheduled digest
 
@@ -172,7 +172,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Lead division strategy, risk, and profitability.  
 **Systems:** Power BI, CTRM (confirm; e.g., ION/Openlink, Eka)
 
-- **Quick win:** "What decisions are still open from the last risk committee?" → Word doc (one page)
+- **Quick win:** "Every Monday at 7 AM, list the decisions still open from the last risk committee" → Word doc (one page)
 - **Hand-off:** "Pull margin per bushel by region and commodity, capital project returns and safety results, and build the board deck on division performance and risk" → PowerPoint deck
 - **Recurring:** "Every Friday, summarize positions, margins, safety and capacity for the week" → scheduled digest
 
@@ -182,7 +182,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Manage positions, hedges, and risk limits.  
 **Systems:** CTRM (confirm; e.g., ION/Openlink, Eka)
 
-- **Quick win:** "Summarize my open positions and limit usage" → Word doc (one page)
+- **Quick win:** "Every Monday at 7 AM, summarize my open positions and limit usage" → Word doc (one page)
 - **Hand-off:** "Compare hedge ratios to physical inventory by location, find gaps over policy, and draft the risk committee update" → Word doc + Excel workbook
 - **Recurring:** "Every morning before the open, summarize market commentary from email and my position changes" → scheduled digest
 
@@ -192,7 +192,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Build grower relationships and secure supply.  
 **Systems:** Grain accounting/elevator system (confirm; e.g., AGRIS)
 
-- **Quick win:** "Which growers haven't I contacted in 30 days?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which growers haven't I contacted in 30 days" → Excel workbook
 - **Hand-off:** "Pull acres contracted vs. target by county, share-of-wallet data and my visit notes, and build a grower visit plan for the next month" → Excel workbook + meeting invite draft
 - **Recurring:** "Before each grower visit, summarize our last meeting notes and open items with that grower" → Word doc (one page)
 

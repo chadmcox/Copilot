@@ -12,7 +12,7 @@ Start a workshop with these.
 
 ## How to read this page
 
-Each persona has a **quick win**, a **hand-off** and a **recurring** ask. Systems marked *(confirm)* vary by company. Anything that sends, posts or schedules is a draft. Details: [How to use](../README.md#how-to-use).
+Each persona has a **quick win**, a **hand-off** and a **recurring** ask. Quick wins and recurring asks are written as scheduled tasks; hand-offs run on demand. Systems marked *(confirm)* vary by company. Anything that sends, posts or schedules is a draft. Details: [How to use](../README.md#how-to-use).
 
 **Why the two industry personas:** Meetings & Events Planner covers group/MICE travel, a distinct revenue line with its own contracts; Travel Data & Savings Analyst owns the spend, savings, and emissions reporting that drives client renewals.
 
@@ -44,7 +44,7 @@ Each persona has a **quick win**, a **hand-off** and a **recurring** ask. System
 **Duty:** Manage client billing, supplier rebates, and travel spend reconciliation.  
 **Systems:** Power BI, Mid-office/back-office accounting (confirm), ERP (confirm)
 
-- **Quick win:** "Which unbilled ticket and hotel transactions don't match client invoices?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which unbilled ticket and hotel transactions don't match client invoices" → Excel workbook
 - **Hand-off:** "Compare airline override and hotel commission receipts against targets by supplier, explain the gaps, and draft the rebate review for leadership" → Word doc
 - **Recurring:** "Every morning, flag mismatches between yesterday's mid-office export and client invoices" → scheduled digest
 
@@ -54,7 +54,7 @@ Each persona has a **quick win**, a **hand-off** and a **recurring** ask. System
 **Duty:** Recruit, onboard, and retain travel counselors across contact centers.  
 **Systems:** HRIS (confirm), workforce management (confirm)
 
-- **Quick win:** "Which new-hire counselors haven't finished GDS certification?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which new-hire counselors haven't finished GDS certification" → Excel workbook
 - **Hand-off:** "Analyze counselor attrition by tenure and shift pattern over two quarters, find the drivers, and draft the retention update for leadership" → Word doc
 - **Recurring:** "Every Friday, summarize certification status for the current new-hire class" → scheduled digest
 
@@ -64,7 +64,7 @@ Each persona has a **quick win**, a **hand-off** and a **recurring** ask. System
 **Duty:** Book, change, and ticket travel per client policy in GDS.  
 **Systems:** GDS (confirm; e.g., Sabre, Amadeus), online booking tool (confirm)
 
-- **Quick win:** "Which queued PNRs need reissue after schedule changes today?" → Excel workbook
+- **Quick win:** "Every weekday at 6 AM, list which queued PNRs need reissue after schedule changes today" → Excel workbook
 - **Hand-off:** "Review my last month of exchanges, find the most common reasons for policy exceptions, and pull the matching client policy notes into one page" → Word doc (one page)
 - **Recurring:** "At the start of each shift, list PNRs with ticketing deadlines today" → scheduled digest
 
@@ -74,7 +74,7 @@ Each persona has a **quick win**, a **hand-off** and a **recurring** ask. System
 **Duty:** Coach agents, manage queues, and meet service-level targets.  
 **Systems:** Contact center platform (confirm), workforce management (confirm)
 
-- **Quick win:** "What's the queue backlog, aged PNRs and escalations by agent right now?" → Excel workbook
+- **Quick win:** "Every weekday at 6 AM, give me the queue backlog, aged PNRs and escalations by agent right now" → Excel workbook
 - **Hand-off:** "Analyze last week's handle time and first-contact resolution by agent, and prepare coaching agendas for my one-on-ones" → Word doc
 - **Recurring:** "Every morning, summarize overnight escalations from Teams and email" → scheduled digest
 
@@ -84,7 +84,7 @@ Each persona has a **quick win**, a **hand-off** and a **recurring** ask. System
 **Duty:** Audit bookings for accuracy, policy compliance, and duty-of-care standards.  
 **Systems:** QA/call scoring tool (confirm), mid-office quality control (confirm)
 
-- **Quick win:** "Which ticketing errors and debit memos came in this week?" → Excel workbook
+- **Quick win:** "Every Friday at 3 PM, list which ticketing errors and debit memos came in this week" → Excel workbook
 - **Hand-off:** "Analyze six months of ADMs by carrier and error type, and write the quarterly quality report for client account managers" → Word doc
 - **Recurring:** "Every Friday, log new ADMs with root cause and agent" → Excel workbook
 
@@ -94,7 +94,7 @@ Each persona has a **quick win**, a **hand-off** and a **recurring** ask. System
 **Duty:** Negotiate airline, hotel, and car programs for client and agency.  
 **Systems:** Hotel RFP platform (confirm), supplier contract repository (confirm)
 
-- **Quick win:** "Which hotel RFP responses are outstanding for [Client]'s top cities?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which hotel RFP responses are outstanding for [Client]'s top cities" → Excel workbook
 - **Hand-off:** "Compare hotel program compliance and rate leakage by city vs. negotiated rates, and prepare the supplier review deck for [Airline]" → PowerPoint deck
 - **Recurring:** "Every Monday, list outstanding RFP responses and draft chasers" → email drafts
 
@@ -106,7 +106,7 @@ Related example skill: [supplier-risk-tracker](../skills/supplier-risk-tracker.m
 **Duty:** Track travelers, manage risk alerts, and coordinate crisis response.  
 **Systems:** Traveler tracking/risk platform (confirm; e.g., risk intelligence vendor), GDS (confirm)
 
-- **Quick win:** "Which travelers are in or booked to [region] right now?" → Excel workbook
+- **Quick win:** "Every weekday at 6 AM, list which travelers are in or booked to [region] right now" → Excel workbook
 - **Hand-off:** "Analyze last quarter's incident responses for time to contact and profile gaps, and draft the duty-of-care briefing for clients" → Word doc
 - **Recurring:** "When a disruption alert hits, list affected travelers with contact status and draft client notices" → Excel workbook + email drafts
 
@@ -118,7 +118,7 @@ Related example skill: [safety-incident-brief](../skills/safety-incident-brief.m
 **Duty:** Deliver onsite travel support and resolve client-site issues.  
 **Systems:** Online booking tool (confirm), ITSM ticketing (confirm)
 
-- **Quick win:** "What onsite requests at [Client] are open?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, tell me what onsite requests at [Client] are open" → Excel workbook
 - **Hand-off:** "Analyze recurring booking-tool profile issues at [Client], suggest fixes, and draft the monthly onsite service summary for the travel manager" → Word doc
 - **Recurring:** "Every morning, summarize onsite requests from Teams and email with status" → scheduled digest
 
@@ -128,7 +128,7 @@ Related example skill: [safety-incident-brief](../skills/safety-incident-brief.m
 **Duty:** Win and grow managed-travel accounts and run RFP responses.  
 **Systems:** Dynamics 365, proposal content library (confirm)
 
-- **Quick win:** "What's the next step on each active prospect?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, give me the next step on each active prospect" → Excel workbook
 - **Hand-off:** "Analyze a year of RFP win/loss by segment and reason, and draft the executive summary for the [Prospect] RFP response" → Word doc
 - **Recurring:** "Every Friday, summarize prospect activity from Dynamics 365 and email" → scheduled digest
 
@@ -138,7 +138,7 @@ Related example skill: [safety-incident-brief](../skills/safety-incident-brief.m
 **Duty:** Manage client relationships, QBRs, and travel program performance.  
 **Systems:** Dynamics 365, Mid-office reporting (confirm)
 
-- **Quick win:** "Which service complaints on my accounts are open and how old?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which service complaints on my accounts are open and how old" → Excel workbook
 - **Hand-off:** "Analyze [Client]'s spend, savings and policy compliance for the quarter, add open service issues, and build the QBR deck" → PowerPoint deck
 - **Recurring:** "Every Monday, list open escalations on my accounts" → scheduled digest
 
@@ -150,7 +150,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Run 24/7 service delivery, queues, and disruption response.  
 **Systems:** GDS (confirm), contact center platform (confirm)
 
-- **Quick win:** "What happened overnight: after-hours calls, disruptions and unresolved queues?" → Word doc (one page)
+- **Quick win:** "Every weekday at 5 PM, tell me what happened overnight: after-hours calls, disruptions and unresolved queues" → Word doc (one page)
 - **Hand-off:** "Analyze service levels by hub and hour, add schedule-change volumes, and prepare the peak-season readiness deck" → PowerPoint deck
 - **Recurring:** "Every morning, summarize overnight disruptions and queues" → scheduled digest
 
@@ -160,7 +160,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Manage booking tools, GDS integrations, and traveler apps.  
 **Systems:** Online booking tool admin (confirm), ITSM/dev backlog (confirm)
 
-- **Quick win:** "What booking-tool incidents and integration errors happened this week?" → Excel workbook
+- **Quick win:** "Every Friday at 3 PM, tell me what booking-tool incidents and integration errors happened this week" → Excel workbook
 - **Hand-off:** "Analyze online adoption by client, find blockers to touchless booking, and write the roadmap update on NDC content" → Word doc
 - **Recurring:** "Before each release, draft the notice to counselors and clients" → Teams post draft
 
@@ -170,7 +170,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Lead P&L, client growth, and service strategy.  
 **Systems:** Power BI, Mid-office reporting (confirm), ERP (confirm)
 
-- **Quick win:** "Give me a morning brief on top client issues, disruptions and revenue flash" → Word doc (one page)
+- **Quick win:** "Every weekday at 6 AM, give me a morning brief on top client issues, disruptions and revenue flash" → Word doc (one page)
 - **Hand-off:** "Analyze revenue per transaction and client retention for the year, and draft my town-hall talking points" → Word doc
 - **Recurring:** "Every Friday, summarize decisions from leadership meetings" → scheduled digest
 
@@ -180,7 +180,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Plan group travel, venues, and attendee logistics for events.  
 **Systems:** Event registration platform (confirm), venue sourcing tool (confirm)
 
-- **Quick win:** "Which supplier contracts or deposits for [event] are outstanding?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which supplier contracts or deposits for [event] are outstanding" → Excel workbook
 - **Hand-off:** "Compare venue proposals for [event] on rate, attrition and air access, and prepare the client event-readiness deck" → PowerPoint deck
 - **Recurring:** "Every day before [event], update the rooming list from registration changes" → Excel workbook
 
@@ -190,7 +190,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Report travel spend, savings, and benchmarks for clients.  
 **Systems:** Mid-office/data warehouse (confirm), expense system (confirm; e.g., SAP Concur)
 
-- **Quick win:** "How many booked vs. expensed hotel nights does [Client] have this month?" → Excel workbook
+- **Quick win:** "On the 25th of each month at 7 AM, tell me how many hotel nights [Client] booked vs. expensed this month" → Excel workbook
 - **Hand-off:** "Analyze realized vs. missed savings by reason code for the year, and write the savings opportunity memo for [Client]" → Word doc
 - **Recurring:** "On the 1st of each month, send the spend, savings and emissions report for my clients" → scheduled digest
 

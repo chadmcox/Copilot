@@ -12,7 +12,7 @@ Start a workshop with these.
 
 ## How to read this page
 
-Each persona has a **quick win**, a **hand-off** and a **recurring** ask. Systems marked *(confirm)* vary by company. Anything that sends, posts or schedules is a draft. Details: [How to use](../README.md#how-to-use).
+Each persona has a **quick win**, a **hand-off** and a **recurring** ask. Quick wins and recurring asks are written as scheduled tasks; hand-offs run on demand. Systems marked *(confirm)* vary by company. Anything that sends, posts or schedules is a draft. Details: [How to use](../README.md#how-to-use).
 
 **Why the two industry personas:** OCC duty managers and pilots run workflows that only airlines have (irregular operations and flight deck operations), and both are central to reliability and safety.
 
@@ -44,7 +44,7 @@ Each persona has a **quick win**, a **hand-off** and a **recurring** ask. System
 **Duty:** Manage ticket revenue, interline billing, and financial close.  
 **Systems:** Revenue accounting system (confirm), ERP (confirm), Power BI
 
-- **Quick win:** "List the interline billing disputes in my inbox with partner airline, amount and age" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list the interline billing disputes in my inbox with partner airline, amount and age" → Excel workbook
 - **Hand-off:** "Pull this quarter's RASM and CASM by route from the Power BI report, compare to plan, find the five routes driving the gap, and build the variance slides for the CFO review" → PowerPoint deck
 - **Recurring:** "Every Monday during close, check which stations haven't submitted expenses and draft a reminder to their managers" → email draft
 
@@ -54,7 +54,7 @@ Each persona has a **quick win**, a **hand-off** and a **recurring** ask. System
 **Duty:** Manage crew hiring, training, and labor agreement compliance.  
 **Systems:** HRIS (confirm), crew scheduling system (confirm; e.g., Sabre, Jeppesen)
 
-- **Quick win:** "Which pilots and flight attendants have recurrent training expiring in the next 60 days?" → Excel workbook
+- **Quick win:** "On the first business day of each month at 7 AM, list which pilots and flight attendants have recurrent training expiring in the next 60 days" → Excel workbook
 - **Hand-off:** "Look at crew attrition by base over 12 months, read the exit-interview themes in the HR folder, compare against summer schedule needs, and write the staffing briefing for leadership" → Word doc
 - **Recurring:** "On the first of each month, list new-hire class dates and draft the welcome emails with logistics for each class" → email drafts
 
@@ -64,7 +64,7 @@ Each persona has a **quick win**, a **hand-off** and a **recurring** ask. System
 **Duty:** Ensure passenger safety, deliver cabin service, follow FAA procedures.  
 **Systems:** Crew scheduling app (confirm), cabin reporting (confirm)
 
-- **Quick win:** "What changed in service procedures or bulletins since my last trip?" → Word doc (one page)
+- **Quick win:** "Every weekday at 6 AM, tell me what changed in service procedures or bulletins since my last trip" → Word doc (one page)
 - **Hand-off:** "Gather my pairing for next week, the layover hotel details and any service notes for those flights into one trip sheet" → Word doc
 - **Recurring:** "Before each trip, send me a summary of new bulletins and my duty hours against rest limits" → scheduled digest
 
@@ -74,7 +74,7 @@ Each persona has a **quick win**, a **hand-off** and a **recurring** ask. System
 **Duty:** Lead airport station operations, ground handling, and turn times.  
 **Systems:** Departure control system (confirm), ramp/turn management (confirm)
 
-- **Quick win:** "Where am I short on ramp staff this weekend, and who's available to cover?" → Excel workbook
+- **Quick win:** "Every Thursday at 3 PM, tell me where I'm short on ramp staff this weekend and who's available to cover" → Excel workbook
 - **Hand-off:** "Pull four weeks of delay codes, turn times and ramp damage reports for [station], find the patterns, and build the monthly station review" → PowerPoint deck
 - **Recurring:** "Each morning, summarize yesterday's delayed departures at [station] by cause code" → scheduled digest
 
@@ -84,7 +84,7 @@ Each persona has a **quick win**, a **hand-off** and a **recurring** ask. System
 **Duty:** Audit maintenance quality, SMS, and FAA compliance.  
 **Systems:** Maintenance tracking system (confirm; e.g., AMOS, TRAX), QMS (confirm)
 
-- **Quick win:** "List open audit findings past their due date, with owner" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list open audit findings past their due date, with owner" → Excel workbook
 - **Hand-off:** "Gather last year's audit findings, this year's maintenance records sample and the FAA inspection letters, map them to the audit checklist, and prepare a readiness summary for the upcoming FAA audit" → Word doc
 - **Recurring:** "Every Friday, check which corrective actions closed this week and draft a status update to department heads" → email draft
 
@@ -94,7 +94,7 @@ Each persona has a **quick win**, a **hand-off** and a **recurring** ask. System
 **Duty:** Source aircraft parts, fuel, catering, and ground services.  
 **Systems:** ERP / procurement (confirm), fuel management system (confirm)
 
-- **Quick win:** "Which AOG parts orders are still open and who's the vendor?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which AOG parts orders are still open and who's the vendor" → Excel workbook
 - **Hand-off:** "Compare this quarter's fuel hedge results to spot prices, pull catering vendor on-time and cost data, and build the procurement review with the top three savings options" → PowerPoint deck
 - **Recurring:** "Every week, flag supplier contracts expiring in the next 90 days and draft renewal reminders to the contract owners" → email drafts
 
@@ -104,7 +104,7 @@ Each persona has a **quick win**, a **hand-off** and a **recurring** ask. System
 **Duty:** Lead safety management system, hazard reporting, and risk assessment.  
 **Systems:** SMS hazard reporting (confirm), FOQA/ASAP programs (confirm)
 
-- **Quick win:** "Summarize this week's hazard reports by category and severity" → Word doc (one page)
+- **Quick win:** "Every Friday at 3 PM, summarize this week's hazard reports by category and severity" → Word doc (one page)
 - **Hand-off:** "Pull six months of hazard reports, ASAP summaries and safety meeting notes, find emerging risks, and draft the safety review board package" → Word doc + PowerPoint deck
 - **Recurring:** "Every Monday, list new safety reports and open risk mitigations past due" → scheduled digest
 
@@ -116,7 +116,7 @@ Related example skill: [safety-incident-brief](../skills/safety-incident-brief.m
 **Duty:** Inspect, troubleshoot, and repair aircraft per maintenance programs.  
 **Systems:** Maintenance tracking system (confirm), electronic logbook (confirm)
 
-- **Quick win:** "Which MEL deferrals on my aircraft expire in the next 3 days?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which MEL deferrals on my aircraft expire in the next 3 days" → Excel workbook
 - **Hand-off:** "For [tail number], gather the last 90 days of write-ups, logbook notes, shift handovers and engineering emails about this defect, and lay out the repeat-defect history before I start troubleshooting" → Word doc
 - **Recurring:** "At the end of each shift, draft my handover from today's work notes and open items" → Word doc
 
@@ -128,7 +128,7 @@ Related example skill: [shift-handover-digest](../skills/shift-handover-digest.m
 **Duty:** Plan routes, market fares, and grow loyalty and corporate sales.  
 **Systems:** Revenue management system (confirm), Dynamics 365 Sales, Power BI
 
-- **Quick win:** "Summarize what [corporate account] asked for in our last three meetings" → Word doc (one page)
+- **Quick win:** "Every Monday at 7 AM, summarize what [corporate account] asked for in our last three meetings" → Word doc (one page)
 - **Hand-off:** "Pull load factor and yield for the new routes since launch, compare to the business case, read the sales team's notes, and build the route performance review" → PowerPoint deck
 - **Recurring:** "Before each corporate account review, gather spend, open issues and contract terms into a briefing" → Word doc
 
@@ -138,7 +138,7 @@ Related example skill: [shift-handover-digest](../skills/shift-handover-digest.m
 **Duty:** Resolve passenger complaints, refunds, and DOT consumer compliance.  
 **Systems:** Customer case system (confirm), reservations system (confirm)
 
-- **Quick win:** "What are the top five complaint themes this week?" → Word doc (one page)
+- **Quick win:** "Every Friday at 3 PM, list the top five complaint themes this week" → Word doc (one page)
 - **Hand-off:** "Group this week's complaints by theme, check which ones fall under DOT refund rules, and draft replies for the ten oldest cases" → Excel workbook + email drafts
 - **Recurring:** "Every Monday, check open refund cases against DOT deadlines and flag any at risk" → scheduled digest
 
@@ -150,7 +150,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Manage gates, lounges, hangars, and airport facility contracts.  
 **Systems:** Facilities work order system (confirm), airport authority portal (confirm)
 
-- **Quick win:** "List open work orders for gates and jet bridges, oldest first" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list open work orders for gates and jet bridges, oldest first" → Excel workbook
 - **Hand-off:** "Gather this year's lounge and gate contracts, utility invoices and outage reports, compare costs to budget, and prepare the facilities review with renewal recommendations" → PowerPoint deck
 - **Recurring:** "Each month, check facility contract renewal dates and draft notes to the contract owners" → email drafts
 
@@ -160,7 +160,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Manage flight planning, aircraft performance, and operations technology.  
 **Systems:** Flight planning system (confirm), EFB management (confirm)
 
-- **Quick win:** "What open EFB or flight planning tickets are affecting crews right now?" → Excel workbook
+- **Quick win:** "Every weekday at 6 AM, list open EFB or flight planning tickets that are affecting crews" → Excel workbook
 - **Hand-off:** "Pull fuel burn data, pilot feedback and vendor notes on the new cost index settings, compare against plan, and write the performance recommendation" → Word doc
 - **Recurring:** "Before each systems change window, draft the crew notice with what's changing and who to contact" → Teams post draft
 
@@ -170,7 +170,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Lead airline operations, safety, reliability, and customer experience.  
 **Systems:** Power BI, operations dashboards (confirm)
 
-- **Quick win:** "What are the three things I need to know before today's ops call?" → Word doc (one page)
+- **Quick win:** "Every weekday at 6 AM, list the three things I need to know before today's ops call" → Word doc (one page)
 - **Hand-off:** "Pull this month's on-time performance, completion factor, safety highlights and customer complaint trends, and build the board operations update with the top risks" → PowerPoint deck
 - **Recurring:** "Every Friday, summarize the week's operational performance and any open escalations" → scheduled digest
 
@@ -180,7 +180,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Manage irregular operations, aircraft swaps, and crew recovery.  
 **Systems:** Operations control system (confirm), crew tracking (confirm)
 
-- **Quick win:** "What changed overnight that I need to know before the 7am call?" → Word doc (one page)
+- **Quick win:** "Every weekday at 6 AM, tell me what changed overnight that I need to know before the 7am call" → Word doc (one page)
 - **Hand-off:** "Pull the last 30 days of disruptions from email, Teams and the ops log, find which hubs keep spreading delays, and build the deck for Thursday's reliability review" → PowerPoint deck + Excel workbook
 - **Recurring:** "Every morning at 5:30, draft the IROPS handover from overnight events and leave it for my approval" → scheduled digest
 
@@ -190,7 +190,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Operate flights safely, follow SOPs, manage flight deck duties.  
 **Systems:** EFB (confirm), crew scheduling app (confirm)
 
-- **Quick win:** "What fleet bulletins and SOP changes came out this month?" → Word doc (one page)
+- **Quick win:** "On the last business day of each month at 3 PM, tell me what fleet bulletins and SOP changes came out this month" → Word doc (one page)
 - **Hand-off:** "For my trip next week, gather the pairing, any NOTAM notes and fleet bulletins shared by email, and the layover details into one trip briefing" → Word doc
 - **Recurring:** "At the end of each month, compare my block and duty hours against limits and flag anything close" → scheduled digest
 

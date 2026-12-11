@@ -12,7 +12,7 @@ Start a workshop with these.
 
 ## How to read this page
 
-Each persona has a **quick win**, a **hand-off** and a **recurring** ask. Systems marked *(confirm)* vary by company. Anything that sends, posts or schedules is a draft. Details: [How to use](../README.md#how-to-use).
+Each persona has a **quick win**, a **hand-off** and a **recurring** ask. Quick wins and recurring asks are written as scheduled tasks; hand-offs run on demand. Systems marked *(confirm)* vary by company. Anything that sends, posts or schedules is a draft. Details: [How to use](../README.md#how-to-use).
 
 **Why the two industry personas:** Brokerage carrier sales reps and cross-dock supervisors run distinct, high-volume workflows (capacity sourcing and LTL freight handling) found in most trucking and logistics companies.
 
@@ -44,7 +44,7 @@ Each persona has a **quick win**, a **hand-off** and a **recurring** ask. System
 **Duty:** Audit freight bills, reconcile accessorials, process carrier and driver settlements.  
 **Systems:** Power BI, TMS (confirm; e.g., McLeod, Trimble TMW), ERP/AP (confirm)
 
-- **Quick win:** "Which disputed accessorials are missing detention or lumper proof?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which disputed accessorials are missing detention or lumper proof" → Excel workbook
 - **Hand-off:** "Compare cost per mile and fuel surcharge recovery by lane for the quarter, flag lanes below margin target, and draft the lane margin review" → Word doc + Excel workbook
 - **Recurring:** "Every Friday, match disputed accessorial emails to TMS loads" → Excel workbook
 
@@ -54,7 +54,7 @@ Each persona has a **quick win**, a **hand-off** and a **recurring** ask. System
 **Duty:** Recruit CDL drivers, manage onboarding, reduce turnover across terminals.  
 **Systems:** ATS (confirm; e.g., Tenstreet), HRIS (confirm)
 
-- **Quick win:** "Which applicants are still missing MVR, PSP or drug screen results?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which applicants are still missing MVR, PSP or drug screen results" → Excel workbook
 - **Hand-off:** "Analyze 90-day driver turnover by terminal and recruiter source with exit notes, and build the retention update for leadership" → PowerPoint deck
 - **Recurring:** "Every morning, list applicant follow-ups due and who owns them" → scheduled digest
 
@@ -64,7 +64,7 @@ Each persona has a **quick win**, a **hand-off** and a **recurring** ask. System
 **Duty:** Safely transport freight, complete pre-trips, meet delivery appointments.  
 **Systems:** ELD/telematics (confirm; e.g., Samsara, Omnitracs), TMS (confirm)
 
-- **Quick win:** "Put tomorrow's load, appointments and shipper notes into one trip sheet" → Word doc (one page)
+- **Quick win:** "Every weekday at 3 PM, put tomorrow's load, appointments and shipper notes into one trip sheet" → Word doc (one page)
 - **Hand-off:** "Summarize my last month of detention events and on-time delivery from my messages and dispatch notes for my fleet manager" → Word doc (one page)
 - **Recurring:** "The night before each load, send me the trip sheet with appointments and shipper notes" → scheduled digest
 
@@ -74,7 +74,7 @@ Each persona has a **quick win**, a **hand-off** and a **recurring** ask. System
 **Duty:** Assign loads, manage driver hours, resolve exceptions, maintain service levels.  
 **Systems:** TMS (confirm), ELD/telematics (confirm)
 
-- **Quick win:** "Which loads are at risk of running late today?" → Excel workbook
+- **Quick win:** "Every weekday at 6 AM, list which loads are at risk of running late today" → Excel workbook
 - **Hand-off:** "Analyze last month's on-time pickup and delivery for my board, find repeat-late shippers, and prepare the fleet huddle brief" → Word doc
 - **Recurring:** "Every morning, summarize late-risk loads with driver HOS and recovery options" → scheduled digest
 
@@ -84,7 +84,7 @@ Each persona has a **quick win**, a **hand-off** and a **recurring** ask. System
 **Duty:** Maintain DQ files, audit HOS logs, ensure FMCSA compliance.  
 **Systems:** Compliance/DQ file system (confirm), ELD (confirm)
 
-- **Quick win:** "Which DQ files expire in 30 days?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which DQ files expire in 30 days" → Excel workbook
 - **Hand-off:** "Analyze six months of roadside inspection findings by BASIC category, and draft the CSA briefing for leadership" → Word doc
 - **Recurring:** "Every Monday, list DQ files, medical cards and annual reviews expiring in 30 days" → scheduled digest
 
@@ -94,7 +94,7 @@ Each persona has a **quick win**, a **hand-off** and a **recurring** ask. System
 **Duty:** Manage fuel programs, tires, parts and carrier purchasing contracts.  
 **Systems:** ERP/procurement (confirm), fuel card platform (confirm; e.g., WEX, Comdata)
 
-- **Quick win:** "Which tire and parts requests are waiting for approval?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which tire and parts requests are waiting for approval" → Excel workbook
 - **Hand-off:** "Analyze fuel spend vs. index pricing, find stations with discount leakage, and prepare the supplier review deck for the tire vendor" → PowerPoint deck
 - **Recurring:** "Every Monday, summarize open purchase requests by terminal" → scheduled digest
 
@@ -106,7 +106,7 @@ Related example skill: [supplier-risk-tracker](../skills/supplier-risk-tracker.m
 **Duty:** Lead driver safety programs, accident review, and loss prevention.  
 **Systems:** Video telematics (confirm; e.g., Lytx), claims/risk system (confirm)
 
-- **Quick win:** "Which DOT-recordable accidents are waiting for a preventability decision?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which DOT-recordable accidents are waiting for a preventability decision" → Excel workbook
 - **Hand-off:** "For [accident], gather the report, video telematics events and the driver's history into a review pack" → Word doc
 - **Recurring:** "Every Monday, analyze hard-braking and following-distance events by driver cohort" → scheduled digest
 
@@ -118,7 +118,7 @@ Related example skill: [safety-incident-brief](../skills/safety-incident-brief.m
 **Duty:** Perform PMs, diagnose tractor and trailer repairs, maintain DVIR compliance.  
 **Systems:** Fleet maintenance system (confirm; e.g., TMT, Fleetio), telematics fault codes (confirm)
 
-- **Quick win:** "Which tractors are due for PM-A or PM-B this week with open DVIR defects?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which tractors are due for PM-A or PM-B this week with open DVIR defects" → Excel workbook
 - **Hand-off:** "Analyze 90 days of repeat repairs by unit and component, and draft the shop update on downtime and parts holds for the maintenance director" → Word doc
 - **Recurring:** "At the end of each shift, draft my handover of units in the shop and parts waiting" → Word doc (one page)
 
@@ -130,7 +130,7 @@ Related example skill: [shift-handover-digest](../skills/shift-handover-digest.m
 **Duty:** Grow shipper accounts, quote lanes, and win bid freight.  
 **Systems:** Dynamics 365, load board/rate tool (confirm; e.g., DAT)
 
-- **Quick win:** "Which shipper RFP questions are open and when are they due?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which shipper RFP questions are open and when are they due" → Excel workbook
 - **Hand-off:** "Analyze my top shippers' volume and margin vs. last year, and build the QBR deck for [shipper]" → PowerPoint deck
 - **Recurring:** "Every Friday, summarize new lane opportunities from email" → scheduled digest
 
@@ -152,7 +152,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Run terminal operations, yard, drivers, and facility performance.  
 **Systems:** TMS (confirm), yard management system (confirm)
 
-- **Quick win:** "Give me today's terminal snapshot: tractors, trailer pool, out-of-service units and drivers on duty" → Word doc (one page)
+- **Quick win:** "Every weekday at 6 AM, give me today's terminal snapshot: tractors, trailer pool, out-of-service units and drivers on duty" → Word doc (one page)
 - **Hand-off:** "Analyze four weeks of trailer dwell and yard utilization, and build the monthly terminal operations review" → PowerPoint deck
 - **Recurring:** "Every morning, send the terminal snapshot" → scheduled digest
 
@@ -162,7 +162,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Manage TMS, telematics integrations, routing optimization and data.  
 **Systems:** TMS (confirm), routing optimization tool (confirm)
 
-- **Quick win:** "Which ELD and EDI integration tickets are open and who owns them?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which ELD and EDI integration tickets are open and who owns them" → Excel workbook
 - **Hand-off:** "Compare route optimization results with actual miles driven, add user feedback, and prepare the technology roadmap update" → PowerPoint deck
 - **Recurring:** "Every Monday, summarize integration incidents and their impact" → scheduled digest
 
@@ -172,7 +172,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Lead carrier strategy, profitability, safety and customer growth.  
 **Systems:** Power BI, TMS (confirm), ERP (confirm)
 
-- **Quick win:** "Give me a morning brief on yesterday's loads, on-time service, safety and revenue per truck" → Word doc (one page)
+- **Quick win:** "Every weekday at 6 AM, give me a morning brief on yesterday's loads, on-time service, safety and revenue per truck" → Word doc (one page)
 - **Hand-off:** "Analyze operating ratio drivers by division vs. plan, and draft my board update on capacity, driver turnover and freight market" → PowerPoint deck
 - **Recurring:** "Every Friday, summarize top customer and safety escalations" → scheduled digest
 
@@ -182,7 +182,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Source capacity, negotiate carrier rates, vet carriers for brokered loads.  
 **Systems:** Dynamics 365, Brokerage TMS (confirm), carrier vetting tool (confirm; e.g., Highway, RMIS)
 
-- **Quick win:** "Which loads are uncovered today and which carriers could take them?" → Excel workbook
+- **Quick win:** "Every weekday at 6 AM, list which loads are uncovered today and which carriers could take them" → Excel workbook
 - **Hand-off:** "Analyze margin per load and fall-off rate by carrier over 60 days, and prepare the carrier scorecard for brokerage leadership" → PowerPoint deck
 - **Recurring:** "Every morning, list uncovered loads with target buy rates and suggested carriers" → scheduled digest
 
@@ -192,7 +192,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Manage dock loading, freight transfers, and LTL shipment accuracy.  
 **Systems:** WMS (confirm), LTL dock system (confirm)
 
-- **Quick win:** "What inbound trailers and door assignments do I have tonight?" → Excel workbook
+- **Quick win:** "Every day at 3 PM, list the inbound trailers and door assignments I have tonight" → Excel workbook
 - **Hand-off:** "Analyze a month of OS&D exceptions by shift and freight type, and draft the shift recap for the terminal manager" → Word doc
 - **Recurring:** "At the end of each shift, draft my recap on productivity and damages" → Word doc (one page)
 

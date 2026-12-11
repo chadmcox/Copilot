@@ -12,7 +12,7 @@ Start a workshop with these.
 
 ## How to read this page
 
-Each persona has a **quick win**, a **hand-off** and a **recurring** ask. Systems marked *(confirm)* vary by company. Anything that sends, posts or schedules is a draft. Details: [How to use](../README.md#how-to-use).
+Each persona has a **quick win**, a **hand-off** and a **recurring** ask. Quick wins and recurring asks are written as scheduled tasks; hand-offs run on demand. Systems marked *(confirm)* vary by company. Anything that sends, posts or schedules is a draft. Details: [How to use](../README.md#how-to-use).
 
 **Why the two industry personas:** Program Management and Aftermarket Channel are added because APQP launches and distributor channels drive supplier revenue.
 
@@ -44,7 +44,7 @@ Each persona has a **quick win**, a **hand-off** and a **recurring** ask. System
 **Duty:** Manage plant costing, quoting support, and customer price-downs.  
 **Systems:** Power BI, ERP (confirm; e.g., SAP or Plex)
 
-- **Quick win:** "Which premium freight approvals came through email this week, and for how much?" → Excel workbook
+- **Quick win:** "Every Friday at 3 PM, list which premium freight approvals came through email this week, and for how much" → Excel workbook
 - **Hand-off:** "Pull quoted vs. actual cost for [part] from the ERP, apply this year's customer price-downs, and write the margin explanation for the monthly plant financial review" → Word doc + Excel workbook
 - **Recurring:** "Each month before forecast lock, draft a reminder to department heads listing who hasn't submitted" → email draft
 
@@ -54,7 +54,7 @@ Each persona has a **quick win**, a **hand-off** and a **recurring** ask. System
 **Duty:** Support plant hiring, retention, and skills training.  
 **Systems:** HRIS (confirm)
 
-- **Quick win:** "List open operator and maintenance tech reqs with days open" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list open operator and maintenance tech reqs with days open" → Excel workbook
 - **Hand-off:** "Gather turnover by shift and tenure, exit notes and the skills matrix by cell, find where we're most exposed, and prepare talking points for the plant all-hands" → Word doc
 - **Recurring:** "Every Friday, summarize new-hire questions from Teams and draft answers for the onboarding FAQ" → Word doc
 
@@ -64,7 +64,7 @@ Each persona has a **quick win**, a **hand-off** and a **recurring** ask. System
 **Duty:** Run production equipment and perform in-process quality checks.  
 **Systems:** MES (confirm)
 
-- **Quick win:** "What changed on my cell since last shift?" → Word doc (one page)
+- **Quick win:** "Every weekday at 6 AM, tell me what changed on my cell since last shift" → Word doc (one page)
 - **Hand-off:** "Find the changeover work instruction for [part], recent quality alerts on it and the last handover notes, and put them on one page before I start the changeover" → Word doc (one page)
 - **Recurring:** "Each month, compare my training against the cells I run and list what's expiring" → scheduled digest
 
@@ -76,7 +76,7 @@ Related example skill: [shift-handover-digest](../skills/shift-handover-digest.m
 **Duty:** Lead shift output, OEE, scrap, and safety in assigned cells.  
 **Systems:** MES (confirm)
 
-- **Quick win:** "Do I have enough people for next week's customer releases?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, check whether I have enough people for next week's customer releases" → Excel workbook
 - **Hand-off:** "Pull four weeks of OEE and scrap by cell, operator issues raised in Teams and downtime notes, find the top three losses, and prepare my daily production meeting update" → PowerPoint deck
 - **Recurring:** "At the start of each shift, build my brief from handovers and downtime" → Word doc (one page)
 
@@ -88,7 +88,7 @@ Related example skill: [shift-handover-digest](../skills/shift-handover-digest.m
 **Duty:** Manage PPAP, customer complaints, 8Ds, and IATF 16949 compliance.  
 **Systems:** QMS (confirm), customer supplier portal (confirm)
 
-- **Quick win:** "List open customer complaints with 8D status and days open" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list open customer complaints with 8D status and days open" → Excel workbook
 - **Hand-off:** "Pull PPM by part for [OEM], open 8Ds, IATF audit findings and the customer portal scorecard, and prepare the customer quality review deck" → PowerPoint deck
 - **Recurring:** "Every Friday, check control plan updates against PFMEA changes and flag mismatches" → scheduled digest
 
@@ -98,7 +98,7 @@ Related example skill: [shift-handover-digest](../skills/shift-handover-digest.m
 **Duty:** Manage EDI releases, resin/steel buys, and sub-tier suppliers.  
 **Systems:** ERP (confirm)
 
-- **Quick win:** "What customer release changes came in today and where are we short?" → Excel workbook
+- **Quick win:** "Every weekday at 6 AM, tell me what customer release changes came in since yesterday and where we're short" → Excel workbook
 - **Hand-off:** "Gather sub-tier delivery performance, premium freight spend and raw material price emails, and draft the supplier review deck for [supplier]" → PowerPoint deck
 - **Recurring:** "Every morning, compare customer EDI release changes with inventory and sub-tier deliveries and flag shortages" → scheduled digest
 
@@ -132,7 +132,7 @@ Related example skill: [safety-incident-brief](../skills/safety-incident-brief.m
 **Duty:** Win business, manage RFQs, and grow aftermarket channel sales.  
 **Systems:** Dynamics 365
 
-- **Quick win:** "Prep me for the meeting with [OEM]: open RFQs, recent emails and quality issues" → Word doc (one page)
+- **Quick win:** "Every weekday at 7 AM, check my calendar for meetings with [OEM] today and prep me for each: open RFQs, recent emails and quality issues" → Word doc (one page)
 - **Hand-off:** "Analyze RFQ win rate and pipeline by customer in Dynamics 365, add aftermarket sell-through by distributor, and draft the quarterly business review deck for [OEM]" → PowerPoint deck
 - **Recurring:** "Every Friday, list open RFQ questions from email with who owes the answer" → scheduled digest
 
@@ -154,7 +154,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Maintain presses, molding machines, and tooling for uptime.  
 **Systems:** CMMS (confirm)
 
-- **Quick win:** "Which critical presses are overdue for PM?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which critical presses are overdue for PM" → Excel workbook
 - **Hand-off:** "Pull MTBF and MTTR by asset, die repair hours by part and the maintenance meeting actions, and prepare the tooling capital plan update" → PowerPoint deck
 - **Recurring:** "Before planned downtime, draft the notice to production with timing and affected cells" → email draft
 
@@ -174,7 +174,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Lead business unit growth, profitability, and customer relationships.  
 **Systems:** Power BI, ERP (confirm)
 
-- **Quick win:** "Give me a morning brief on deliveries, quality and escalations" → Word doc (one page)
+- **Quick win:** "Every weekday at 6 AM, give me a morning brief on deliveries, quality and escalations" → Word doc (one page)
 - **Hand-off:** "Compare customer scorecards and KPIs vs. plan across plants, add this week's staff meeting escalations, and draft the update to [OEM] executive" → Word doc
 - **Recurring:** "Every Friday, summarize escalations from this week's staff meetings" → scheduled digest
 
@@ -184,7 +184,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Manage new part launches through APQP and PPAP.  
 **Systems:** PLM (confirm)
 
-- **Quick win:** "Which APQP items for [program] are open and who owns them?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which APQP items for [program] are open and who owns them" → Excel workbook
 - **Hand-off:** "Gather tooling status emails, PPAP submission status by part and timing risk vs. SOP date, and prepare the launch review deck for [OEM]" → PowerPoint deck
 - **Recurring:** "Every Friday, draft the timing update to the [OEM] buyer" → email draft
 
@@ -194,7 +194,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Manage distributor relationships and catalog coverage.  
 **Systems:** catalog/PIM system (confirm)
 
-- **Quick win:** "What distributor issues came up this week?" → Word doc (one page)
+- **Quick win:** "Every Friday at 3 PM, tell me what distributor issues came up this week" → Word doc (one page)
 - **Hand-off:** "Analyze catalog coverage gaps by vehicle segment and sell-in vs. sell-through by distributor, add promotion feedback from calls, and draft the distributor business review deck" → PowerPoint deck
 - **Recurring:** "Before each promotion, draft the announcement to distributors from the promotion brief" → email draft
 

@@ -15,7 +15,7 @@ Per persona:
 - Duty: 12 words or fewer, in typical job-posting language.
 - Systems: only the 1-3 industry systems this persona uses BEYOND the standard Microsoft 365 sources (Outlook, Teams, meeting transcripts, SharePoint/OneDrive, calendar). Do not repeat the standard sources. Add Dynamics 365 or Power BI only if this role would really use them. Label every industry system "(confirm)"; use categories like "ERP (confirm)" or well-known vendors as "e.g." examples.
 - THREE asks, one of each:
-  - Quick win: a small, everyday job that pays off right away. One step is fine. Phrase it the way the person would actually type it, often as a question.
+  - Quick win: a small, everyday job that pays off right away, written as a scheduled task with a day and time ("Every weekday at 6 AM, list..."). One step is fine. Use an on-demand ask only for a one-off lookup, such as finding a procedure.
   - Hand-off: a multi-step job that pulls from 2 or more named sources, analyzes them, and produces something the person would otherwise spend an hour or more on. Name the sources in the ask.
   - Recurring: something scheduled or triggered ("every Monday", "before each trip", "at the end of each shift") that keeps working without the person.
   Each ask must fit the role. Frontline roles get asks about their own work (their trip, their shift, their aircraft), not leadership communications.

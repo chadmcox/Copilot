@@ -12,7 +12,7 @@ Start a workshop with these.
 
 ## How to read this page
 
-Each persona has a **quick win**, a **hand-off** and a **recurring** ask. Systems marked *(confirm)* vary by company. Anything that sends, posts or schedules is a draft. Details: [How to use](../README.md#how-to-use).
+Each persona has a **quick win**, a **hand-off** and a **recurring** ask. Quick wins and recurring asks are written as scheduled tasks; hand-offs run on demand. Systems marked *(confirm)* vary by company. Anything that sends, posts or schedules is a draft. Details: [How to use](../README.md#how-to-use).
 
 **Why the two industry personas:** Applications Engineer chosen because engineered-to-order configuration drives quotes and wins; Product Compliance Engineer chosen because UL/CE/IEC certification gates every product shipment.
 
@@ -44,7 +44,7 @@ Each persona has a **quick win**, a **hand-off** and a **recurring** ask. System
 **Duty:** Manage plant cost accounting, standard costs, and monthly close variances.  
 **Systems:** ERP (confirm; e.g., SAP S/4HANA)
 
-- **Quick win:** "What PPV and labor variance items are still open for [plant]'s close?" → Excel workbook
+- **Quick win:** "Every weekday during close at 7 AM, list PPV and labor variance items still open for [plant]'s close" → Excel workbook
 - **Hand-off:** "Compare standard vs. actual cost on the top 20 drive and switchgear SKUs, explain the drivers, and draft the month-end margin bridge" → Word doc + Excel workbook
 - **Recurring:** "Before each close, reconcile variance emails against the close checklist and list open items" → scheduled digest
 
@@ -54,7 +54,7 @@ Each persona has a **quick win**, a **hand-off** and a **recurring** ask. System
 **Duty:** Support plant staffing, labor relations, and skilled-trades workforce planning.  
 **Systems:** HCM (confirm; e.g., Workday)
 
-- **Quick win:** "Which electrician and assembler reqs at [plant] are aging?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which electrician and assembler reqs at [plant] are aging" → Excel workbook
 - **Hand-off:** "Analyze overtime and turnover by shift with exit-interview notes, and prepare the skilled-trades pipeline update for plant leadership" → Word doc
 - **Recurring:** "Every Friday, summarize open employee-relations items" → scheduled digest
 
@@ -64,7 +64,7 @@ Each persona has a **quick win**, a **hand-off** and a **recurring** ask. System
 **Duty:** Assemble and wire control panels per drawings and work instructions.  
 **Systems:** MES (confirm), PLM (confirm; e.g., Siemens Teamcenter)
 
-- **Quick win:** "What drawing revisions hit my panel cell since last shift?" → Word doc (one page)
+- **Quick win:** "Every weekday at 6 AM, tell me what drawing revisions hit my panel cell since last shift" → Word doc (one page)
 - **Hand-off:** "Compare the last three NCRs on my panel type, list the common wiring errors, and put them into a checklist for my next build" → Word doc (one page)
 - **Recurring:** "At the end of each shift, draft my handoff with orders in progress and missing parts" → Word doc (one page)
 
@@ -76,7 +76,7 @@ Related example skill: [shift-handover-digest](../skills/shift-handover-digest.m
 **Duty:** Lead assembly shift to meet safety, quality, delivery, and cost targets.  
 **Systems:** MES (confirm), ERP (confirm; e.g., SAP S/4HANA)
 
-- **Quick win:** "Who's absent and which work orders are open for tomorrow?" → Excel workbook
+- **Quick win:** "Every weekday at 3 PM, tell me who's absent and which work orders are open for tomorrow" → Excel workbook
 - **Hand-off:** "Analyze two weeks of downtime reasons on [line], rank the top losses, and summarize the week's SQDC performance for the plant manager" → Word doc
 - **Recurring:** "Every morning, build my shift huddle sheet from yesterday's OEE, scrap and safety notes" → Word doc (one page)
 
@@ -88,7 +88,7 @@ Related example skill: [shift-handover-digest](../skills/shift-handover-digest.m
 **Duty:** Drive CAPA, NCR disposition, and UL/CE compliance for products.  
 **Systems:** QMS (confirm), PLM (confirm; e.g., Siemens Teamcenter)
 
-- **Quick win:** "Summarize today's MRB meeting into decisions and owners" → Word doc (one page)
+- **Quick win:** "Every weekday at 5 PM, summarize today's MRB meeting into decisions and owners" → Word doc (one page)
 - **Hand-off:** "Analyze field returns on [product] with a Pareto of failure modes, and prepare the 8D summary for the customer escalation" → Word doc
 - **Recurring:** "Every Monday, rebuild the NCR disposition tracker from email and Teams" → Excel workbook
 
@@ -100,7 +100,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Source semiconductors, PCBs, and components; manage supplier performance.  
 **Systems:** ERP (confirm; e.g., SAP S/4HANA), supplier portal (confirm)
 
-- **Quick win:** "Which parts are at shortage risk from supplier emails and today's MRP exceptions?" → Excel workbook
+- **Quick win:** "Every weekday at 6 AM, list which parts are at shortage risk from supplier emails and today's MRP exceptions" → Excel workbook
 - **Hand-off:** "Analyze lead-time and price trends for MCUs and power semis across suppliers, and draft the escalation to [supplier] on past-due deliveries" → Word doc + email draft
 - **Recurring:** "Every Friday, summarize planners' expedite requests" → scheduled digest
 
@@ -112,7 +112,7 @@ Related example skill: [supplier-risk-tracker](../skills/supplier-risk-tracker.m
 **Duty:** Lead plant safety programs, arc-flash compliance, and environmental permits.  
 **Systems:** EHS system (confirm)
 
-- **Quick win:** "Which audit corrective actions are open and when are they due?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which audit corrective actions are open and when are they due" → Excel workbook
 - **Hand-off:** "Analyze recordables and lockout/tagout findings across sites for root causes, and draft the arc-flash PPE safety alert for all shifts" → Word doc + Teams post draft
 - **Recurring:** "Every Friday, update the near-miss trend tracker by area" → Excel workbook
 
@@ -124,7 +124,7 @@ Related example skill: [safety-incident-brief](../skills/safety-incident-brief.m
 **Duty:** Commission, troubleshoot, and repair drives, PLCs, and switchgear on-site.  
 **Systems:** Field service mgmt (confirm), PLM (confirm; e.g., Siemens Teamcenter)
 
-- **Quick win:** "Which service cases are open in my territory?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which service cases are open in my territory" → Excel workbook
 - **Hand-off:** "For tomorrow's commissioning at [site], gather emails, drawings and service history into a job pack" → Word doc
 - **Recurring:** "After each startup visit, draft the service report to the customer" → email draft
 
@@ -134,7 +134,7 @@ Related example skill: [safety-incident-brief](../skills/safety-incident-brief.m
 **Duty:** Grow OEM, systems integrator, and distributor revenue in territory.  
 **Systems:** Dynamics 365 Sales, distributor POS data (confirm)
 
-- **Quick win:** "Prep me for today's meeting with [customer]: emails, quotes and opportunities" → Word doc (one page)
+- **Quick win:** "Every weekday at 7 AM, check my calendar for meetings with [customer] today and prep me for each: emails, quotes and opportunities" → Word doc (one page)
 - **Hand-off:** "Analyze distributor POS by product line, find declining accounts, and build the territory review" → PowerPoint deck
 - **Recurring:** "Every Monday, list quotes expiring this week and draft follow-ups" → email drafts
 
@@ -144,7 +144,7 @@ Related example skill: [safety-incident-brief](../skills/safety-incident-brief.m
 **Duty:** Manage orders, expedites, RMAs, and delivery commitments for customers.  
 **Systems:** Dynamics 365, ERP (confirm; e.g., SAP S/4HANA)
 
-- **Quick win:** "Which expedites are open and what dates did we promise?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which expedites are open and what dates did we promise" → Excel workbook
 - **Hand-off:** "Analyze RMA reasons by product family and on-time delivery by customer, and draft notifications for delayed orders" → Word doc + email drafts
 - **Recurring:** "Every morning, summarize order-status inquiries and draft replies with ship dates" → email drafts
 
@@ -156,7 +156,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Run plant operations, capacity, budget, and continuous improvement.  
 **Systems:** MES (confirm), CMMS (confirm)
 
-- **Quick win:** "Give me the morning brief from overnight production, safety and quality" → Word doc (one page)
+- **Quick win:** "Every weekday at 6 AM, give me the morning brief from overnight production, safety and quality" → Word doc (one page)
 - **Hand-off:** "Analyze capacity vs. backlog by line for next quarter, compare lean project savings to plan, and prepare the tier-3 review deck" → PowerPoint deck
 - **Recurring:** "Every Monday, list overdue preventive maintenance and critical spares" → scheduled digest
 
@@ -166,7 +166,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Design control products and firmware; manage ECNs and certifications.  
 **Systems:** PLM (confirm; e.g., Siemens Teamcenter)
 
-- **Quick win:** "Which ECNs on my products are waiting for review?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which ECNs on my products are waiting for review" → Excel workbook
 - **Hand-off:** "Group test failures from validation reports on [product], add customer feature requests from Teams and email, and draft the design review agenda and invite" → Word doc + meeting invite draft
 - **Recurring:** "Every Friday, summarize customer feature requests for my products" → scheduled digest
 
@@ -176,7 +176,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Own BU P&L, plant network performance, and growth strategy.  
 **Systems:** ERP (confirm; e.g., SAP S/4HANA)
 
-- **Quick win:** "What are today's top issues across plants?" → Word doc (one page)
+- **Quick win:** "Every weekday at 5 PM, list today's top issues across plants" → Word doc (one page)
 - **Hand-off:** "Analyze BU margin and backlog vs. plan and plant KPIs (OEE, OTD, safety) across the network, and prepare the quarterly business review deck" → PowerPoint deck
 - **Recurring:** "Every Monday, list customer escalations and commitments due this week" → scheduled digest
 
@@ -186,7 +186,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Configure drive, PLC, and switchgear solutions to customer specs.  
 **Systems:** PLM (confirm; e.g., Siemens Teamcenter), CPQ (confirm)
 
-- **Quick win:** "Which technical clarifications with customers are still open?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which technical clarifications with customers are still open" → Excel workbook
 - **Hand-off:** "Turn the customer spec and RFQ emails for [project] into a requirements list, compare BOM options for cost and lead time, and draft the technical proposal summary" → Word doc + Excel workbook
 - **Recurring:** "Every Friday, list open clarifications by project and who owes the answer" → scheduled digest
 

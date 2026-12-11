@@ -12,7 +12,7 @@ Start a workshop with these.
 
 ## How to read this page
 
-Each persona has a **quick win**, a **hand-off** and a **recurring** ask. Systems marked *(confirm)* vary by company. Anything that sends, posts or schedules is a draft. Details: [How to use](../README.md#how-to-use).
+Each persona has a **quick win**, a **hand-off** and a **recurring** ask. Quick wins and recurring asks are written as scheduled tasks; hand-offs run on demand. Systems marked *(confirm)* vary by company. Anything that sends, posts or schedules is a draft. Details: [How to use](../README.md#how-to-use).
 
 **Why the two industry personas:** Train dispatchers and intermodal terminal managers run core rail-specific workflows (line capacity and container throughput) not covered by the standard personas.
 
@@ -44,7 +44,7 @@ Each persona has a **quick win**, a **hand-off** and a **recurring** ask. System
 **Duty:** Manage freight revenue, interline settlements, and demurrage billing.  
 **Systems:** Power BI, ERP (confirm; e.g., SAP), revenue/waybill system (confirm)
 
-- **Quick win:** "Which demurrage invoices are disputed, with car counts and reasons?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which demurrage invoices are disputed, with car counts and reasons" → Excel workbook
 - **Hand-off:** "Analyze revenue per carload by commodity vs. plan, add interline settlement variances, and prepare the monthly revenue review deck for the CFO" → PowerPoint deck
 - **Recurring:** "Every Monday, list interline settlement items waiting on other railroads" → scheduled digest
 
@@ -54,7 +54,7 @@ Each persona has a **quick win**, a **hand-off** and a **recurring** ask. System
 **Duty:** Administer collective bargaining agreements, crew claims, and union relations.  
 **Systems:** HRIS (confirm), crew management/timekeeping system (confirm)
 
-- **Quick win:** "What time claims were filed this week, by craft and agreement article?" → Excel workbook
+- **Quick win:** "Every Friday at 3 PM, tell me what time claims were filed this week, by craft and agreement article" → Excel workbook
 - **Hand-off:** "Analyze claim trends by terminal, find recurring agreement interpretations, and draft the briefing for leadership ahead of union negotiations" → Word doc
 - **Recurring:** "Every Friday, summarize new claims and decisions by agreement article" → scheduled digest
 
@@ -74,7 +74,7 @@ Each persona has a **quick win**, a **hand-off** and a **recurring** ask. System
 **Duty:** Supervise crews, yard operations, and on-time train performance.  
 **Systems:** Transportation/yard system (confirm), crew management (confirm)
 
-- **Quick win:** "Where are we short on crews tonight?" → Excel workbook
+- **Quick win:** "Every day at 3 PM, tell me where we're short on crews tonight" → Excel workbook
 - **Hand-off:** "Analyze four weeks of terminal dwell and connection performance, and prepare the job briefing deck for this week's safety huddle" → PowerPoint deck
 - **Recurring:** "Every morning, summarize overnight yard performance with dwell, car counts and late outbound trains" → scheduled digest
 
@@ -86,7 +86,7 @@ Related example skill: [shift-handover-digest](../skills/shift-handover-digest.m
 **Duty:** Audit operating rules, FRA compliance, and corrective actions.  
 **Systems:** Compliance management system (confirm), FRA reporting tools (confirm)
 
-- **Quick win:** "Which FRA defects and corrective actions are due this month?" → Excel workbook
+- **Quick win:** "On the first business day of each month at 7 AM, list which FRA defects and corrective actions are due this month" → Excel workbook
 - **Hand-off:** "Analyze six months of rule violations by territory and craft, add this month's inspection reports, and prepare the compliance summary for senior operations leaders" → PowerPoint deck
 - **Recurring:** "Every Friday, gather the week's inspection reports and open findings" → scheduled digest
 
@@ -96,7 +96,7 @@ Related example skill: [shift-handover-digest](../skills/shift-handover-digest.m
 **Duty:** Source ties, rail, ballast, and locomotive parts.  
 **Systems:** ERP/procurement (confirm), inventory system (confirm)
 
-- **Quick win:** "What ties and rail POs are open and when do they deliver?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list open tie and rail POs and when they deliver" → Excel workbook
 - **Hand-off:** "Analyze supplier lead times and price changes for track materials, add backorder notices, and prepare the supplier performance deck for the materials committee" → PowerPoint deck
 - **Recurring:** "Every Monday, summarize backorder notices and late deliveries" → scheduled digest
 
@@ -108,7 +108,7 @@ Related example skill: [supplier-risk-tracker](../skills/supplier-risk-tracker.m
 **Duty:** Lead injury prevention, hazmat compliance, and environmental programs.  
 **Systems:** Safety incident system (confirm), hazmat/environmental tracking (confirm)
 
-- **Quick win:** "Which hazmat remediations are still open?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which hazmat remediations are still open" → Excel workbook
 - **Hand-off:** "Analyze a year of injury frequency by craft and task and grade crossing incidents, and build the quarterly safety and environmental review" → PowerPoint deck
 - **Recurring:** "Every Monday, compile last week's FRA-reportable injuries and crossing incidents" → scheduled digest
 
@@ -120,7 +120,7 @@ Related example skill: [safety-incident-brief](../skills/safety-incident-brief.m
 **Duty:** Inspect, repair, and maintain railcars and locomotives.  
 **Systems:** Mechanical maintenance system (confirm), wayside detector data (confirm)
 
-- **Quick win:** "Which locomotives are due for 92-day inspections this week with open defects?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which locomotives are due for 92-day inspections this week with open defects" → Excel workbook
 - **Hand-off:** "Analyze 90 days of bad-order cars by defect type with wayside detector alerts, and draft the shop status update for the mechanical supervisor" → Word doc
 - **Recurring:** "Every morning, list wayside detector alerts from the last 24 hours on my cars" → scheduled digest
 
@@ -130,7 +130,7 @@ Related example skill: [safety-incident-brief](../skills/safety-incident-brief.m
 **Duty:** Grow shipper volume across carload, intermodal and bulk markets.  
 **Systems:** Dynamics 365, pricing/quote system (confirm)
 
-- **Quick win:** "Which shipper pricing requests are open and when are they due?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which shipper pricing requests are open and when are they due" → Excel workbook
 - **Hand-off:** "Analyze carload volume by commodity vs. last year and service metrics for [shipper], and build the QBR deck" → PowerPoint deck
 - **Recurring:** "Every Friday, summarize new business opportunities from email" → scheduled digest
 
@@ -140,7 +140,7 @@ Related example skill: [safety-incident-brief](../skills/safety-incident-brief.m
 **Duty:** Handle car orders, shipment tracing, and customer inquiries.  
 **Systems:** Dynamics 365, Customer portal/car ordering system (confirm), shipment tracing (confirm)
 
-- **Quick win:** "Which switch request misses are still unresolved?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which switch request misses are still unresolved" → Excel workbook
 - **Hand-off:** "Analyze customer inquiries by type, add service issues for [shipper], and prepare the summary for the account manager" → Word doc
 - **Recurring:** "Every morning, summarize car order shortfalls and draft customer updates" → email drafts
 
@@ -152,7 +152,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Maintain track, bridges, signals and right-of-way.  
 **Systems:** Maintenance-of-way system (confirm), track geometry data (confirm)
 
-- **Quick win:** "What track defects and slow orders are open on my territory?" → Excel workbook
+- **Quick win:** "Every weekday at 6 AM, list open track defects and slow orders on my territory" → Excel workbook
 - **Hand-off:** "Analyze six months of track geometry exceptions and bridge inspection findings, and prepare next month's work window plan" → PowerPoint deck
 - **Recurring:** "Every Monday, list bridge inspection follow-ups that are late" → scheduled digest
 
@@ -162,7 +162,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Design operating plan, PTC systems, and rail technology.  
 **Systems:** Network planning tool (confirm), PTC systems (confirm)
 
-- **Quick win:** "What PTC enforcement events and outages happened this week?" → Word doc (one page)
+- **Quick win:** "Every Friday at 3 PM, tell me what PTC enforcement events and outages happened this week" → Word doc (one page)
 - **Hand-off:** "Analyze train length and velocity vs. the operating plan, add dispatcher feedback on the planning tool, and write the technology roadmap update" → Word doc
 - **Recurring:** "Every Monday, summarize PTC events and system outages" → scheduled digest
 
@@ -172,7 +172,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Lead rail operations, safety, service, and operating ratio.  
 **Systems:** Power BI, Transportation system (confirm), ERP (confirm)
 
-- **Quick win:** "Give me the daily brief on velocity, dwell, car loadings and safety" → Word doc (one page)
+- **Quick win:** "Every weekday at 6 AM, give me the daily brief on velocity, dwell, car loadings and safety" → Word doc (one page)
 - **Hand-off:** "Analyze operating ratio drivers vs. plan, and draft my board update on service metrics and the capital plan" → PowerPoint deck
 - **Recurring:** "Every Friday, summarize customer escalations from leadership meetings" → scheduled digest
 
@@ -182,7 +182,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Direct train movements, issue track authorities, manage line capacity.  
 **Systems:** Dispatch/CAD system (confirm), PTC (confirm)
 
-- **Quick win:** "What track work authority requests are in for tomorrow?" → Excel workbook
+- **Quick win:** "Every weekday at 3 PM, list track work authority requests in for tomorrow" → Excel workbook
 - **Hand-off:** "Analyze recurring congestion points on my desk and train delays by cause over a month" → Word doc + Excel workbook
 - **Recurring:** "At every desk change, draft the turnover note with delays, open authorities and work windows" → Word doc (one page)
 
@@ -194,7 +194,7 @@ Related example skill: [shift-handover-digest](../skills/shift-handover-digest.m
 **Duty:** Manage container lifts, gate operations, and terminal throughput.  
 **Systems:** Terminal operating system (confirm), gate system (confirm)
 
-- **Quick win:** "Which cranes are out of service?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which cranes are out of service" → Excel workbook
 - **Hand-off:** "Analyze container dwell by customer and gate turn times over four weeks, and prepare the terminal review deck for leadership" → PowerPoint deck
 - **Recurring:** "Every evening, summarize the day's lift counts, gate volumes and backlog" → scheduled digest
 

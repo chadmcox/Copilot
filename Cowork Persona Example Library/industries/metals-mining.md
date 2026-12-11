@@ -12,7 +12,7 @@ Start a workshop with these.
 
 ## How to read this page
 
-Each persona has a **quick win**, a **hand-off** and a **recurring** ask. Systems marked *(confirm)* vary by company. Anything that sends, posts or schedules is a draft. Details: [How to use](../README.md#how-to-use).
+Each persona has a **quick win**, a **hand-off** and a **recurring** ask. Quick wins and recurring asks are written as scheduled tasks; hand-offs run on demand. Systems marked *(confirm)* vary by company. Anything that sends, posts or schedules is a draft. Details: [How to use](../README.md#how-to-use).
 
 **Why the two industry personas:** Added Mine Planner/Geologist because ore-body knowledge and mine plans drive value, and Tailings/Environmental Compliance Engineer because tailings governance (e.g., GISTM) is a critical license-to-operate risk.
 
@@ -44,7 +44,7 @@ Each persona has a **quick win**, a **hand-off** and a **recurring** ask. System
 **Duty:** Manage site cost reporting, unit costs, and capital project accounting.  
 **Systems:** Power BI, ERP (confirm; e.g., SAP S/4HANA), cost-modeling tool (confirm)
 
-- **Quick win:** "Which cost centers overran today?" → Excel workbook
+- **Quick win:** "Every weekday at 6 AM, list which cost centers overran today" → Excel workbook
 - **Hand-off:** "Analyze cost per tonne milled vs. budget and AISC by site for the quarter, and draft the monthly site financial commentary" → Word doc
 - **Recurring:** "Every Monday, list open POs pending goods receipt" → scheduled digest
 
@@ -54,7 +54,7 @@ Each persona has a **quick win**, a **hand-off** and a **recurring** ask. System
 **Duty:** Support FIFO rosters, training, and labor relations.  
 **Systems:** HCM (confirm; e.g., Workday/SuccessFactors), training records system (confirm)
 
-- **Quick win:** "Which workers have tickets or inductions expiring?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which workers have tickets or inductions expiring" → Excel workbook
 - **Hand-off:** "Analyze absenteeism by roster and crew and turnover vs. last year by role, and prepare talking points for the labor relations meeting" → Word doc
 - **Recurring:** "Every Friday, summarize the haul-truck operator recruitment pipeline" → scheduled digest
 
@@ -64,7 +64,7 @@ Each persona has a **quick win**, a **hand-off** and a **recurring** ask. System
 **Duty:** Operate mobile equipment or processing plant safely and productively.  
 **Systems:** Fleet management system (confirm; e.g., Modular/Wenco), pre-start checklist app (confirm)
 
-- **Quick win:** "Summarize my pre-start defects and last shift notes" → Word doc (one page)
+- **Quick win:** "Every weekday at 6 AM, summarize my pre-start defects and last shift notes" → Word doc (one page)
 - **Hand-off:** "Pull today's dig and dump assignments, my truck's repeat faults this week and hazard notes into one page" → Word doc (one page)
 - **Recurring:** "At the end of each shift, draft my hazard report and handover from my notes" → Word doc (one page)
 
@@ -76,7 +76,7 @@ Related example skill: [shift-handover-digest](../skills/shift-handover-digest.m
 **Duty:** Lead crews, manage production targets, and safety on shift.  
 **Systems:** Fleet management system (confirm), CMMS (confirm; e.g., SAP PM)
 
-- **Quick win:** "Which equipment is down and when is it expected back?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which equipment is down and when is it expected back" → Excel workbook
 - **Hand-off:** "Analyze tonnes moved vs. plan by shift and crew delays, and prepare the production meeting update" → PowerPoint deck
 - **Recurring:** "At every shift change, build the handover from logs, chats and fleet data" → Word doc (one page)
 
@@ -88,7 +88,7 @@ Related example skill: [shift-handover-digest](../skills/shift-handover-digest.m
 **Duty:** Manage ore grade, recovery, and product specs.  
 **Systems:** LIMS (confirm), metallurgical accounting system (confirm)
 
-- **Quick win:** "Which assays are outstanding or out of spec?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which assays are outstanding or out of spec" → Excel workbook
 - **Hand-off:** "Reconcile mine vs. mill grade for the month, analyze recovery vs. head grade and reagent use, and prepare the metallurgy review" → PowerPoint deck
 - **Recurring:** "Every week, draft the concentrate spec note to customers" → email draft
 
@@ -98,7 +98,7 @@ Related example skill: [shift-handover-digest](../skills/shift-handover-digest.m
 **Duty:** Source consumables, spares, and manage logistics to site.  
 **Systems:** ERP (confirm), inventory system (confirm)
 
-- **Quick win:** "Which critical spares are below reorder point?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which critical spares are below reorder point" → Excel workbook
 - **Hand-off:** "Analyze supplier lead times for tyres and GET and spend by category vs. budget, and prepare the category strategy deck" → PowerPoint deck
 - **Recurring:** "Every Monday, summarize inbound shipments to [site] this week" → scheduled digest
 
@@ -110,7 +110,7 @@ Related example skill: [supplier-risk-tracker](../skills/supplier-risk-tracker.m
 **Duty:** Lead critical risk controls, incident investigation, and compliance.  
 **Systems:** EHS system (confirm; e.g., Enablon/Cority), critical control verification app (confirm)
 
-- **Quick win:** "Which corrective actions are overdue?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which corrective actions are overdue" → Excel workbook
 - **Hand-off:** "Trend critical control verification failures, compare TRIFR by site and contractor, and prepare the monthly HSE deck" → PowerPoint deck
 - **Recurring:** "Every morning, summarize yesterday's incidents and HPIs" → scheduled digest
 
@@ -122,7 +122,7 @@ Related example skill: [safety-incident-brief](../skills/safety-incident-brief.m
 **Duty:** Maintain mobile and fixed plant equipment.  
 **Systems:** CMMS (confirm; e.g., SAP PM/Pronto), OEM telematics (confirm)
 
-- **Quick win:** "What are my work orders today?" → Excel workbook
+- **Quick win:** "Every weekday at 6 AM, list my work orders today" → Excel workbook
 - **Hand-off:** "Pull the failure history for [shovel], telematics alerts and component life vs. OEM expectation, and write the reliability summary" → Word doc
 - **Recurring:** "After each job, write the completion report from my notes" → Word doc (one page)
 
@@ -132,7 +132,7 @@ Related example skill: [safety-incident-brief](../skills/safety-incident-brief.m
 **Duty:** Manage offtake contracts, pricing, and customer relationships.  
 **Systems:** Dynamics 365, commodity pricing feeds (confirm)
 
-- **Quick win:** "What price moves and customer emails came in today?" → Word doc (one page)
+- **Quick win:** "Every weekday at 5 PM, tell me what price moves and customer emails came in today" → Word doc (one page)
 - **Hand-off:** "Analyze realized price vs. benchmark and TC/RC terms across customers, and prepare the customer review deck" → PowerPoint deck
 - **Recurring:** "Every Monday, list shipments pending provisional invoicing" → scheduled digest
 
@@ -142,7 +142,7 @@ Related example skill: [safety-incident-brief](../skills/safety-incident-brief.m
 **Duty:** Coordinate shipments, documentation, and customer queries.  
 **Systems:** Dynamics 365 Customer Service, port/logistics system (confirm)
 
-- **Quick win:** "Which shipments are missing documents?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which shipments are missing documents" → Excel workbook
 - **Hand-off:** "Analyze demurrage by port and query resolution times, and draft delay notices for affected customers" → Word doc + email drafts
 - **Recurring:** "Every morning, summarize open customer queries and shipments" → scheduled digest
 
@@ -154,7 +154,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Deliver safe production, recovery, and cost targets.  
 **Systems:** Mine production system (confirm), historian (confirm; e.g., AVEVA PI)
 
-- **Quick win:** "Give me the morning production report" → Word doc (one page)
+- **Quick win:** "Every weekday at 6 AM, give me the morning production report" → Word doc (one page)
 - **Hand-off:** "Analyze plant availability, throughput and actual vs. plan by area, find the bottlenecks, and prepare the monthly ops review" → PowerPoint deck
 - **Recurring:** "Every Friday, list bottlenecks and the status of actions" → scheduled digest
 
@@ -164,7 +164,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Optimize processes, design improvements, and support projects.  
 **Systems:** Process simulation/mine design (confirm; e.g., Deswik), historian (confirm)
 
-- **Quick win:** "What process anomalies happened yesterday?" → Word doc (one page)
+- **Quick win:** "Every weekday at 6 AM, tell me what process anomalies happened yesterday" → Word doc (one page)
 - **Hand-off:** "Analyze crusher throughput constraints and energy per tonne, and draft the change proposal" → Word doc
 - **Recurring:** "Every Monday, list engineering requests and status" → scheduled digest
 
@@ -174,7 +174,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Set strategy, safety culture, and site performance.  
 **Systems:** Power BI, ERP (confirm), enterprise Power BI dashboards
 
-- **Quick win:** "Brief me on today's risks across sites" → Word doc (one page)
+- **Quick win:** "Every weekday at 6 AM, brief me on today's risks across sites" → Word doc (one page)
 - **Hand-off:** "Analyze production and cost vs. guidance and ESG metrics vs. targets, and prepare the board update deck" → PowerPoint deck
 - **Recurring:** "Every Friday, summarize leadership decisions from the week" → scheduled digest
 
@@ -184,7 +184,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Develop mine plans, schedules, and resource models.  
 **Systems:** Geological modeling (confirm; e.g., Leapfrog/Vulcan), mine scheduling (confirm)
 
-- **Quick win:** "What's the status of the drill program?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, give me the status of the drill program" → Excel workbook
 - **Hand-off:** "Reconcile the model vs. mill, compare dilution by area and plan vs. actual, and prepare the quarterly plan review deck" → PowerPoint deck
 - **Recurring:** "Every Friday, summarize plan vs. actual for the week" → scheduled digest
 
@@ -194,7 +194,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Monitor TSF performance and environmental permit compliance.  
 **Systems:** Geotechnical monitoring (confirm), environmental data management (confirm)
 
-- **Quick win:** "Which inspection actions are overdue?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which inspection actions are overdue" → Excel workbook
 - **Hand-off:** "Analyze water balance trends and compliance vs. permit limits, and draft the regulator update" → Word doc
 - **Recurring:** "Every morning, summarize piezometer and monitoring alerts and flag anything past a trigger level" → scheduled digest
 

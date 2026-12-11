@@ -12,7 +12,7 @@ Start a workshop with these.
 
 ## How to read this page
 
-Each persona has a **quick win**, a **hand-off** and a **recurring** ask. Systems marked *(confirm)* vary by company. Anything that sends, posts or schedules is a draft. Details: [How to use](../README.md#how-to-use).
+Each persona has a **quick win**, a **hand-off** and a **recurring** ask. Quick wins and recurring asks are written as scheduled tasks; hand-offs run on demand. Systems marked *(confirm)* vary by company. Anything that sends, posts or schedules is a draft. Details: [How to use](../README.md#how-to-use).
 
 **Why the two industry personas:** Pricing Analyst protects thin distribution margins through quote and contract pricing; VMI Specialist runs onsite customer inventory programs, a key differentiator in industrial distribution.
 
@@ -44,7 +44,7 @@ Each persona has a **quick win**, a **hand-off** and a **recurring** ask. System
 **Duty:** Manage AR, customer credit, vendor rebates, and branch margin.  
 **Systems:** Power BI, ERP (confirm; e.g., SAP, Epicor, Infor), rebate management (confirm)
 
-- **Quick win:** "Which customers are over credit limit with orders on hold, and why?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which customers are over credit limit with orders on hold, and why" → Excel workbook
 - **Hand-off:** "Analyze supplier rebate accruals vs. expected by vendor program and DSO trends, and draft the CFO memo on collection risk with three actions" → Word doc
 - **Recurring:** "Every Monday, list open pricing and deduction disputes from email" → scheduled digest
 
@@ -54,7 +54,7 @@ Each persona has a **quick win**, a **hand-off** and a **recurring** ask. System
 **Duty:** Hire and retain warehouse, counter, and outside sales staff.  
 **Systems:** HRIS (confirm), workforce scheduling (confirm)
 
-- **Quick win:** "Which warehouse and forklift operator reqs are open, by [site]?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which warehouse and forklift operator reqs are open, by [site]" → Excel workbook
 - **Hand-off:** "Analyze turnover by DC shift and tenure, find the likely drivers, and prepare the peak-season staffing update" → Word doc
 - **Recurring:** "On the 1st of each month, list forklift certification renewals due and draft reminders" → email drafts
 
@@ -64,7 +64,7 @@ Each persona has a **quick win**, a **hand-off** and a **recurring** ask. System
 **Duty:** Pick, pack, and ship customer orders accurately and on time.  
 **Systems:** WMS (confirm), handheld scanning (confirm)
 
-- **Quick win:** "List today's priority will-call and same-day orders for my zone in pick sequence" → Excel workbook
+- **Quick win:** "Every weekday at 6 AM, list today's priority will-call and same-day orders for my zone in pick sequence" → Excel workbook
 - **Hand-off:** "Review my mispick reports from last month, find the most common causes, and pull the packing rules for the items involved" → Word doc (one page)
 - **Recurring:** "At the start of each shift, list hazmat orders and the packing rules for them" → scheduled digest
 
@@ -74,7 +74,7 @@ Each persona has a **quick win**, a **hand-off** and a **recurring** ask. System
 **Duty:** Lead shift productivity, safety, and order accuracy.  
 **Systems:** WMS (confirm), labor management (confirm)
 
-- **Quick win:** "What's today's backlog, late orders and staffing gaps for my shift?" → Word doc (one page)
+- **Quick win:** "Every weekday at 6 AM, give me today's backlog, late orders and staffing gaps for my shift" → Word doc (one page)
 - **Hand-off:** "Analyze last week's lines picked per hour and mispicks by associate, and prepare my weekly shift review with productivity, accuracy and safety" → PowerPoint deck
 - **Recurring:** "Every afternoon, list cycle count variances to investigate tomorrow" → Excel workbook
 
@@ -86,7 +86,7 @@ Related example skill: [shift-handover-digest](../skills/shift-handover-digest.m
 **Duty:** Manage supplier quality, returns, and product certifications.  
 **Systems:** QMS (confirm), ERP (confirm)
 
-- **Quick win:** "Which shipments this week are missing certs of conformance?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which shipments this week are missing certs of conformance" → Excel workbook
 - **Hand-off:** "Analyze six months of return reasons by supplier and product line, add open RMAs and claims, and write the quarterly supplier quality scorecard" → Word doc
 - **Recurring:** "Every Monday, list open RMAs and supplier claims with age and owner" → scheduled digest
 
@@ -98,7 +98,7 @@ Related example skill: [supplier-risk-tracker](../skills/supplier-risk-tracker.m
 **Duty:** Buy stock, manage vendors, and optimize inventory turns.  
 **Systems:** ERP (confirm), demand planning (confirm)
 
-- **Quick win:** "Which items are below reorder point with late vendor acknowledgments?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which items are below reorder point with late vendor acknowledgments" → Excel workbook
 - **Hand-off:** "Analyze inventory turns and dead stock by branch, recommend transfers, and prepare the vendor line review deck for [Supplier]" → PowerPoint deck
 - **Recurring:** "Every Friday, log vendor price increase notices from email with effective dates" → Excel workbook
 
@@ -110,7 +110,7 @@ Related example skill: [supplier-risk-tracker](../skills/supplier-risk-tracker.m
 **Duty:** Prevent warehouse injuries and ensure OSHA and hazmat compliance.  
 **Systems:** EHS incident system (confirm), WMS (confirm)
 
-- **Quick win:** "Which racking inspections and SDS updates are overdue, by site?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which racking inspections and SDS updates are overdue, by site" → Excel workbook
 - **Hand-off:** "Analyze forklift and powered-equipment incident trends and root causes, and draft the safety stand-down briefing for DC leaders" → Word doc
 - **Recurring:** "Every Friday, list the week's incidents and near misses by site with severity" → scheduled digest
 
@@ -122,7 +122,7 @@ Related example skill: [safety-incident-brief](../skills/safety-incident-brief.m
 **Duty:** Repair customer equipment, tools, and pumps; manage service orders.  
 **Systems:** Field service management (confirm), ERP (confirm)
 
-- **Quick win:** "What service orders do I have today and are the parts in?" → Excel workbook
+- **Quick win:** "Every weekday at 6 AM, list my service orders for today and whether the parts are in" → Excel workbook
 - **Hand-off:** "Analyze repeat repairs by model and failure mode and repair vs. replace economics, and summarize shop backlog and turnaround for my manager" → Word doc
 - **Recurring:** "Every Monday, list warranty claims pending vendor approval" → scheduled digest
 
@@ -132,7 +132,7 @@ Related example skill: [safety-incident-brief](../skills/safety-incident-brief.m
 **Duty:** Grow key accounts and win project and MRO business.  
 **Systems:** Dynamics 365, ERP (confirm)
 
-- **Quick win:** "Which quotes expire this week and what should I do next on each?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which quotes expire this week and recommend the next step on each" → Excel workbook
 - **Hand-off:** "Analyze [Customer]'s share of wallet and the product lines they stopped buying, and prepare the business review deck" → PowerPoint deck
 - **Recurring:** "Every Monday, list my accounts' open quotes and follow-ups due" → scheduled digest
 
@@ -154,7 +154,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Run DC throughput, deliveries, and facility costs.  
 **Systems:** WMS (confirm), TMS/route planning (confirm)
 
-- **Quick win:** "What were this morning's throughput, on-time shipping and delivery exceptions?" → Word doc (one page)
+- **Quick win:** "Every weekday at 6 AM, give me this morning's throughput, on-time shipping and delivery exceptions" → Word doc (one page)
 - **Hand-off:** "Analyze cost per line shipped and delivery cost per stop by branch, and prepare the peak-season readiness deck" → PowerPoint deck
 - **Recurring:** "Every Monday, list facility maintenance requests ranked by impact" → scheduled digest
 
@@ -164,7 +164,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Manage product information, digital catalog, and integrations.  
 **Systems:** PIM (confirm), eCommerce platform (confirm)
 
-- **Quick win:** "Which SKUs for this week's catalog launch are missing attributes or images?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which SKUs for this week's catalog launch are missing attributes or images" → Excel workbook
 - **Hand-off:** "Analyze site search no-result terms and conversion by category, compare punchout vs. web orders, and write the digital roadmap update" → Word doc
 - **Recurring:** "Every day, report vendor product data files received and their load status" → scheduled digest
 
@@ -174,7 +174,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Lead growth, margin, and operational excellence.  
 **Systems:** Power BI, ERP (confirm), BI data warehouse (confirm)
 
-- **Quick win:** "Give me a morning brief on sales, margin and service issues" → Word doc (one page)
+- **Quick win:** "Every weekday at 6 AM, give me a morning brief on sales, margin and service issues" → Word doc (one page)
 - **Hand-off:** "Analyze margin and growth by customer segment and branch performance year over year, and draft my town-hall talking points" → Word doc
 - **Recurring:** "Every Friday, summarize decisions and owners from this week's leadership meetings" → scheduled digest
 
@@ -184,7 +184,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Set customer pricing, contract matrices, and margin guardrails.  
 **Systems:** Pricing engine (confirm), ERP (confirm)
 
-- **Quick win:** "Which quotes submitted today fall below the margin floor?" → Excel workbook
+- **Quick win:** "Every weekday at 6 AM, list which quotes submitted today fall below the margin floor" → Excel workbook
 - **Hand-off:** "Analyze price realization after the last list increase, find vendor cost changes still to pass through, and prepare the pricing committee deck" → PowerPoint deck
 - **Recurring:** "Every Monday, list vendor cost changes that need customer price updates" → scheduled digest
 
@@ -194,7 +194,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Manage onsite customer inventory, vending, and replenishment.  
 **Systems:** Vending/VMI system (confirm), ERP (confirm)
 
-- **Quick win:** "Which customer bins and vending machines need replenishment today?" → Excel workbook
+- **Quick win:** "Every weekday at 6 AM, list which customer bins and vending machines need replenishment today" → Excel workbook
 - **Hand-off:** "Analyze [Customer]'s consumption trends and stockouts by item, add onsite visit notes, and prepare the cost-savings report" → Word doc
 - **Recurring:** "Every Friday, gather onsite visit notes and open requests from email and Teams" → scheduled digest
 

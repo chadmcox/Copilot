@@ -12,7 +12,7 @@ Start a workshop with these.
 
 ## How to read this page
 
-Each persona has a **quick win**, a **hand-off** and a **recurring** ask. Systems marked *(confirm)* vary by company. Anything that sends, posts or schedules is a draft. Details: [How to use](../README.md#how-to-use).
+Each persona has a **quick win**, a **hand-off** and a **recurring** ask. Quick wins and recurring asks are written as scheduled tasks; hand-offs run on demand. Systems marked *(confirm)* vary by company. Anything that sends, posts or schedules is a draft. Details: [How to use](../README.md#how-to-use).
 
 **Why the two industry personas:** Launch Management and Connected Vehicle & Software are added because model launches and software-defined vehicles are central OEM priorities.
 
@@ -44,7 +44,7 @@ Each persona has a **quick win**, a **hand-off** and a **recurring** ask. System
 **Duty:** Manage plant costs, program business cases, and variance reporting.  
 **Systems:** Power BI, ERP (confirm; e.g., SAP S/4HANA)
 
-- **Quick win:** "What cost questions came up in this week's [plant] staff meeting?" → Excel workbook
+- **Quick win:** "Every Friday at 3 PM, tell me what cost questions came up in this week's [plant] staff meeting" → Excel workbook
 - **Hand-off:** "Pull cost-per-vehicle actuals by cost element from the ERP, compare to plan, read the warranty accrual inputs from quality, and build the variance slides for the plant review" → PowerPoint deck
 - **Recurring:** "Each month before the forecast deadline, draft a reminder to department heads listing who hasn't submitted" → email draft
 
@@ -54,7 +54,7 @@ Each persona has a **quick win**, a **hand-off** and a **recurring** ask. System
 **Duty:** Support plant workforce planning, labor relations, and training.  
 **Systems:** HRIS (confirm; e.g., Workday or SAP SuccessFactors)
 
-- **Quick win:** "List open team member and skilled trades reqs for [plant]" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list open team member and skilled trades reqs for [plant]" → Excel workbook
 - **Hand-off:** "Gather 8 weeks of absenteeism by shift, training certification coverage and the staffing plan, find where we're thin, and prepare talking points for the labor-management meeting" → Word doc
 - **Recurring:** "Every Friday, summarize onboarding questions new hires asked in Teams and draft answers for the FAQ" → Word doc
 
@@ -64,7 +64,7 @@ Each persona has a **quick win**, a **hand-off** and a **recurring** ask. System
 **Duty:** Perform standardized work at assigned stations on the assembly line.  
 **Systems:** MES (confirm)
 
-- **Quick win:** "What standardized work changes hit my station this week?" → Word doc (one page)
+- **Quick win:** "Every Friday at 3 PM, tell me what standardized work changes hit my station this week" → Word doc (one page)
 - **Hand-off:** "Find the latest job instruction sheets for the stations I rotate to and check them against my training records" → Excel workbook
 - **Recurring:** "At the start of each shift, list quality alerts affecting my zone from the last five shifts" → scheduled digest
 
@@ -74,7 +74,7 @@ Each persona has a **quick win**, a **hand-off** and a **recurring** ask. System
 **Duty:** Lead shift output, quality, and safety in assigned area.  
 **Systems:** MES (confirm; e.g., Siemens Opcenter)
 
-- **Quick win:** "Who's absent today and does my rotation plan still cover every station?" → Excel workbook
+- **Quick win:** "Every weekday at 6 AM, tell me who's absent today and whether my rotation plan still covers every station" → Excel workbook
 - **Hand-off:** "Pull four weeks of downtime and first-time-through by station, find the top three losses, and prepare my tier 2 meeting update" → PowerPoint deck
 - **Recurring:** "At the start of each shift, build my brief from handovers, downtime and quality alerts" → Word doc (one page)
 
@@ -86,7 +86,7 @@ Related example skill: [shift-handover-digest](../skills/shift-handover-digest.m
 **Duty:** Drive defect containment, root cause, and warranty reduction.  
 **Systems:** QMS (confirm), warranty system (confirm)
 
-- **Quick win:** "List open concerns from today's quality review with containment status" → Excel workbook
+- **Quick win:** "Every weekday at 5 PM, list open concerns from today's quality review with containment status" → Excel workbook
 - **Hand-off:** "Match field claims for [issue] to build dates, plant audit defects and supplier quality emails, and prepare the plant quality review" → PowerPoint deck
 - **Recurring:** "Every Monday, trend audit defects per unit and warranty claims by top issue" → scheduled digest
 
@@ -96,7 +96,7 @@ Related example skill: [shift-handover-digest](../skills/shift-handover-digest.m
 **Duty:** Secure parts supply, manage suppliers, and prevent line stoppages.  
 **Systems:** ERP (confirm; e.g., SAP)
 
-- **Quick win:** "What shortages came in by email today and what's being expedited?" → Excel workbook
+- **Quick win:** "Every weekday at 5 PM, tell me what shortages came in by email today and what's being expedited" → Excel workbook
 - **Hand-off:** "Compare the next two weeks of build schedule with part availability, supplier delivery performance and premium freight spend, and draft the supplier QBR deck for [supplier]" → PowerPoint deck
 - **Recurring:** "Every morning, turn shortage emails into an expedite list and draft recovery-plan requests to the suppliers" → Excel workbook + email drafts
 
@@ -130,7 +130,7 @@ Related example skill: [safety-incident-brief](../skills/safety-incident-brief.m
 **Duty:** Drive dealer sales, incentives, and model launches.  
 **Systems:** Dynamics 365, DMS (confirm)
 
-- **Quick win:** "Prep me for the visit with [dealer]: sales vs. objective, open issues and last emails" → Word doc (one page)
+- **Quick win:** "Every weekday at 7 AM, check my calendar for dealer visits today and prep me for each: sales vs. objective, open issues and last emails" → Word doc (one page)
 - **Hand-off:** "Compare incentive spend with sales lift by model, check days supply, and build the model launch readiness deck" → PowerPoint deck
 - **Recurring:** "Every Friday, summarize fleet customer meeting notes for the week" → scheduled digest
 
@@ -152,7 +152,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Maintain robots, conveyors, and plant utilities for uptime.  
 **Systems:** CMMS (confirm; e.g., IBM Maximo)
 
-- **Quick win:** "Which critical body shop robots are overdue for preventive maintenance?" → Excel workbook
+- **Quick win:** "Every Monday at 7 AM, list which critical body shop robots are overdue for preventive maintenance" → Excel workbook
 - **Hand-off:** "Pull MTBF and MTTR by asset for the quarter, the maintenance meeting actions and the shutdown scope, and prepare the shutdown week plan" → Word doc + Excel workbook
 - **Recurring:** "Before any planned conveyor downtime, draft the notice to production" → email draft
 
@@ -172,7 +172,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Lead plant safety, quality, delivery, and cost performance.  
 **Systems:** Power BI, ERP (confirm)
 
-- **Quick win:** "Give me a morning brief on production, quality and shortages" → Word doc (one page)
+- **Quick win:** "Every weekday at 6 AM, give me a morning brief on production, quality and shortages" → Word doc (one page)
 - **Hand-off:** "Pull JPH, FTT and cost per unit vs. plan, compare launch readiness across plants, and draft the update to region leadership" → PowerPoint deck
 - **Recurring:** "Every Friday, summarize escalations from this week's staff meetings" → scheduled digest
 
@@ -182,7 +182,7 @@ Related example skill: [customer-escalation-pack](../skills/customer-escalation-
 **Duty:** Coordinate new model launch readiness across plant and suppliers.  
 **Systems:** PLM (confirm)
 
-- **Quick win:** "What launch issues are still open from this week's readiness meetings?" → Excel workbook
+- **Quick win:** "Every Friday at 3 PM, list launch issues still open from this week's readiness meetings" → Excel workbook
 - **Hand-off:** "Pull PPAP and tooling readiness by supplier, pilot build feedback from Teams and the ramp-up curve vs. plan, and prepare the launch readiness deck" → PowerPoint deck
 - **Recurring:** "Every Friday, draft the launch status note to stakeholders" → email draft
 
