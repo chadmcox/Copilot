@@ -1,0 +1,30 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.29/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.29",
+  "version": "1.0.0",
+  "id": "00000000-0000-0000-0000-000000000000",
+  "developer": {
+    "name": "Entra and Graph PowerShell Skill",
+    "websiteUrl": "https://github.com/chadmcox/Copilot/tree/main/Entra%20and%20Graph%20PowerShell%20Skill",
+    "privacyUrl": "https://github.com/chadmcox/Copilot/blob/main/Entra%20and%20Graph%20PowerShell%20Skill/Cowork/readme.md#privacy",
+    "termsOfUseUrl": "https://github.com/chadmcox/Copilot/blob/main/Entra%20and%20Graph%20PowerShell%20Skill/Cowork/readme.md#terms"
+  },
+  "name": {
+    "short": "Entra Graph PowerShell",
+    "full": "Entra and Graph PowerShell for Copilot Cowork"
+  },
+  "description": {
+    "short": "Entra and Graph PowerShell with REST calls and least privilege",
+    "full": "Writes and reviews PowerShell for Microsoft Entra ID and Microsoft Graph: Invoke-MgGraphRequest only, least-privilege scopes and roles, commercial and US Government clouds, paging, advanced queries, batching and throttling. Read-only unless you ask for a change script. No connector."
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "accentColor": "#0078D4",
+  "agentSkills": [
+    {
+      "folder": "./skills/entra-graph-powershell"
+    }
+  ]
+}
